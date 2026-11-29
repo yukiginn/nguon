@@ -1,14 +1,14 @@
 {
   "id": "plugin_69shuba",
   "name": "69 Thư Ba (69shuba)",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "author": "Truyện TTS",
   "description": "Kho truyện tiếng Trung cập nhật nhanh, hỗ trợ tự động dịch sang tiếng Việt. Không cần đăng nhập.",
+  "changelog": "- Sửa lỗi trang chủ 69shuba gom nhầm các mục thể loại dấu sao (★) từ khung điều hướng .mybox.\n- Sửa lỗi 12 mục thể loại và mục Truyện Đã Hoàn Thành không tải được danh sách truyện bằng đường dẫn phân trang ổn định và bộ lọc chuẩn theo liên kết truyện (/book/).",
   "language": "zh",
   "baseUrl": "https://www.69shuba.com",
   "mirrorUrls": [
     "https://69shuba.com",
-    "https://www.69shu.com",
     "https://69shuba.cx"
   ],
   "driverType": "configurable_css",
@@ -24,11 +24,16 @@
     "listPageUrlTemplate": "{baseUrl}/{categoryPath}/{page}.htm",
     "listPaginationSupported": true,
     "searchUrlTemplate": "{baseUrl}/modules/article/search.php",
-    "listItemSelector": "#article_list_content li, .newbox ul li, .mybox ul li",
-    "listTitleSelector": "h3 a:last-of-type, h3 a, .newnav h3 a",
+    "listItemSelector": "#article_list_content li, .newbox > ul > li, .newbox ul li:has(a[href*='/book/']), li:has(.newnav h3 a[href*='/book/'])",
+    "listTitleSelector": "h3 a[href*='/book/']:last-of-type, h3 a[href*='/book/'], .newnav h3 a[href*='/book/']",
     "listAuthorSelector": "div.labelbox label:first-child, .labelbox label",
     "listCoverSelector": "img[data-src], img",
     "listLatestChapterSelector": ".zxzj p a, .zxzj p",
+    "blockedUrlPatterns": [
+      "/novels/",
+      "/class/",
+      "/author/"
+    ],
     "detailTitleSelector": ".booknav2 h1 a, .booknav2 h1, h1",
     "detailAuthorSelector": ".booknav2 p a[href*='author'], .booknav2 p:first-of-type a",
     "detailCoverSelector": ".bookimg2 img, meta[property='og:image'], img[src*='/files/article/image/']",
@@ -53,22 +58,21 @@
     { "pattern": "\\(本章完\\)|本章完|请收藏本站.*", "replacement": "", "isRegex": true, "ignoreCase": true }
   ],
   "categories": [
-    { "name": "69shu Bảng Xếp Hạng", "urlOrPath": "novels/hot", "pageUrlOrPath": "novels/monthvisit_0_0_{page}.htm", "group": "Bảng xếp hạng", "isDefaultHome": true },
-    { "name": "Đọc Nhiều Trong Tháng", "urlOrPath": "novels/monthvisit_0_0_1.htm", "pageUrlOrPath": "novels/monthvisit_0_0_{page}.htm", "group": "Bảng xếp hạng", "isDefaultHome": false },
+    { "name": "69shu Bảng Xếp Hạng", "urlOrPath": "novels/monthvisit_0_0_1.htm", "pageUrlOrPath": "novels/monthvisit_0_0_{page}.htm", "group": "Bảng xếp hạng", "isDefaultHome": true },
     { "name": "Truyện Mới Hot", "urlOrPath": "novels/newhot_0_0_1.htm", "pageUrlOrPath": "novels/newhot_0_0_{page}.htm", "group": "Bảng xếp hạng", "isDefaultHome": false },
     { "name": "Đề Cử Nhiều Nhất", "urlOrPath": "novels/allvote_0_0_1.htm", "pageUrlOrPath": "novels/allvote_0_0_{page}.htm", "group": "Bảng xếp hạng", "isDefaultHome": false },
-    { "name": "Truyện Đã Hoàn Thành", "urlOrPath": "novels/full", "pageUrlOrPath": "novels/full/{page}.htm", "group": "Bảng xếp hạng", "isDefaultHome": false },
-    { "name": "Huyền Huyễn Ma Pháp", "urlOrPath": "novels/class/1.htm", "pageUrlOrPath": "novels/class/1/{page}.htm", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Tu Chân Võ Hiệp", "urlOrPath": "novels/class/2.htm", "pageUrlOrPath": "novels/class/2/{page}.htm", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Ngôn Tình", "urlOrPath": "novels/class/3.htm", "pageUrlOrPath": "novels/class/3/{page}.htm", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Lịch Sử Quân Sự", "urlOrPath": "novels/class/4.htm", "pageUrlOrPath": "novels/class/4/{page}.htm", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Võng Du Cạnh Kỹ", "urlOrPath": "novels/class/5.htm", "pageUrlOrPath": "novels/class/5/{page}.htm", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Khoa Huyễn Không Gian", "urlOrPath": "novels/class/6.htm", "pageUrlOrPath": "novels/class/6/{page}.htm", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Huyền Nghi Linh Dị", "urlOrPath": "novels/class/7.htm", "pageUrlOrPath": "novels/class/7/{page}.htm", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Đồng Nhân", "urlOrPath": "novels/class/8.htm", "pageUrlOrPath": "novels/class/8/{page}.htm", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Đô Thị", "urlOrPath": "novels/class/9.htm", "pageUrlOrPath": "novels/class/9/{page}.htm", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Quan Trường Chức Trường", "urlOrPath": "novels/class/10.htm", "pageUrlOrPath": "novels/class/10/{page}.htm", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Xuyên Không Thời Không", "urlOrPath": "novels/class/11.htm", "pageUrlOrPath": "novels/class/11/{page}.htm", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Thanh Xuân Vườn Trường", "urlOrPath": "novels/class/12.htm", "pageUrlOrPath": "novels/class/12/{page}.htm", "group": "Thể loại", "isDefaultHome": false }
+    { "name": "Truyện Đã Hoàn Thành", "urlOrPath": "novels/monthvisit_0_1_1.htm", "pageUrlOrPath": "novels/monthvisit_0_1_{page}.htm", "group": "Bảng xếp hạng", "isDefaultHome": false },
+    { "name": "Huyền Huyễn Ma Pháp", "urlOrPath": "novels/monthvisit_1_0_1.htm", "pageUrlOrPath": "novels/monthvisit_1_0_{page}.htm", "group": "Thể loại", "isDefaultHome": false },
+    { "name": "Tu Chân Võ Hiệp", "urlOrPath": "novels/monthvisit_2_0_1.htm", "pageUrlOrPath": "novels/monthvisit_2_0_{page}.htm", "group": "Thể loại", "isDefaultHome": false },
+    { "name": "Ngôn Tình", "urlOrPath": "novels/monthvisit_3_0_1.htm", "pageUrlOrPath": "novels/monthvisit_3_0_{page}.htm", "group": "Thể loại", "isDefaultHome": false },
+    { "name": "Lịch Sử Quân Sự", "urlOrPath": "novels/monthvisit_4_0_1.htm", "pageUrlOrPath": "novels/monthvisit_4_0_{page}.htm", "group": "Thể loại", "isDefaultHome": false },
+    { "name": "Võng Du Cạnh Kỹ", "urlOrPath": "novels/monthvisit_5_0_1.htm", "pageUrlOrPath": "novels/monthvisit_5_0_{page}.htm", "group": "Thể loại", "isDefaultHome": false },
+    { "name": "Khoa Huyễn Không Gian", "urlOrPath": "novels/monthvisit_6_0_1.htm", "pageUrlOrPath": "novels/monthvisit_6_0_{page}.htm", "group": "Thể loại", "isDefaultHome": false },
+    { "name": "Huyền Nghi Linh Dị", "urlOrPath": "novels/monthvisit_7_0_1.htm", "pageUrlOrPath": "novels/monthvisit_7_0_{page}.htm", "group": "Thể loại", "isDefaultHome": false },
+    { "name": "Đồng Nhân", "urlOrPath": "novels/monthvisit_8_0_1.htm", "pageUrlOrPath": "novels/monthvisit_8_0_{page}.htm", "group": "Thể loại", "isDefaultHome": false },
+    { "name": "Đô Thị", "urlOrPath": "novels/monthvisit_9_0_1.htm", "pageUrlOrPath": "novels/monthvisit_9_0_{page}.htm", "group": "Thể loại", "isDefaultHome": false },
+    { "name": "Quan Trường Chức Trường", "urlOrPath": "novels/monthvisit_10_0_1.htm", "pageUrlOrPath": "novels/monthvisit_10_0_{page}.htm", "group": "Thể loại", "isDefaultHome": false },
+    { "name": "Xuyên Không Thời Không", "urlOrPath": "novels/monthvisit_11_0_1.htm", "pageUrlOrPath": "novels/monthvisit_11_0_{page}.htm", "group": "Thể loại", "isDefaultHome": false },
+    { "name": "Thanh Xuân Vườn Trường", "urlOrPath": "novels/monthvisit_12_0_1.htm", "pageUrlOrPath": "novels/monthvisit_12_0_{page}.htm", "group": "Thể loại", "isDefaultHome": false }
   ]
 }

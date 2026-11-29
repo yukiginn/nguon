@@ -1,7 +1,7 @@
 {
     "name":  "Truyện TTS",
-    "version":  "3.5.0",
-    "updatedAt":  "2026-11-27",
+    "version":  "3.5.1",
+    "updatedAt":  "2026-11-30",
     "description":  "Kho nguồn truyện tiếng Việt và tiếng Trung tự động dịch sang tiếng Việt.",
     "moviePluginFile":  "phimai_sources.plugin.json",
     "plugins":  [
@@ -49,11 +49,12 @@
                     {
                         "id":  "plugin_69shuba",
                         "name":  "69 Thư Ba (69shuba)",
-                        "version":  "3.1.0",
+                        "version":  "3.2.0",
                         "language":  "zh",
                         "driverType":  "configurable_css",
                         "baseUrl":  "https://www.69shuba.com",
                         "description":  "Kho truyện tiếng Trung cập nhật nhanh, hỗ trợ tự động dịch sang tiếng Việt. Không cần đăng nhập.",
+                        "changelog":  "- Sửa lỗi trang chủ gom nhầm các mục thể loại dấu sao (★) từ khung điều hướng .mybox.\n- Sửa lỗi 12 mục thể loại và Truyện Đã Hoàn Thành không tải được danh sách truyện.",
                         "file":  "plugins/69shuba.plugin.json"
                     },
                     {
@@ -70,11 +71,12 @@
                     {
                         "id":  "plugin_biquge_cn",
                         "name":  "Bút Thú Các (Biquge)",
-                        "version":  "3.1.0",
+                        "version":  "3.2.0",
                         "language":  "zh",
                         "driverType":  "configurable_css",
-                        "baseUrl":  "https://www.bqg9.xyz",
+                        "baseUrl":  "https://www.8tsw.com",
                         "description":  "Kho truyện tiếng Trung tổng hợp hơn 3.000 đầu truyện, tự động dịch tiếng Việt. Không cần đăng nhập.",
+                        "changelog":  "- Chuyển sang tên miền hoạt động ổn định (www.8tsw.com), khắc phục lỗi domain cũ ngừng hoạt động.\n- Cập nhật đủ danh mục hoàn thành, bảng xếp hạng, 7 thể loại và tìm kiếm.",
                         "file":  "plugins/biquge_cn.plugin.json"
                     },
                     {
