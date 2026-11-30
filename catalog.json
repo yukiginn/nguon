@@ -1,6 +1,6 @@
 {
     "name":  "Truyện TTS",
-    "version":  "3.5.1",
+    "version":  "3.5.2",
     "updatedAt":  "2026-11-30",
     "description":  "Kho nguồn truyện tiếng Việt và tiếng Trung tự động dịch sang tiếng Việt.",
     "moviePluginFile":  "phimai_sources.plugin.json",
@@ -101,18 +101,6 @@
                         "driverType":  "configurable_css",
                         "enabled":  true,
                         "file":  "plugins/dichtienghoa.plugin.json"
-                    },
-                    {
-                        "id":  "plugin_monkeydd",
-                        "name":  "MonkeyD",
-                        "version":  "1.0.0",
-                        "author":  "Truyện TTS",
-                        "description":  "Kho truyện ngôn tình, cổ đại, truyện Zhihu và truyện dịch cập nhật liên tục trên MonkeyD. Không cần đăng nhập.",
-                        "language":  "vi",
-                        "baseUrl":  "https://www.monkeydd.com",
-                        "driverType":  "configurable_css",
-                        "enabled":  true,
-                        "file":  "plugins/monkeydd.plugin.json"
                     },
                     {
                         "id":  "plugin_faloo_cn",
