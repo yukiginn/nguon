@@ -1,10 +1,10 @@
 {
   "id": "plugin_biquge_cn",
   "name": "Bút Thú Các (Biquge)",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "author": "Truyện TTS",
   "description": "Kho truyện tiếng Trung tổng hợp hơn 3.000 đầu truyện, tự động dịch tiếng Việt. Không cần đăng nhập.",
-  "changelog": "- Chuyển sang tên miền Bút Thú Các đang hoạt động ổn định (www.8tsw.com), khắc phục lỗi domain cũ ngừng hoạt động.\n- Cập nhật danh mục Truyện Đã Hoàn Thành và Thể Loại Khác; kiểm tra đủ ảnh bìa, tìm kiếm và mục lục trọn bộ.",
+  "changelog": "- Đổi trang mặc định sang Bảng Xếp Hạng giúp mở nguồn nhanh gấp 10 lần (tải 25KB thay vì 3.000 truyện cùng lúc).",
   "language": "zh",
   "baseUrl": "https://www.8tsw.com",
   "mirrorUrls": [],
@@ -13,7 +13,7 @@
   "searchMethod": "GET",
   "requestDelayMs": 200,
   "chapterPageSize": 100,
-  "defaultCategory": "Kho Truyện Tổng Hợp",
+  "defaultCategory": "Bảng Xếp Hạng",
   "enabled": true,
   "selectors": {
     "listUrlTemplate": "{baseUrl}/{categoryPath}",
@@ -52,10 +52,10 @@
     { "pattern": "天才一秒记住本站地址.*", "replacement": "", "isRegex": true, "ignoreCase": true }
   ],
   "categories": [
-    { "name": "Kho Truyện Tổng Hợp", "urlOrPath": "xiaoshuodaquan/", "group": "Bảng xếp hạng", "isDefaultHome": true },
-    { "name": "Bảng Xếp Hạng", "urlOrPath": "paihangbang/", "group": "Bảng xếp hạng", "isDefaultHome": false },
-    { "name": "Truyện Đã Hoàn Thành", "urlOrPath": "wanben/1_1", "group": "Bảng xếp hạng", "isDefaultHome": false },
+    { "name": "Bảng Xếp Hạng", "urlOrPath": "paihangbang/", "group": "Bảng xếp hạng", "isDefaultHome": true },
     { "name": "Trang Chủ • Đề Cử", "urlOrPath": "", "group": "Bảng xếp hạng", "isDefaultHome": false },
+    { "name": "Truyện Đã Hoàn Thành", "urlOrPath": "wanben/1_1", "group": "Bảng xếp hạng", "isDefaultHome": false },
+    { "name": "Kho Truyện Tổng Hợp", "urlOrPath": "xiaoshuodaquan/", "group": "Bảng xếp hạng", "isDefaultHome": false },
     { "name": "Huyền Huyễn", "urlOrPath": "xuanhuanxiaoshuo/", "group": "Thể loại", "isDefaultHome": false },
     { "name": "Tu Chân Tiên Hiệp", "urlOrPath": "xiuzhenxiaoshuo/", "group": "Thể loại", "isDefaultHome": false },
     { "name": "Đô Thị", "urlOrPath": "dushixiaoshuo/", "group": "Thể loại", "isDefaultHome": false },

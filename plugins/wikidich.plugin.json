@@ -1,15 +1,15 @@
 {
   "id": "plugin_wikidich",
   "name": "Truyện Wiki Dịch",
-  "version": "3.1.1",
+  "version": "3.2.0",
   "author": "Truyện TTS",
   "description": "Kho truyện dịch tiếng Việt đa dạng. Hỗ trợ đăng nhập tài khoản để đọc chương thành viên.",
-  "changelog": "- Bổ sung cảnh báo giới hạn tải an toàn để tránh bị chặn IP khi tải nhiều chương.",
+  "changelog": "- Chuyển tên miền chính sang wikicv.org (tải nhanh ~0.2 giây), khắc phục tình trạng tải chậm do tên miền cũ bị chặn tại Việt Nam.",
   "downloadWarning": "Nguồn Wiki Dịch hạn chế tốc độ tải hàng loạt. Tải quá nhanh có thể khiến trang nguồn tạm chặn IP của bạn. Khuyên tải từng đợt vừa phải (50–100 chương).",
   "language": "vi",
-  "baseUrl": "https://truyenwikidich.net",
+  "baseUrl": "https://wikicv.org",
   "mirrorUrls": [
-    "https://wikicv.org"
+    "https://truyenwikidich.net"
   ],
   "driverType": "configurable_css",
   "charset": "UTF-8",

@@ -1,7 +1,7 @@
 {
     "name":  "Truyện TTS",
-    "version":  "3.5.2",
-    "updatedAt":  "2026-11-30",
+    "version":  "3.5.3",
+    "updatedAt":  "2026-12-02",
     "description":  "Kho nguồn truyện tiếng Việt và tiếng Trung tự động dịch sang tiếng Việt.",
     "moviePluginFile":  "phimai_sources.plugin.json",
     "plugins":  [
@@ -38,12 +38,12 @@
                     {
                         "id":  "plugin_wikidich",
                         "name":  "Truyện Wiki Dịch",
-                        "version":  "3.1.1",
+                        "version":  "3.2.0",
                         "language":  "vi",
                         "driverType":  "configurable_css",
-                        "baseUrl":  "https://truyenwikidich.net",
+                        "baseUrl":  "https://wikicv.org",
                         "description":  "Kho truyện dịch tiếng Việt đa dạng. Hỗ trợ đăng nhập tài khoản để đọc chương thành viên.",
-                        "changelog":  "- Bổ sung cảnh báo giới hạn tải an toàn để tránh bị chặn IP khi tải nhiều chương.",
+                        "changelog":  "- Chuyển tên miền chính sang wikicv.org (tải nhanh ~0.2 giây), khắc phục tình trạng tải chậm do tên miền cũ bị chặn tại Việt Nam.",
                         "file":  "plugins/wikidich.plugin.json"
                     },
                     {
@@ -71,12 +71,12 @@
                     {
                         "id":  "plugin_biquge_cn",
                         "name":  "Bút Thú Các (Biquge)",
-                        "version":  "3.2.0",
+                        "version":  "3.2.1",
                         "language":  "zh",
                         "driverType":  "configurable_css",
                         "baseUrl":  "https://www.8tsw.com",
                         "description":  "Kho truyện tiếng Trung tổng hợp hơn 3.000 đầu truyện, tự động dịch tiếng Việt. Không cần đăng nhập.",
-                        "changelog":  "- Chuyển sang tên miền hoạt động ổn định (www.8tsw.com), khắc phục lỗi domain cũ ngừng hoạt động.\n- Cập nhật đủ danh mục hoàn thành, bảng xếp hạng, 7 thể loại và tìm kiếm.",
+                        "changelog":  "- Đổi trang mặc định sang Bảng Xếp Hạng giúp mở nguồn nhanh gấp 10 lần.",
                         "file":  "plugins/biquge_cn.plugin.json"
                     },
                     {
@@ -92,12 +92,12 @@
                     {
                         "id":  "plugin_dichtienghoa",
                         "name":  "Dịch Tiếng Hoa",
-                        "version":  "1.0.6",
+                        "version":  "1.0.7",
                         "author":  "Truyện TTS",
                         "description":  "Kho truyện Trung Quốc dịch tiếng Việt cập nhật liên tục trên Dịch Tiếng Hoa. Hỗ trợ đăng nhập tài khoản để đọc chương VIP/thành viên.",
-                        "changelog":  "- Sửa hiển thị tên truyện, tác giả, ảnh bìa HD, thông tin chi tiết và toàn bộ danh sách chương.\n- Đánh dấu sẵn các chương VIP chưa mở khóa.",
+                        "changelog":  "- Chuyển tên miền chính sang dichtienghoa.com để khắc phục lỗi không kết nối được .app/.net trên mạng Việt Nam.",
                         "language":  "vi",
-                        "baseUrl":  "https://dichtienghoa.app",
+                        "baseUrl":  "https://dichtienghoa.com",
                         "driverType":  "configurable_css",
                         "enabled":  true,
                         "file":  "plugins/dichtienghoa.plugin.json"
