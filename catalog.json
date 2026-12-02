@@ -1,6 +1,6 @@
 {
     "name":  "Truyện TTS",
-    "version":  "3.5.3",
+    "version":  "3.5.4",
     "updatedAt":  "2026-12-02",
     "description":  "Kho nguồn truyện tiếng Việt và tiếng Trung tự động dịch sang tiếng Việt.",
     "moviePluginFile":  "phimai_sources.plugin.json",
@@ -92,12 +92,12 @@
                     {
                         "id":  "plugin_dichtienghoa",
                         "name":  "Dịch Tiếng Hoa",
-                        "version":  "1.0.7",
+                        "version":  "1.0.8",
                         "author":  "Truyện TTS",
                         "description":  "Kho truyện Trung Quốc dịch tiếng Việt cập nhật liên tục trên Dịch Tiếng Hoa. Hỗ trợ đăng nhập tài khoản để đọc chương VIP/thành viên.",
-                        "changelog":  "- Chuyển tên miền chính sang dichtienghoa.com để khắc phục lỗi không kết nối được .app/.net trên mạng Việt Nam.",
+                        "changelog":  "- Khôi phục đúng tên miền chính dichtienghoa.app (dự phòng dichtienghoa.net).",
                         "language":  "vi",
-                        "baseUrl":  "https://dichtienghoa.com",
+                        "baseUrl":  "https://dichtienghoa.app",
                         "driverType":  "configurable_css",
                         "enabled":  true,
                         "file":  "plugins/dichtienghoa.plugin.json"

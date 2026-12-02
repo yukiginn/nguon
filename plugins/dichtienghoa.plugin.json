@@ -1,15 +1,14 @@
 {
   "id": "plugin_dichtienghoa",
   "name": "Dịch Tiếng Hoa",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "author": "Truyện TTS",
   "description": "Kho truyện Trung Quốc dịch tiếng Việt cập nhật liên tục trên Dịch Tiếng Hoa. Hỗ trợ đăng nhập tài khoản để đọc chương VIP/thành viên.",
-  "changelog": "- Chuyển tên miền chính sang dichtienghoa.com để khắc phục lỗi không kết nối được .app/.net trên mạng Việt Nam.",
+  "changelog": "- Khôi phục đúng tên miền chính dichtienghoa.app (dự phòng dichtienghoa.net). Lưu ý: nếu mạng nhà mạng Việt Nam chặn truy cập, hãy bật DNS riêng 1.1.1.1 hoặc VPN.",
   "downloadWarning": "Nguồn Dịch Tiếng Hoa có giới hạn tốc độ tải và có chương VIP. Tải quá nhanh hoặc quá nhiều chương cùng lúc có thể bị tạm chặn IP. Khuyên tải từng đợt 50–100 chương.",
   "language": "vi",
-  "baseUrl": "https://dichtienghoa.com",
+  "baseUrl": "https://dichtienghoa.app",
   "mirrorUrls": [
-    "https://dichtienghoa.app",
     "https://dichtienghoa.net"
   ],
   "driverType": "configurable_css",
@@ -23,7 +22,7 @@
   "enabled": true,
   "authConfig": {
     "supportsLogin": true,
-    "loginUrl": "https://dichtienghoa.com/",
+    "loginUrl": "https://dichtienghoa.app/",
     "loginHint": "Đăng nhập tài khoản Dịch Tiếng Hoa nếu cần đọc chương VIP và vượt xác minh Cloudflare.",
     "authCookieKeys": [
       "cf_clearance"
@@ -115,7 +114,7 @@
   },
   "cleanRules": [
     {
-      "pattern": "(?:https?://)?(?:www\\.)?dichtienghoa\\.(?:com|app|net)",
+      "pattern": "(?:https?://)?(?:www\\.)?dichtienghoa\\.(?:app|net)",
       "replacement": "",
       "isRegex": true,
       "ignoreCase": true
