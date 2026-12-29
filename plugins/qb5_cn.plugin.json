@@ -4,7 +4,7 @@
   "version": "1.0.1",
   "author": "Truyện TTS",
   "description": "Kho truyện tiếng Trung chuyên truyện FULL HOÀN THÀNH & truyện dài nổi tiếng (Huyền huyễn, Võ hiệp, Đô thị, Lịch sử, Võng du, Khoa huyễn, Ngôn tình) với kho tìm kiếm hàng chục nghìn đầu truyện. Tự động gộp chương nhiều trang, dịch sang tiếng Việt, miễn phí 100%, không chương VIP, không cần đăng nhập.",
-  "changelog": "- Nâng cấp phân trang mục lục nhận diện đầy đủ tất cả trang (1/N và index_N.html), khắc phục giới hạn mặc định 3 trang.",
+  "changelog": "- Sửa lỗi danh sách chương chỉ hiển thị tối đa 3 trang đầu tiên.",
   "language": "zh",
   "baseUrl": "https://www.qb5.cc",
   "mirrorUrls": [

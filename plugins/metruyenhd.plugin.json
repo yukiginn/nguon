@@ -4,7 +4,7 @@
   "version": "1.0.1",
   "author": "Truyện TTS",
   "description": "Kho truyện chữ tiếng Việt ảnh bìa HD sắc nét, tốc độ tải siêu mượt (~0.35s/chương), mạnh về Tiên hiệp, Ngôn tình, Đam mỹ, Trùng sinh, Xuyên không, Xuyên sách, Hệ thống, Cổ đại với gần 40 danh mục & thể loại. Miễn phí 100%, không chương VIP, không cần đăng nhập.",
-  "changelog": "- Cập nhật selector mục lục theo giao diện mới (a.mtr-chap-item) và lọc sạch nhãn thời gian (span.mtr-chap-time) để lấy đủ chương không bị trống.",
+  "changelog": "- Sửa lỗi không lấy được danh sách chương và bỏ ngày đăng thừa trên tên chương.",
   "language": "vi",
   "baseUrl": "https://metruyenhd.net",
   "mirrorUrls": [],

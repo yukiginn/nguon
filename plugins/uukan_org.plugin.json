@@ -4,7 +4,7 @@
   "version": "1.0.1",
   "author": "Truyện TTS",
   "description": "Kho truyện chữ tiếng Trung Giản thể siêu nhẹ tốc độ cao (uukan.org, danh sách dạng text không tải ảnh nặng nhưng trang chi tiết có đầy đủ ảnh bìa WebP HD), cập nhật nhanh các bộ hot Qidian & Fanqie với 21 danh mục & thể loại (Bảng xếp hạng, Mới cập nhật, Toàn bản Full, Huyền huyễn, Tiên hiệp, Đô thị, Lịch sử, Khoa huyễn, Ngôn tình, Light Novel, Chư thiên vô hạn, Trọng sinh, Xuyên không...). Mục lục 500 chương/trang, tự động dịch tiếng Việt, miễn phí 100%, không chương VIP, không cần đăng nhập.",
-  "changelog": "- Tối ưu hiển thị bìa sách Typography sắc nét trên lưới truyện text thuần (không bắt nhầm icon trang), vẫn giữ đầy đủ ảnh bìa WebP HD trên trang chi tiết.",
+  "changelog": "- Cải thiện hiển thị ảnh bìa trên danh sách truyện gọn đẹp hơn.",
   "language": "zh",
   "baseUrl": "https://www.uukan.org",
   "mirrorUrls": [],

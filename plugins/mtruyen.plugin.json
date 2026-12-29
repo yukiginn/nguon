@@ -4,7 +4,7 @@
   "version": "1.0.1",
   "author": "Truyện TTS",
   "description": "Kho truyện chữ Việt Nam giao diện hiện đại, mạnh về Ngôn tình, Đô thị, Huyền huyễn, Tiên hiệp, Đam mỹ, Trọng sinh, Xuyên không với hơn 35 thể loại chọn lọc. Miễn phí 100%, không chương VIP, không cần đăng nhập (truyện hot đọc rất nhanh nhờ cache CDN).",
-  "changelog": "- Loại bỏ nhãn thời gian ('10 tháng trước') bị dính vào cuối tên chương.\n- Tự động nhận diện tổng số trang mục lục đầy đủ cho truyện dài hàng nghìn chương.",
+  "changelog": "- Sửa lỗi tên chương bị dính ngày đăng và hiển thị đủ các trang danh sách chương.",
   "language": "vi",
   "baseUrl": "https://mtruyen.net",
   "mirrorUrls": [],

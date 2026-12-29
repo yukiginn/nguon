@@ -1,0 +1,196 @@
+{
+  "id": "plugin_meotoon",
+  "name": "MeoToon (Truyện Tranh)",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Kho truyện tranh màu Manhwa, Ngôn tình, Lãng mạn, Âu cổ, Hoàng gia, Học đường và Chữa lành cực đẹp, hình ảnh sắc nét toàn màn hình, cập nhật nhanh và hoàn toàn miễn phí.",
+  "changelog": "- Ra mắt nguồn truyện tranh MeoToon với nhiều thể loại Ngôn tình, Manhwa, Âu cổ và bộ truyện đã hoàn thành.",
+  "language": "vi",
+  "isComic": true,
+  "baseUrl": "https://meotoon.com",
+  "mirrorUrls": [],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": false,
+  "searchMethod": "GET",
+  "requestDelayMs": 250,
+  "chapterPageSize": 100,
+  "defaultCategory": "Truyện Hoàn Thành",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{categoryUrl}/page/{page}/",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/?s={query}",
+    "listItemSelector": "div.may-res a.may-gc",
+    "listTitleSelector": "b",
+    "listAuthorSelector": "",
+    "listCoverSelector": "img.wp-post-image, img[src]",
+    "listLatestChapterSelector": "small",
+    "listStatusSelector": "small",
+    "detailTitleSelector": "h1",
+    "detailAuthorSelector": "dt:contains(Tác giả) + dd",
+    "detailCoverSelector": "meta[property='og:image'], .may-cv img",
+    "detailDescriptionSelector": "meta[name='description'], .mtb-desc",
+    "detailStatusSelector": "span.may-ok, dt:contains(Tình trạng) + dd",
+    "detailGenreSelector": "a[href*='tag%5B%5D='], a[href*='/category/']",
+    "detailChapterListUrlSelector": "",
+    "chapterListSelector": "div.mtb-list a.mtb-it",
+    "chapterListExcludeSelector": "small, i.mtb-tag",
+    "chapterListReverse": true,
+    "chapterPageUrlTemplate": "{novelUrl}",
+    "chapterTitleSelector": "h1, title",
+    "chapterContentSelector": "div.meo-chapter-images",
+    "chapterImageSelector": "div.meo-chapter-images img",
+    "removeElementsSelector": "script, style, noscript, iframe",
+    "prevChapterSelector": "a.mtb-ic.prev, a:contains(Chương trước)",
+    "nextChapterSelector": "a.mtb-ic.next, a:contains(Chương sau)",
+    "invalidCoverPatterns": [
+      "logo",
+      "avatar"
+    ]
+  },
+  "cleanRules": [],
+  "categories": [
+    {
+      "name": "Truyện Hoàn Thành",
+      "urlOrPath": "category/hoan-thanh/",
+      "pageUrlOrPath": "category/hoan-thanh/page/{page}/",
+      "group": "Danh sách",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Mới Cập Nhật",
+      "urlOrPath": "loc-truyen/?sort=moi",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?sort=moi",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Xem Nhiều Nhất",
+      "urlOrPath": "loc-truyen/?sort=xem",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?sort=xem",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Manhwa",
+      "urlOrPath": "loc-truyen/?tag%5B%5D=manhwa",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?tag%5B%5D=manhwa",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngôn Tình",
+      "urlOrPath": "loc-truyen/?tag%5B%5D=ngon-tinh",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?tag%5B%5D=ngon-tinh",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Lãng Mạn",
+      "urlOrPath": "loc-truyen/?tag%5B%5D=lang-man",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?tag%5B%5D=lang-man",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Âu Cổ",
+      "urlOrPath": "loc-truyen/?tag%5B%5D=au-co",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?tag%5B%5D=au-co",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hoàng Gia",
+      "urlOrPath": "loc-truyen/?tag%5B%5D=hoang-gia",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?tag%5B%5D=hoang-gia",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hiện Đại",
+      "urlOrPath": "loc-truyen/?tag%5B%5D=hien-dai",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?tag%5B%5D=hien-dai",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cổ Đại",
+      "urlOrPath": "loc-truyen/?tag%5B%5D=co-dai",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?tag%5B%5D=co-dai",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Fantasy",
+      "urlOrPath": "loc-truyen/?tag%5B%5D=fantasy",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?tag%5B%5D=fantasy",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Drama",
+      "urlOrPath": "loc-truyen/?tag%5B%5D=drama",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?tag%5B%5D=drama",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hài Hước",
+      "urlOrPath": "loc-truyen/?tag%5B%5D=hai-huoc",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?tag%5B%5D=hai-huoc",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Học Đường",
+      "urlOrPath": "loc-truyen/?tag%5B%5D=hoc-duong",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?tag%5B%5D=hoc-duong",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngọt Sủng",
+      "urlOrPath": "loc-truyen/?tag%5B%5D=ngot-sung",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?tag%5B%5D=ngot-sung",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Chữa Lành",
+      "urlOrPath": "loc-truyen/?tag%5B%5D=chua-lanh",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?tag%5B%5D=chua-lanh",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Action",
+      "urlOrPath": "loc-truyen/?tag%5B%5D=action",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?tag%5B%5D=action",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Manhua",
+      "urlOrPath": "loc-truyen/?tag%5B%5D=manhua",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?tag%5B%5D=manhua",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Manga",
+      "urlOrPath": "loc-truyen/?tag%5B%5D=manga",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?tag%5B%5D=manga",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Chuyển Thể Từ Truyện Chữ",
+      "urlOrPath": "loc-truyen/?tag%5B%5D=chuyen-the-tu-novel",
+      "pageUrlOrPath": "loc-truyen/page/{page}/?tag%5B%5D=chuyen-the-tu-novel",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
+  ]
+}

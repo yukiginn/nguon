@@ -1,0 +1,178 @@
+{
+  "id": "plugin_truyenqq",
+  "name": "TruyenQQ (Truyện Tranh)",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Kho truyện tranh Manhua, Manhwa, Manga phong phú gồm Huyền huyễn, Tu tiên, Xuyên không, Trọng sinh, Ngôn tình và Hành động. Hình ảnh tải nhanh, đọc vuốt dọc thoải mái và miễn phí hoàn toàn.",
+  "changelog": "- Ra mắt nguồn truyện tranh TruyenQQ với nhiều thể loại hấp dẫn, tải ảnh nhanh và tìm kiếm tiện lợi.",
+  "language": "vi",
+  "isComic": true,
+  "baseUrl": "https://truyenqq.com.vn",
+  "mirrorUrls": [],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": false,
+  "searchMethod": "GET",
+  "requestDelayMs": 1500,
+  "downloadWarning": "Nguồn TruyenQQ hạn chế tốc độ tải liên tiếp quá nhanh. Hệ thống đã tự giãn nhịp để đọc ảnh ổn định hơn.",
+  "chapterPageSize": 100,
+  "defaultCategory": "Truyện Hot",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{categoryUrl}?page={page}",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/tim-kiem?s={query}&page={page}",
+    "listItemSelector": ".list-story .item, .list-books .item, .dbox:not(:has(#owl-slide)) .item, .item:has(img[src*='/media/book/'])",
+    "listTitleSelector": ".caption h3, h3",
+    "listAuthorSelector": "",
+    "listCoverSelector": "img[src*='/media/book/'], img",
+    "listLatestChapterSelector": ".caption p",
+    "listStatusSelector": "",
+    "detailTitleSelector": "h1",
+    "detailAuthorSelector": ".line-content:contains(Tác giả) .result",
+    "detailCoverSelector": "meta[property='og:image'], img[src*='/media/book/']",
+    "detailDescriptionSelector": ".story-detail-info, meta[name='description']",
+    "detailStatusSelector": ".line-content:contains(Tình trạng) .result",
+    "detailGenreSelector": "a[href*='/the-loai/']",
+    "detailChapterListUrlSelector": "",
+    "chapterListSelector": "div.reading-list .item .item-name a",
+    "chapterListReverse": true,
+    "chapterPageUrlTemplate": "{novelUrl}",
+    "chapterTitleSelector": "h1, title",
+    "chapterContentSelector": "div.reading-content .inner",
+    "chapterImageSelector": "div.reading-content .inner img",
+    "removeElementsSelector": "script, style, noscript, iframe",
+    "prevChapterSelector": "a.prev, a:contains(Chap trước)",
+    "nextChapterSelector": "a.next, a:contains(Chap sau)",
+    "invalidCoverPatterns": [
+      "logo",
+      "placeholder",
+      "loading.svg"
+    ]
+  },
+  "cleanRules": [],
+  "categories": [
+    {
+      "name": "Truyện Hot",
+      "urlOrPath": "truyen-hot/",
+      "pageUrlOrPath": "truyen-hot/?page={page}",
+      "group": "Danh sách",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Action",
+      "urlOrPath": "the-loai/action",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền Huyễn",
+      "urlOrPath": "the-loai/huyen-huyen",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngôn Tình",
+      "urlOrPath": "the-loai/ngon-tinh",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Xuyên Không",
+      "urlOrPath": "the-loai/xuyen-khong",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trọng Sinh",
+      "urlOrPath": "the-loai/trong-sinh",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Chuyển Sinh",
+      "urlOrPath": "the-loai/chuyen-sinh",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cổ Đại",
+      "urlOrPath": "the-loai/co-dai",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Manhwa",
+      "urlOrPath": "the-loai/manhwa",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Manhua",
+      "urlOrPath": "the-loai/manhua",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Màu",
+      "urlOrPath": "the-loai/truyen-mau",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Comedy",
+      "urlOrPath": "the-loai/comedy",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Romance",
+      "urlOrPath": "the-loai/romance",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "School Life",
+      "urlOrPath": "the-loai/school-life",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trinh Thám",
+      "urlOrPath": "the-loai/trinh-tham",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đam Mỹ",
+      "urlOrPath": "the-loai/dam-my",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Fantasy",
+      "urlOrPath": "the-loai/fantasy",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Adventure",
+      "urlOrPath": "the-loai/adventure",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Drama",
+      "urlOrPath": "the-loai/drama",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Slice of Life",
+      "urlOrPath": "the-loai/slice-of-life",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
+  ]
+}

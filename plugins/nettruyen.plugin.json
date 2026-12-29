@@ -1,0 +1,197 @@
+{
+  "id": "plugin_nettruyen",
+  "name": "NetTruyen (Truyện Tranh)",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Kho truyện tranh khổng lồ với hàng chục nghìn bộ Manga, Manhwa, Manhua, Truyện màu, Hành động, Huyền ảo, Ngôn tình và Xuyên không. Cập nhật chương mới liên tục, đọc vuốt dọc mượt mà và hoàn toàn miễn phí.",
+  "changelog": "- Ra mắt nguồn truyện tranh NetTruyen đầy đủ bảng xếp hạng, hơn 20 thể loại phổ biến và tìm kiếm nhanh.",
+  "language": "vi",
+  "isComic": true,
+  "baseUrl": "https://nettruyenus.monster",
+  "mirrorUrls": [],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": false,
+  "searchMethod": "GET",
+  "requestDelayMs": 300,
+  "chapterPageSize": 100,
+  "defaultCategory": "Mới Cập Nhật",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{categoryUrl}?page={page}",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/tim-kiem-nang-cao?keyword={query}&page={page}",
+    "listItemSelector": "div.items div.item",
+    "listTitleSelector": "figcaption h3 a.jtip, h3 a",
+    "listAuthorSelector": "",
+    "listCoverSelector": "div.image img[data-original], div.image img[src], img",
+    "listLatestChapterSelector": "ul.comic-item li.chapter:first-child a",
+    "listStatusSelector": "",
+    "detailTitleSelector": "h1.title-detail, h1",
+    "detailAuthorSelector": "li.author p.col-xs-8",
+    "detailCoverSelector": "meta[property='og:image'], .col-image img",
+    "detailDescriptionSelector": ".detail-content p, meta[name='description']",
+    "detailStatusSelector": "li.status p.col-xs-8",
+    "detailGenreSelector": "li.kind a",
+    "detailChapterListUrlSelector": "",
+    "chapterListSelector": "#nt_listchapter ul li.row .chapter a, #nt_listchapter ul li.row a",
+    "chapterListReverse": true,
+    "chapterPageUrlTemplate": "{novelUrl}",
+    "chapterTitleSelector": "h1.txt-primary, h1",
+    "chapterContentSelector": "div.reading-detail",
+    "chapterImageSelector": "div.reading-detail div.page-chapter img, div.page-chapter img",
+    "removeElementsSelector": "script, style, noscript, iframe",
+    "prevChapterSelector": "a.prev.a_prev, a.a_prev",
+    "nextChapterSelector": "a.next.a_next, a.a_next",
+    "invalidCoverPatterns": [
+      "brandview",
+      "logo",
+      "avatar"
+    ]
+  },
+  "cleanRules": [],
+  "categories": [
+    {
+      "name": "Mới Cập Nhật",
+      "urlOrPath": "tim-kiem-nang-cao?sort=0",
+      "pageUrlOrPath": "tim-kiem-nang-cao?sort=0&page={page}",
+      "group": "Danh sách",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Xem Nhiều Nhất",
+      "urlOrPath": "tim-kiem-nang-cao?sort=1",
+      "pageUrlOrPath": "tim-kiem-nang-cao?sort=1&page={page}",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Hoàn Thành",
+      "urlOrPath": "tim-kiem-nang-cao?status=1",
+      "pageUrlOrPath": "tim-kiem-nang-cao?status=1&page={page}",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Action",
+      "urlOrPath": "the-loai/action",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Adventure",
+      "urlOrPath": "the-loai/adventure",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Fantasy",
+      "urlOrPath": "the-loai/fantasy",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Romance",
+      "urlOrPath": "the-loai/romance",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngôn Tình",
+      "urlOrPath": "the-loai/ngon-tinh",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Manhwa",
+      "urlOrPath": "the-loai/manhwa",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Manhua",
+      "urlOrPath": "the-loai/manhua",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Manga",
+      "urlOrPath": "the-loai/manga",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Màu",
+      "urlOrPath": "the-loai/truyen-mau",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Xuyên Không",
+      "urlOrPath": "the-loai/xuyen-khong",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Chuyển Sinh",
+      "urlOrPath": "the-loai/chuyen-sinh",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Martial Arts",
+      "urlOrPath": "the-loai/martial-arts",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Comedy",
+      "urlOrPath": "the-loai/comedy",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Drama",
+      "urlOrPath": "the-loai/drama",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Shounen",
+      "urlOrPath": "the-loai/shounen",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Seinen",
+      "urlOrPath": "the-loai/seinen",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "School Life",
+      "urlOrPath": "the-loai/school-life",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Slice of Life",
+      "urlOrPath": "the-loai/slice-of-life",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Mystery",
+      "urlOrPath": "the-loai/mystery",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Sci-fi",
+      "urlOrPath": "the-loai/sci-fi",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
+  ]
+}

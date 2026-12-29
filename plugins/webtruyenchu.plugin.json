@@ -4,7 +4,7 @@
   "version": "1.0.1",
   "author": "Truyện TTS",
   "description": "Kho truyện chữ tiếng Việt bản dịch mượt, chương dài chất lượng (~10.000 ký tự/chương), cực mạnh về Tiên hiệp, Huyền huyễn, Kiếm hiệp, Khoa huyễn, Trinh thám, Đô thị. Miễn phí 100%, không chương VIP, không cần đăng nhập, tải mục lục JSON siêu nhanh.",
-  "changelog": "- Sửa triệt để selector mục lục HTML dự phòng (chỉ lấy danh sách chương chuẩn ol.grid, loại bỏ nút Đọc từ đầu, bỏ 6 chương mới nhất bị trộn ngược đầu danh sách và lọc sạch nhãn ngày tháng 'ngày trước').\n- Giữ nguyên API mục lục JSON phân trang đầy đủ toàn bộ các trang chương.",
+  "changelog": "- Sửa lỗi lấy danh sách chương sai thứ tự, bỏ ngày đăng thừa và hiển thị đủ các trang chương.",
   "language": "vi",
   "baseUrl": "https://webtruyenchu.com",
   "mirrorUrls": [],

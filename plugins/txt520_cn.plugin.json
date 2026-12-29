@@ -4,7 +4,7 @@
   "version": "1.0.2",
   "author": "Truyện TTS",
   "description": "Kho truyện tiếng Trung bản text siêu nhẹ từ txt520.com (không ảnh bìa, tải rất nhanh, miễn phí 100%), đầy đủ 21 bảng xếp hạng & thể loại, tự động chuyển Phồn→Giản và dịch sang tiếng Việt. Không cần đăng nhập.",
-  "changelog": "- Khóa selector ảnh lưới cho kho text thuần để hiển thị bìa sách Typography sắc nét, tránh bắt nhầm icon nhỏ.",
+  "changelog": "- Cải thiện hiển thị bìa sách gọn đẹp hơn, sửa lỗi tìm kiếm và bổ sung nhãn Hoàn thành / Đang ra.",
   "language": "zh",
   "baseUrl": "https://www.txt520.com",
   "mirrorUrls": [],

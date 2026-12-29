@@ -4,7 +4,7 @@
   "version": "1.1.1",
   "author": "Truyện TTS",
   "description": "Kho truyện Phồn thể Đài Loan cực lớn (cùng hệ thống siêu phong phú với 69shuba), cập nhật nhanh từng giờ với đầy đủ 4 Bảng xếp hạng (Hot Mới, Top Tuần, Đề Cử, Hoàn Thành) và 10 Thể loại phân trang đầy đủ Trang 2+ (Huyền huyễn, Võ hiệp Tiên hiệp, Đô thị, Lịch sử, Khoa huyễn, Võng du, Kinh dị, Ngôn tình, Đồng nhân...). Tự động chuyển Giản thể & dịch sang tiếng Việt, miễn phí 100%, không chương VIP, không cần đăng nhập.",
-  "changelog": "- Nạp trọn bộ danh sách chương qua endpoint AJAX /ajax_novels/chapterlist/{bookId}.html (khắc phục giới hạn chỉ hiện 36 chương xem trước).\n- Đầy đủ 14 danh mục (4 Bảng xếp hạng + 10 Thể loại) phân trang Trang 2+.",
+  "changelog": "- Sửa lỗi chỉ lấy được 36 chương đầu, bổ sung đầy đủ 14 thể loại và hỗ trợ xem trang tiếp theo.",
   "language": "zh",
   "baseUrl": "https://twkan.com",
   "mirrorUrls": [

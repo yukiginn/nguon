@@ -4,7 +4,7 @@
   "version": "1.0.1",
   "author": "Truyện TTS",
   "description": "Thư viện tiểu thuyết & văn học kinh điển Trung Quốc siêu nhẹ (dạng text không ảnh bìa, gần như 100% ĐÃ HOÀN THÀNH FULL) gồm Võ hiệp, Huyền huyễn (Long Tộc, Cửu Châu...), Tiên hiệp tu chân, Xuyên không ngôn tình, Khoa huyễn, Kinh dị và Văn học kinh điển. Tự động dịch tiếng Việt, miễn phí 100%, không chương VIP, không cần đăng nhập.",
-  "changelog": "- Sửa lỗi nhận nhầm icon mũi tên nhỏ (ar.gif 12×8px) làm ảnh bìa bị nhòe trên lưới truyện; tự động vẽ bìa sách Typography sắc nét cho kho văn bản thuần.",
+  "changelog": "- Sửa lỗi hiển thị ảnh bìa bị nhòe trên danh sách truyện.",
   "language": "zh",
   "baseUrl": "https://www.kanunu8.com",
   "mirrorUrls": [

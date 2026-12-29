@@ -4,7 +4,7 @@
   "version": "1.1.1",
   "author": "Truyện TTS",
   "description": "Nền tảng đọc truyện Phồn thể Đài Loan tốc độ cao (sto9.com / 思兔閱讀), cực phong phú các đầu truyện hot Qidian với đầy đủ 4 Bảng xếp hạng (Hot Mới, Top Tuần, Đề Cử, Hoàn Thành) và 10 Thể loại phân trang đầy đủ Trang 2+ (Huyền huyễn, Võ hiệp Tiên hiệp, Đô thị, Lịch sử, Khoa huyễn, Võng du, Kinh dị, Ngôn tình, Đồng nhân...). Tự động lọc sạch watermark, chuyển Phồn→Giản và dịch sang tiếng Việt. Miễn phí 100%, không chương VIP, không cần đăng nhập.",
-  "changelog": "- Nạp trọn bộ danh sách chương qua endpoint AJAX /ajax_novels/chapterlist/{bookId}.html (khắc phục giới hạn chỉ hiện 36 chương xem trước).\n- Đầy đủ 14 danh mục (4 Bảng xếp hạng + 10 Thể loại) phân trang Trang 2+.",
+  "changelog": "- Sửa lỗi chỉ lấy được 36 chương đầu, bổ sung đầy đủ 14 thể loại và sửa lỗi không tải được trang 2.",
   "language": "zh",
   "baseUrl": "https://sto9.com",
   "mirrorUrls": [

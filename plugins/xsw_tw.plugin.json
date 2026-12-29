@@ -4,7 +4,7 @@
   "version": "1.0.1",
   "author": "Truyện TTS",
   "description": "Kho truyện Phồn thể Đài Loan phong phú từ xsw.tw (bản di động UTF-8 tốc độ cao, không mã hóa), tự động chuyển Giản thể và dịch sang tiếng Việt. Không cần đăng nhập.",
-  "changelog": "- Mở rộng nhận diện phân trang mục lục vượt mốc 500 trang (hỗ trợ truyện dài >10.000 chương / 532+ trang đầy đủ).",
+  "changelog": "- Sửa lỗi hiển thị thiếu số trang mục lục ở các bộ truyện dài nhiều chương.",
   "language": "zh",
   "baseUrl": "https://m.xsw.tw",
   "mirrorUrls": [],
@@ -53,23 +53,103 @@
     "coverFallbackTemplate": "https://img.xsw.tw/{bookIdDiv1000}/{bookId}/{bookId}s.jpg"
   },
   "cleanRules": [
-    { "pattern": ">>章節報錯<<|>>章节报错<<", "replacement": "", "isRegex": true, "ignoreCase": true },
-    { "pattern": "台灣小說網|台湾小说网|m\\.xsw\\.tw|www\\.xsw\\.tw", "replacement": "", "isRegex": true, "ignoreCase": true },
-    { "pattern": "\\(本章完\\)|本章完|請收藏本站.*", "replacement": "", "isRegex": true, "ignoreCase": true }
+    {
+      "pattern": ">>章節報錯<<|>>章节报错<<",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "台灣小說網|台湾小说网|m\\.xsw\\.tw|www\\.xsw\\.tw",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "\\(本章完\\)|本章完|請收藏本站.*",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
   ],
   "categories": [
-    { "name": "Bảng Tổng Đọc Nhiều", "urlOrPath": "top_allvisit_{page}.html", "group": "Bảng xếp hạng", "isDefaultHome": true },
-    { "name": "Mới Cập Nhật", "urlOrPath": "top_lastupdate_{page}.html", "group": "Bảng xếp hạng", "isDefaultHome": false },
-    { "name": "Đề Cử Tuần", "urlOrPath": "top_weekvote_{page}.html", "group": "Bảng xếp hạng", "isDefaultHome": false },
-    { "name": "Truyện Mới Nhập Kho", "urlOrPath": "top_postdate_{page}.html", "group": "Bảng xếp hạng", "isDefaultHome": false },
-    { "name": "Truyện Đã Hoàn Thành", "urlOrPath": "quanben.html", "group": "Bảng xếp hạng", "isDefaultHome": false },
-    { "name": "Huyền Huyễn Ma Pháp", "urlOrPath": "fenlei1_{page}.html", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Võ Hiệp Tu Chân", "urlOrPath": "fenlei2_{page}.html", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Đô Thị Thanh Xuân", "urlOrPath": "fenlei3_{page}.html", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Lịch Sử Quân Sự", "urlOrPath": "fenlei4_{page}.html", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Võng Du Cạnh Kỹ", "urlOrPath": "fenlei5_{page}.html", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Khoa Huyễn", "urlOrPath": "fenlei6_{page}.html", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Khủng Bố Linh Dị", "urlOrPath": "fenlei7_{page}.html", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Tổng Hợp & Khác", "urlOrPath": "fenlei8_{page}.html", "group": "Thể loại", "isDefaultHome": false }
+    {
+      "name": "Bảng Tổng Đọc Nhiều",
+      "urlOrPath": "top_allvisit_{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Mới Cập Nhật",
+      "urlOrPath": "top_lastupdate_{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đề Cử Tuần",
+      "urlOrPath": "top_weekvote_{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Mới Nhập Kho",
+      "urlOrPath": "top_postdate_{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Đã Hoàn Thành",
+      "urlOrPath": "quanben.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền Huyễn Ma Pháp",
+      "urlOrPath": "fenlei1_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võ Hiệp Tu Chân",
+      "urlOrPath": "fenlei2_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đô Thị Thanh Xuân",
+      "urlOrPath": "fenlei3_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Lịch Sử Quân Sự",
+      "urlOrPath": "fenlei4_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võng Du Cạnh Kỹ",
+      "urlOrPath": "fenlei5_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khoa Huyễn",
+      "urlOrPath": "fenlei6_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khủng Bố Linh Dị",
+      "urlOrPath": "fenlei7_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tổng Hợp & Khác",
+      "urlOrPath": "fenlei8_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
   ]
 }

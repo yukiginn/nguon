@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "author": "Truyện TTS",
   "description": "Kho truyện convert & truyện dịch chọn lọc từ nhiều nguồn lớn, cực mạnh về Kỳ huyễn, Huyền huyễn, Tiên hiệp, Võng du, Khoa huyễn, Đồng nhân, Mạt thế, Linh dị (16 thể loại chính). Mục lục trọn bộ chia quyển 1 trang, miễn phí 100%, không chương VIP, không cần đăng nhập.",
-  "changelog": "- Ra mắt nguồn Kỳ Huyễn (kyhuyen.com) đầy đủ danh sách Convert/Dịch/Hoàn thành, 16 thể loại, tìm kiếm chuẩn, tự động loại bỏ tab Mới nhất trùng lặp để sắp xếp chương từ Cũ→Mới.",
+  "changelog": "- Ra mắt nguồn Kỳ Huyễn (kyhuyen.com) đầy đủ danh sách Convert/Dịch/Hoàn thành, 16 thể loại, tìm kiếm chuẩn và mục lục chia quyển sạch.",
   "language": "vi",
   "baseUrl": "https://kyhuyen.com",
   "mirrorUrls": [],
