@@ -1,0 +1,283 @@
+{
+  "id": "plugin_metruyenchu_co",
+  "name": "Mê Truyện Chữ (MTC)",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Kho truyện dịch chọn lọc tiếng Việt cập nhật nhanh với nhiều thể loại phong phú như Huyền Huyễn, Tiên Hiệp, Đô Thị, Hệ Thống, Xuyên Qua, Trọng Sinh. Đầy đủ mục lục, đọc mượt và không cần đăng nhập.",
+  "changelog": "- Ra mắt nguồn Mê Truyện Chữ (MTC) với đầy đủ truyện mới, truyện chọn lọc, truyện hoàn thành, bảng xếp hạng và 36 thể loại phổ biến.\n- Hỗ trợ tìm kiếm nhanh, hiển thị đầy đủ danh sách chương, ảnh bìa sắc nét và nhãn trạng thái Đang ra / Hoàn thành.",
+  "language": "vi",
+  "baseUrl": "https://metruyenchu.co",
+  "mirrorUrls": [],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "searchMethod": "GET",
+  "requestDelayMs": 150,
+  "chapterPageSize": 100,
+  "defaultCategory": "Truyện Mới Cập Nhật",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{categoryUrl}?page={page}",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/tim-kiem?q={query}&page={page}",
+    "listItemSelector": "main div.grid > div:has(a[href^='/truyen/']), main div.flex:has(img):has(a[href^='/truyen/'])",
+    "listTitleSelector": "a[href^='/truyen/'] p.font-semibold, a[href^='/truyen/'] h3.font-semibold, a[href^='/truyen/']:has(p), a[href^='/truyen/']:has(h3)",
+    "listAuthorSelector": "a[href^='/tac-gia/'] span, a[href^='/tac-gia/']",
+    "listCoverSelector": "img[data-nimg], img",
+    "listLatestChapterSelector": "a[href*='/chuong-']",
+    "listStatusSelector": "div.border-primary, span.status",
+    "blockedUrlPatterns": [
+      "/danh-sach/",
+      "/xep-hang/",
+      "/tac-gia/",
+      "/tim-kiem"
+    ],
+    "detailTitleSelector": "main h1, h1",
+    "detailAuthorSelector": "main a[href^='/tac-gia/'] span, main a[href^='/tac-gia/']",
+    "detailCoverSelector": "main img[data-nimg], meta[property='og:image']",
+    "detailDescriptionSelector": "main div.prose, div.prose",
+    "detailStatusSelector": "main ul li div.border-primary, main ul li div",
+    "detailGenreSelector": "main ul li a[href^='/danh-sach/']",
+    "detailChapterListUrlSelector": "",
+    "chapterListSelector": "main a[href*='/chuong-']",
+    "chapterListReverse": false,
+    "chapterPageUrlTemplate": "{novelUrl}",
+    "chapterTitleSelector": "main h1, h1",
+    "chapterContentSelector": "main article, article",
+    "removeElementsSelector": "script, style, noscript, iframe, svg, button, .ads",
+    "prevChapterSelector": "a[aria-label='Chương trước']",
+    "nextChapterSelector": "a[aria-label='Chương sau']",
+    "chapterApiConfig": {
+      "mode": "next_rsc_chapters",
+      "bookIdRegex": "\\\\?\"bookId\\\\?\":\\\\?\"([a-f0-9]{16,32})\\\\?\"",
+      "contentField": "actionGetChapters",
+      "itemSelector": "4021fbce88aca9e0a0cf6f92c0fe2fd4bab158064b"
+    }
+  },
+  "cleanRules": [
+    {
+      "pattern": "metruyenchu\\.co|Bạn đang đọc truyện tại\\s*\\S*",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Truyện Mới Cập Nhật",
+      "urlOrPath": "danh-sach/truyen-moi",
+      "group": "Danh sách",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Truyện Chọn Lọc",
+      "urlOrPath": "danh-sach/truyen-chon-loc",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Full",
+      "urlOrPath": "danh-sach/truyen-full",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Top Lượt Đọc",
+      "urlOrPath": "xep-hang/luot-doc",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Top Đánh Giá",
+      "urlOrPath": "xep-hang/danh-gia",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Top Yêu Thích",
+      "urlOrPath": "xep-hang/yeu-thich",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền Huyễn",
+      "urlOrPath": "danh-sach/huyen-huyen",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tiên Hiệp",
+      "urlOrPath": "danh-sach/tien-hiep",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đô Thị",
+      "urlOrPath": "danh-sach/do-thi",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hệ Thống",
+      "urlOrPath": "danh-sach/he-thong",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trọng Sinh",
+      "urlOrPath": "danh-sach/trong-sinh",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Xuyên Qua",
+      "urlOrPath": "danh-sach/xuyen-qua",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kiếm Hiệp",
+      "urlOrPath": "danh-sach/kiem-hiep",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võ Hiệp",
+      "urlOrPath": "danh-sach/vo-hiep",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khoa Huyễn",
+      "urlOrPath": "danh-sach/khoa-huyen",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền Nghi",
+      "urlOrPath": "danh-sach/huyen-nghi",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kinh Khủng Linh Dị",
+      "urlOrPath": "danh-sach/kinh-khung-linh-di",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Mạt Thế Nguy Cơ",
+      "urlOrPath": "danh-sach/mat-the-nguy-co",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tận Thế Cầu Sinh",
+      "urlOrPath": "danh-sach/tan-the-cau-sinh",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Lịch Sử Quân Sự",
+      "urlOrPath": "danh-sach/lich-su-quan-su",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võng Du",
+      "urlOrPath": "danh-sach/vong-du",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đồng Nhân",
+      "urlOrPath": "danh-sach/dong-nhan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Anime Diễn Sinh",
+      "urlOrPath": "danh-sach/anime-dien-sinh",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Làm Ruộng",
+      "urlOrPath": "danh-sach/lam-ruong",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Không Gian",
+      "urlOrPath": "danh-sach/khong-gian",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đô Thị Dị Năng",
+      "urlOrPath": "danh-sach/do-thi-di-nang",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đô Thị Cao Võ",
+      "urlOrPath": "danh-sach/do-thi-cao-vo",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hiện Đại Ngôn Tình",
+      "urlOrPath": "danh-sach/hien-dai-ngon-tinh",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cổ Đại Tình Duyên",
+      "urlOrPath": "danh-sach/co-dai-tinh-duyen",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngọt Sủng",
+      "urlOrPath": "danh-sach/ngot-sung",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Nữ Cường",
+      "urlOrPath": "danh-sach/nu-cuong",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cung Đấu Trạch Đấu",
+      "urlOrPath": "danh-sach/cung-dau-trach-dau",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Sảng Văn",
+      "urlOrPath": "danh-sach/sang-van",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Vô Địch",
+      "urlOrPath": "danh-sach/vo-dich",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Light Novel",
+      "urlOrPath": "danh-sach/light-novel",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kỳ Ảo",
+      "urlOrPath": "danh-sach/ky-ao",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
+  ]
+}

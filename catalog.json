@@ -1,6 +1,6 @@
 {
   "name": "Truyện TTS",
-  "version": "4.4.0",
+  "version": "4.5.0",
   "updatedAt": "2026-12-29",
   "description": "Kho nguồn truyện tiếng Việt và tiếng Trung tự động dịch sang tiếng Việt.",
   "moviePluginFile": "phimai_sources.plugin.json",
@@ -492,6 +492,19 @@
       "enabled": true,
       "file": "plugins/truyenqq.plugin.json",
       "downloadWarning": "Nguồn TruyenQQ hạn chế tốc độ tải liên tiếp quá nhanh. Hệ thống đã tự giãn nhịp để đọc ảnh ổn định hơn."
+    },
+    {
+      "id": "plugin_metruyenchu_co",
+      "name": "Mê Truyện Chữ (MTC)",
+      "version": "1.0.0",
+      "author": "Truyện TTS",
+      "description": "Kho truyện dịch chọn lọc tiếng Việt cập nhật nhanh với nhiều thể loại phong phú như Huyền Huyễn, Tiên Hiệp, Đô Thị, Hệ Thống, Xuyên Qua, Trọng Sinh. Đầy đủ mục lục, đọc mượt và không cần đăng nhập.",
+      "changelog": "- Ra mắt nguồn Mê Truyện Chữ (MTC) với đầy đủ truyện mới, truyện chọn lọc, truyện hoàn thành, bảng xếp hạng và 36 thể loại phổ biến.\n- Hỗ trợ tìm kiếm nhanh, hiển thị đầy đủ danh sách chương, ảnh bìa sắc nét và nhãn trạng thái Đang ra / Hoàn thành.",
+      "language": "vi",
+      "baseUrl": "https://metruyenchu.co",
+      "driverType": "configurable_css",
+      "enabled": true,
+      "file": "plugins/metruyenchu_co.plugin.json"
     }
   ],
   "videoPluginFile": "phimai_sources.plugin.json",
