@@ -1,16 +1,14 @@
 {
   "id": "plugin_dichtienghoa",
   "name": "Dịch Tiếng Hoa",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "author": "Truyện TTS",
   "description": "Kho truyện Trung Quốc dịch tiếng Việt cập nhật liên tục trên Dịch Tiếng Hoa. Hỗ trợ đăng nhập tài khoản để đọc chương VIP/thành viên.",
-  "changelog": "- Khôi phục đúng tên miền chính dichtienghoa.app (dự phòng dichtienghoa.net). Lưu ý: nếu mạng nhà mạng Việt Nam chặn truy cập, hãy bật DNS riêng 1.1.1.1 hoặc VPN.",
-  "downloadWarning": "Nguồn Dịch Tiếng Hoa có giới hạn tốc độ tải và có chương VIP. Tải quá nhanh hoặc quá nhiều chương cùng lúc có thể bị tạm chặn IP. Khuyên tải từng đợt 50–100 chương.",
+  "changelog": "- Chuyển tên miền chính sang https://dichtienghoa.net (khắc phục lỗi treo do tên miền .app cũ đã ngừng hoạt động).\n- Bổ sung nhận diện nhãn trạng thái Hoàn thành / Đang ra.",
+  "downloadWarning": "Nguồn Dịch Tiếng Hoa (dichtienghoa.net) có giới hạn tốc độ tải, chương VIP và có thể bị nhà mạng Việt Nam chặn (hãy bật DNS 1.1.1.1 trong App hoặc VPN). Khuyên tải từng đợt vừa phải.",
   "language": "vi",
-  "baseUrl": "https://dichtienghoa.app",
-  "mirrorUrls": [
-    "https://dichtienghoa.net"
-  ],
+  "baseUrl": "https://dichtienghoa.net",
+  "mirrorUrls": [],
   "driverType": "configurable_css",
   "charset": "UTF-8",
   "convertTraditionalToSimplified": false,
@@ -22,7 +20,7 @@
   "enabled": true,
   "authConfig": {
     "supportsLogin": true,
-    "loginUrl": "https://dichtienghoa.app/",
+    "loginUrl": "https://dichtienghoa.net/",
     "loginHint": "Đăng nhập tài khoản Dịch Tiếng Hoa nếu cần đọc chương VIP và vượt xác minh Cloudflare.",
     "authCookieKeys": [
       "cf_clearance"
@@ -110,7 +108,8 @@
       "itemUrlTemplate": "{baseUrl}/truyen/{bookId}/{id}",
       "idExtractRegex": "/truyen/(\\d+)",
       "pageSize": 300
-    }
+    },
+    "listStatusSelector": ".status-tag, .story-status"
   },
   "cleanRules": [
     {
@@ -127,20 +126,95 @@
     }
   ],
   "categories": [
-    { "name": "Mới cập nhật", "urlOrPath": "sort=updatedAt:desc", "group": "Danh sách", "isDefaultHome": true },
-    { "name": "Mới thêm vào", "urlOrPath": "sort=createdAt:desc", "group": "Danh sách", "isDefaultHome": false },
-    { "name": "Truyện hoàn thành", "urlOrPath": "status=completed&sort=updatedAt:desc", "group": "Danh sách", "isDefaultHome": false },
-    { "name": "Đang cập nhật", "urlOrPath": "status=ongoing&sort=updatedAt:desc", "group": "Danh sách", "isDefaultHome": false },
-    { "name": "Tiên hiệp", "urlOrPath": "category=Tiên%20hiệp&sort=updatedAt:desc", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Huyền huyễn", "urlOrPath": "category=Huyền%20huyền&sort=updatedAt:desc", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Đô thị", "urlOrPath": "category=Đô%20Thị&sort=updatedAt:desc", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Ngôn tình", "urlOrPath": "category=Ngôn%20tình&sort=updatedAt:desc", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Light novel", "urlOrPath": "category=Light%20novel&sort=updatedAt:desc", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Đồng nhân", "urlOrPath": "category=Đồng%20nhân&sort=updatedAt:desc", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Xuyên việt", "urlOrPath": "category=Xuyên%20việt&sort=updatedAt:desc", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Kỳ huyễn", "urlOrPath": "category=Kỳ%20huyền&sort=updatedAt:desc", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Huyền nghi", "urlOrPath": "category=Huyền%20nghi&sort=updatedAt:desc", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Linh dị", "urlOrPath": "category=Linh%20dị&sort=updatedAt:desc", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Võng du", "urlOrPath": "category=Võng%20du&sort=updatedAt:desc", "group": "Thể loại", "isDefaultHome": false }
+    {
+      "name": "Mới cập nhật",
+      "urlOrPath": "sort=updatedAt:desc",
+      "group": "Danh sách",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Mới thêm vào",
+      "urlOrPath": "sort=createdAt:desc",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện hoàn thành",
+      "urlOrPath": "status=completed&sort=updatedAt:desc",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đang cập nhật",
+      "urlOrPath": "status=ongoing&sort=updatedAt:desc",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tiên hiệp",
+      "urlOrPath": "category=Tiên%20hiệp&sort=updatedAt:desc",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền huyễn",
+      "urlOrPath": "category=Huyền%20huyền&sort=updatedAt:desc",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đô thị",
+      "urlOrPath": "category=Đô%20Thị&sort=updatedAt:desc",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngôn tình",
+      "urlOrPath": "category=Ngôn%20tình&sort=updatedAt:desc",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Light novel",
+      "urlOrPath": "category=Light%20novel&sort=updatedAt:desc",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đồng nhân",
+      "urlOrPath": "category=Đồng%20nhân&sort=updatedAt:desc",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Xuyên việt",
+      "urlOrPath": "category=Xuyên%20việt&sort=updatedAt:desc",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kỳ huyễn",
+      "urlOrPath": "category=Kỳ%20huyền&sort=updatedAt:desc",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền nghi",
+      "urlOrPath": "category=Huyền%20nghi&sort=updatedAt:desc",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Linh dị",
+      "urlOrPath": "category=Linh%20dị&sort=updatedAt:desc",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võng du",
+      "urlOrPath": "category=Võng%20du&sort=updatedAt:desc",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
   ]
 }

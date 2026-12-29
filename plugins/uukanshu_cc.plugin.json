@@ -1,10 +1,10 @@
 {
   "id": "plugin_uukanshu_cc",
   "name": "UU Khán Thư (UUkanshu)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Truyện TTS",
   "description": "Kho truyện Phồn thể miễn phí nổi tiếng từ UU看書 (uukanshu.cc), đầy đủ bảng xếp hạng, 10 thể loại, mục lục trọn bộ và tự động dịch sang tiếng Việt. Không cần đăng nhập.",
-  "changelog": "- Ra mắt nguồn UU Khán Thư (uukanshu.cc) với 18 danh mục, ảnh bìa HD, tìm kiếm, tự động chuyển Phồn→Giản và dịch tiếng Việt.",
+  "changelog": "- Sửa lỗi mã hóa 2 lần từ khóa tìm kiếm POST.\n- Bổ sung nhận diện nhãn trạng thái Hoàn thành / Đang ra.",
   "language": "zh",
   "baseUrl": "https://uukanshu.cc",
   "mirrorUrls": [],
@@ -12,7 +12,7 @@
   "charset": "UTF-8",
   "convertTraditionalToSimplified": true,
   "searchMethod": "POST",
-  "searchBodyTemplate": "searchkey={query}&searchtype=all",
+  "searchBodyTemplate": "searchkey={rawQuery}&searchtype=all",
   "requestDelayMs": 250,
   "chapterPageSize": 100,
   "defaultCategory": "Bảng Tổng Đọc Nhiều",
@@ -48,30 +48,131 @@
     "prevChapterSelector": ".toolbar a:contains(上一章):not([href*='lastchapter'])",
     "nextChapterSelector": ".toolbar a:contains(下一章):not([href*='lastchapter'])",
     "bookIdExtractRegex": "/book/(\\d+)",
-    "coverFallbackTemplate": "https://image.uukanshu.cc/{bookIdDiv1000}/{bookId}/{bookId}s.jpg"
+    "coverFallbackTemplate": "https://image.uukanshu.cc/{bookIdDiv1000}/{bookId}/{bookId}s.jpg",
+    "listStatusSelector": ".bookinfo .booktag span.red, .bookinfo span.red, .status"
   },
   "cleanRules": [
-    { "pattern": "UU看書|UU看书|uukanshu\\.cc|www\\.uukanshu\\.cc", "replacement": "", "isRegex": true, "ignoreCase": true },
-    { "pattern": "\\(本章完\\)|本章完|請記住本站域名.*", "replacement": "", "isRegex": true, "ignoreCase": true }
+    {
+      "pattern": "UU看書|UU看书|uukanshu\\.cc|www\\.uukanshu\\.cc",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "\\(本章完\\)|本章完|請記住本站域名.*",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
   ],
   "categories": [
-    { "name": "Bảng Tổng Đọc Nhiều", "urlOrPath": "top/allvisit_{page}.html", "group": "Bảng xếp hạng", "isDefaultHome": true },
-    { "name": "Mới Cập Nhật", "urlOrPath": "top/lastupdate_{page}.html", "group": "Bảng xếp hạng", "isDefaultHome": false },
-    { "name": "Đọc Nhiều Tháng", "urlOrPath": "top/monthvisit_{page}.html", "group": "Bảng xếp hạng", "isDefaultHome": false },
-    { "name": "Đọc Nhiều Tuần", "urlOrPath": "top/weekvisit_{page}.html", "group": "Bảng xếp hạng", "isDefaultHome": false },
-    { "name": "Đề Cử Tổng", "urlOrPath": "top/allvote_{page}.html", "group": "Bảng xếp hạng", "isDefaultHome": false },
-    { "name": "Đề Cử Tuần", "urlOrPath": "top/weekvote_{page}.html", "group": "Bảng xếp hạng", "isDefaultHome": false },
-    { "name": "Tổng Yêu Thích", "urlOrPath": "top/goodnum_{page}.html", "group": "Bảng xếp hạng", "isDefaultHome": false },
-    { "name": "Truyện Đã Hoàn Thành", "urlOrPath": "quanben/{page}.html", "group": "Bảng xếp hạng", "isDefaultHome": false },
-    { "name": "Huyền Huyễn Kỳ Huyễn", "urlOrPath": "class_1_{page}.html", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Võ Hiệp Tiên Hiệp", "urlOrPath": "class_2_{page}.html", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Đô Thị Hiện Đại", "urlOrPath": "class_3_{page}.html", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Lịch Sử Quân Sự", "urlOrPath": "class_4_{page}.html", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Khoa Huyễn", "urlOrPath": "class_5_{page}.html", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Võng Du Cạnh Kỹ", "urlOrPath": "class_6_{page}.html", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Khủng Bố Linh Dị", "urlOrPath": "class_7_{page}.html", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Ngôn Tình", "urlOrPath": "class_8_{page}.html", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Đồng Nhân Anime", "urlOrPath": "class_9_{page}.html", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Thể Loại Khác", "urlOrPath": "class_10_{page}.html", "group": "Thể loại", "isDefaultHome": false }
+    {
+      "name": "Bảng Tổng Đọc Nhiều",
+      "urlOrPath": "top/allvisit_{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Mới Cập Nhật",
+      "urlOrPath": "top/lastupdate_{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đọc Nhiều Tháng",
+      "urlOrPath": "top/monthvisit_{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đọc Nhiều Tuần",
+      "urlOrPath": "top/weekvisit_{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đề Cử Tổng",
+      "urlOrPath": "top/allvote_{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đề Cử Tuần",
+      "urlOrPath": "top/weekvote_{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tổng Yêu Thích",
+      "urlOrPath": "top/goodnum_{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Đã Hoàn Thành",
+      "urlOrPath": "quanben/{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền Huyễn Kỳ Huyễn",
+      "urlOrPath": "class_1_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võ Hiệp Tiên Hiệp",
+      "urlOrPath": "class_2_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đô Thị Hiện Đại",
+      "urlOrPath": "class_3_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Lịch Sử Quân Sự",
+      "urlOrPath": "class_4_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khoa Huyễn",
+      "urlOrPath": "class_5_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võng Du Cạnh Kỹ",
+      "urlOrPath": "class_6_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khủng Bố Linh Dị",
+      "urlOrPath": "class_7_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngôn Tình",
+      "urlOrPath": "class_8_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đồng Nhân Anime",
+      "urlOrPath": "class_9_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Thể Loại Khác",
+      "urlOrPath": "class_10_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
   ]
 }

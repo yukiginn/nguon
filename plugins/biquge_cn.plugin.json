@@ -1,10 +1,10 @@
 {
   "id": "plugin_biquge_cn",
   "name": "Bút Thú Các (Biquge)",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "author": "Truyện TTS",
   "description": "Kho truyện tiếng Trung tổng hợp hơn 3.000 đầu truyện, tự động dịch tiếng Việt. Không cần đăng nhập.",
-  "changelog": "- Đổi trang mặc định sang Bảng Xếp Hạng giúp mở nguồn nhanh gấp 10 lần (tải 25KB thay vì 3.000 truyện cùng lúc).",
+  "changelog": "- Bật phân trang Trang 2+ đầy đủ cho Bảng Xếp Hạng, Truyện Hoàn Thành và cả 7 thể loại.\n- Bổ sung nhận diện nhãn trạng thái Hoàn thành / Đang ra.",
   "language": "zh",
   "baseUrl": "https://www.8tsw.com",
   "mirrorUrls": [],
@@ -18,7 +18,7 @@
   "selectors": {
     "listUrlTemplate": "{baseUrl}/{categoryPath}",
     "listPageUrlTemplate": "{categoryUrl}",
-    "listPaginationSupported": false,
+    "listPaginationSupported": true,
     "searchUrlTemplate": "{baseUrl}/modules/article/search.php?searchkey={query}",
     "listItemSelector": "#hotcontent .item, #newscontent .l ul li, #newscontent .r ul li, .novellist ul li, .box ul li:not(.ltitle), table.grid tr:has(td.odd)",
     "listTitleSelector": "dl dt a, span.s2 a, td:nth-child(1) a, a[href*='_']",
@@ -45,23 +45,98 @@
       "http://www.8tsw.com": "https://www.8tsw.com"
     },
     "bookIdExtractRegex": "/\\d+_(\\d+)/",
-    "coverFallbackTemplate": "https://www.8tsw.com/files/article/image/{bookIdDiv1000}/{bookId}/{bookId}s.jpg"
+    "coverFallbackTemplate": "https://www.8tsw.com/files/article/image/{bookIdDiv1000}/{bookId}/{bookId}s.jpg",
+    "listStatusSelector": ".status, span.s4"
   },
   "cleanRules": [
-    { "pattern": "笔趣阁|www\\.8tsw\\.com|8tsw\\.com|biquge5200\\.cc|bqg9\\.xyz|请记住本书首发域名.*", "replacement": "", "isRegex": true, "ignoreCase": true },
-    { "pattern": "天才一秒记住本站地址.*", "replacement": "", "isRegex": true, "ignoreCase": true }
+    {
+      "pattern": "笔趣阁|www\\.8tsw\\.com|8tsw\\.com|biquge5200\\.cc|bqg9\\.xyz|请记住本书首发域名.*",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "天才一秒记住本站地址.*",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
   ],
   "categories": [
-    { "name": "Bảng Xếp Hạng", "urlOrPath": "paihangbang/", "group": "Bảng xếp hạng", "isDefaultHome": true },
-    { "name": "Trang Chủ • Đề Cử", "urlOrPath": "", "group": "Bảng xếp hạng", "isDefaultHome": false },
-    { "name": "Truyện Đã Hoàn Thành", "urlOrPath": "wanben/1_1", "group": "Bảng xếp hạng", "isDefaultHome": false },
-    { "name": "Kho Truyện Tổng Hợp", "urlOrPath": "xiaoshuodaquan/", "group": "Bảng xếp hạng", "isDefaultHome": false },
-    { "name": "Huyền Huyễn", "urlOrPath": "xuanhuanxiaoshuo/", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Tu Chân Tiên Hiệp", "urlOrPath": "xiuzhenxiaoshuo/", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Đô Thị", "urlOrPath": "dushixiaoshuo/", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Xuyên Không Lịch Sử", "urlOrPath": "chuanyuexiaoshuo/", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Võng Du Cạnh Kỹ", "urlOrPath": "wangyouxiaoshuo/", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Khoa Huyễn", "urlOrPath": "kehuanxiaoshuo/", "group": "Thể loại", "isDefaultHome": false },
-    { "name": "Thể Loại Khác", "urlOrPath": "qitaxiaoshuo/", "group": "Thể loại", "isDefaultHome": false }
+    {
+      "name": "Bảng Xếp Hạng",
+      "urlOrPath": "paihangbang/",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": true,
+      "pageUrlOrPath": "wanben/1_{page}"
+    },
+    {
+      "name": "Trang Chủ • Đề Cử",
+      "urlOrPath": "",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Đã Hoàn Thành",
+      "urlOrPath": "wanben/1_1",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false,
+      "pageUrlOrPath": "wanben/1_{page}"
+    },
+    {
+      "name": "Kho Truyện Tổng Hợp",
+      "urlOrPath": "xiaoshuodaquan/",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền Huyễn",
+      "urlOrPath": "xuanhuanxiaoshuo/",
+      "group": "Thể loại",
+      "isDefaultHome": false,
+      "pageUrlOrPath": "xuanhuanxiaoshuo/1_{page}.html"
+    },
+    {
+      "name": "Tu Chân Tiên Hiệp",
+      "urlOrPath": "xiuzhenxiaoshuo/",
+      "group": "Thể loại",
+      "isDefaultHome": false,
+      "pageUrlOrPath": "xiuzhenxiaoshuo/2_{page}.html"
+    },
+    {
+      "name": "Đô Thị",
+      "urlOrPath": "dushixiaoshuo/",
+      "group": "Thể loại",
+      "isDefaultHome": false,
+      "pageUrlOrPath": "dushixiaoshuo/3_{page}.html"
+    },
+    {
+      "name": "Xuyên Không Lịch Sử",
+      "urlOrPath": "chuanyuexiaoshuo/",
+      "group": "Thể loại",
+      "isDefaultHome": false,
+      "pageUrlOrPath": "chuanyuexiaoshuo/4_{page}.html"
+    },
+    {
+      "name": "Võng Du Cạnh Kỹ",
+      "urlOrPath": "wangyouxiaoshuo/",
+      "group": "Thể loại",
+      "isDefaultHome": false,
+      "pageUrlOrPath": "wangyouxiaoshuo/5_{page}.html"
+    },
+    {
+      "name": "Khoa Huyễn",
+      "urlOrPath": "kehuanxiaoshuo/",
+      "group": "Thể loại",
+      "isDefaultHome": false,
+      "pageUrlOrPath": "kehuanxiaoshuo/6_{page}.html"
+    },
+    {
+      "name": "Thể Loại Khác",
+      "urlOrPath": "qitaxiaoshuo/",
+      "group": "Thể loại",
+      "isDefaultHome": false,
+      "pageUrlOrPath": "qitaxiaoshuo/7_{page}.html"
+    }
   ]
 }
