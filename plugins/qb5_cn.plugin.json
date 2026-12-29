@@ -1,10 +1,10 @@
 {
   "id": "plugin_qb5_cn",
   "name": "Toàn Bản Tiểu Thuyết (QB5)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Truyện TTS",
   "description": "Kho truyện tiếng Trung chuyên truyện FULL HOÀN THÀNH & truyện dài nổi tiếng (Huyền huyễn, Võ hiệp, Đô thị, Lịch sử, Võng du, Khoa huyễn, Ngôn tình) với kho tìm kiếm hàng chục nghìn đầu truyện. Tự động gộp chương nhiều trang, dịch sang tiếng Việt, miễn phí 100%, không chương VIP, không cần đăng nhập.",
-  "changelog": "- Ra mắt nguồn Toàn Bản Tiểu Thuyết (qb5.cc) hỗ trợ kho Toàn Bản (Full), Bảng xếp hạng, 8 thể loại, tìm kiếm GET siêu nhanh, phân trang mục lục và tự động gộp trang chương.",
+  "changelog": "- Nâng cấp phân trang mục lục nhận diện đầy đủ tất cả trang (1/N và index_N.html), khắc phục giới hạn mặc định 3 trang.",
   "language": "zh",
   "baseUrl": "https://www.qb5.cc",
   "mirrorUrls": [

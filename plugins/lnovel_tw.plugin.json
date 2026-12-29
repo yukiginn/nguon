@@ -1,10 +1,10 @@
 {
   "id": "plugin_lnovel_tw",
   "name": "Nhẹ Tiểu Thuyết (LNovel)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Truyện TTS",
   "description": "Thư viện Light Novel Nhật Bản bản Phồn thể siêu gọn nhẹ, tải nhanh (~0.4s/chương), văn bản sạch không quảng cáo. Đầy đủ 25+ danh mục & thể loại nổi tiếng (Kỳ ảo, Dị giới Isekai, Xuyên không, Ma pháp, Học đường, Tình yêu, Phiêu lưu, Hài hước, Khoa huyễn, Hậu cung, Trinh thám, Chữa lành, Bách hợp...), mục lục chia quyển rõ ràng, tự động chuyển Giản thể & dịch sang tiếng Việt. Miễn phí 100%, không chương VIP, không cần đăng nhập.",
-  "changelog": "- Ra mắt nguồn Nhẹ Tiểu Thuyết (lnovel.tw, dự phòng lnovel.org) hỗ trợ 26 bảng xếp hạng & thể loại Light Novel, tìm kiếm tên truyện, mục lục chia quyển đầy đủ và tự động dịch Phồn→Giản→Việt.",
+  "changelog": "- Nâng chất lượng ảnh bìa từ bản nén nhỏ (.small.webp 180×240) lên ảnh gốc sắc nét (270×360).",
   "language": "zh",
   "baseUrl": "https://lnovel.tw",
   "mirrorUrls": [
@@ -27,6 +27,9 @@
     "listTitleSelector": "a[href*='/books-']",
     "listAuthorSelector": "",
     "listCoverSelector": "img[src]",
+    "coverUrlReplacements": {
+      ".small.webp": ""
+    },
     "listLatestChapterSelector": "",
     "listStatusSelector": "",
     "detailTitleSelector": "article h1.h3, main h1, h1",

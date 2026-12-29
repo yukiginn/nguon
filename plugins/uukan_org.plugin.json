@@ -1,10 +1,10 @@
 {
   "id": "plugin_uukan_org",
   "name": "UU Khán Thư (UUkan.org)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Truyện TTS",
   "description": "Kho truyện chữ tiếng Trung Giản thể siêu nhẹ tốc độ cao (uukan.org, danh sách dạng text không tải ảnh nặng nhưng trang chi tiết có đầy đủ ảnh bìa WebP HD), cập nhật nhanh các bộ hot Qidian & Fanqie với 21 danh mục & thể loại (Bảng xếp hạng, Mới cập nhật, Toàn bản Full, Huyền huyễn, Tiên hiệp, Đô thị, Lịch sử, Khoa huyễn, Ngôn tình, Light Novel, Chư thiên vô hạn, Trọng sinh, Xuyên không...). Mục lục 500 chương/trang, tự động dịch tiếng Việt, miễn phí 100%, không chương VIP, không cần đăng nhập.",
-  "changelog": "- Ra mắt nguồn UU Khán Thư (uukan.org) hỗ trợ 21 danh mục & thể loại phân trang đầy đủ, tìm kiếm nhanh, mục lục 500 chương/trang và tự động dịch sang tiếng Việt.",
+  "changelog": "- Tối ưu hiển thị bìa sách Typography sắc nét trên lưới truyện text thuần (không bắt nhầm icon trang), vẫn giữ đầy đủ ảnh bìa WebP HD trên trang chi tiết.",
   "language": "zh",
   "baseUrl": "https://www.uukan.org",
   "mirrorUrls": [],
@@ -25,7 +25,12 @@
     "listItemSelector": "div.bookbox",
     "listTitleSelector": "h2.bookname a, .bookname a",
     "listAuthorSelector": "div.author:first-of-type",
-    "listCoverSelector": "",
+    "listCoverSelector": "img.no-cover-none",
+    "invalidCoverPatterns": [
+      "logo",
+      "icon",
+      "nocover"
+    ],
     "listLatestChapterSelector": "div.cat a",
     "listStatusSelector": "span.red, .booktag",
     "detailTitleSelector": "h1.booktitle, .bookinfo h1, h1",

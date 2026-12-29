@@ -1,10 +1,10 @@
 {
   "id": "plugin_kanunu8_cn",
   "name": "Nỗ Nỗ Thư Phường (Kanunu8)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Truyện TTS",
   "description": "Thư viện tiểu thuyết & văn học kinh điển Trung Quốc siêu nhẹ (dạng text không ảnh bìa, gần như 100% ĐÃ HOÀN THÀNH FULL) gồm Võ hiệp, Huyền huyễn (Long Tộc, Cửu Châu...), Tiên hiệp tu chân, Xuyên không ngôn tình, Khoa huyễn, Kinh dị và Văn học kinh điển. Tự động dịch tiếng Việt, miễn phí 100%, không chương VIP, không cần đăng nhập.",
-  "changelog": "- Ra mắt nguồn Nỗ Nỗ Thư Phường (kanunu8.com) hỗ trợ bảng mã GB18030, 14 chuyên mục văn học & tiểu thuyết hoàn thành, tải siêu nhanh và tự động dịch sang tiếng Việt.",
+  "changelog": "- Sửa lỗi nhận nhầm icon mũi tên nhỏ (ar.gif 12×8px) làm ảnh bìa bị nhòe trên lưới truyện; tự động vẽ bìa sách Typography sắc nét cho kho văn bản thuần.",
   "language": "zh",
   "baseUrl": "https://www.kanunu8.com",
   "mirrorUrls": [
@@ -26,12 +26,12 @@
     "listItemSelector": "tr:has(a[href*='/book']), li:has(a[href*='/book'])",
     "listTitleSelector": "a[href*='/book']",
     "listAuthorSelector": "",
-    "listCoverSelector": "",
+    "listCoverSelector": "img.no-cover-none",
     "listLatestChapterSelector": "",
     "listStatusSelector": "",
     "detailTitleSelector": "h1, td.title, title",
     "detailAuthorSelector": "a[href*='/files/writer/'], h1 span",
-    "detailCoverSelector": "",
+    "detailCoverSelector": "img.no-cover-none",
     "detailDescriptionSelector": "p:contains(内容简介), meta[name='description']",
     "detailStatusSelector": "",
     "detailGenreSelector": "",
@@ -47,6 +47,11 @@
     "blockedUrlPatterns": [
       "/files/writer/",
       "/genres.html"
+    ],
+    "invalidCoverPatterns": [
+      "ar.gif",
+      "logo.png",
+      "nocover"
     ]
   },
   "cleanRules": [

@@ -1,10 +1,10 @@
 {
   "id": "plugin_xtruyen",
   "name": "XTruyen",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Truyện TTS",
   "description": "Kho truyện convert & dịch cực lớn (nhiều bộ dài trên 2.000 chương) với hơn 50 thể loại đầy đủ từ Tiên hiệp, Huyền huyễn, Hệ thống, Đô thị đến Ngôn tình, Sủng, Light Novel. Miễn phí 100%, không chương VIP, không cần đăng nhập, tải trọn bộ mục lục qua API siêu nhanh.",
-  "changelog": "- Ra mắt nguồn XTruyen (xtruyen.vn) đầy đủ 50+ thể loại, nạp trọn bộ hàng nghìn chương qua API /api/web/chapters, tìm kiếm chuẩn và tải offline sạch.",
+  "changelog": "- Nâng chất lượng ảnh bìa lưới/thể loại/tìm kiếm từ thumbnail mờ (60×80) lên ảnh HD gốc (300×400) trên img.xtruyen.vn.",
   "language": "vi",
   "baseUrl": "https://xtruyen.vn",
   "mirrorUrls": [],
@@ -47,6 +47,9 @@
       "xtruyen_thumb_default",
       "xtruyendefault"
     ],
+    "coverUrlReplacements": {
+      "https://thumb.xtruyen.vn/": "https://img.xtruyen.vn/"
+    },
     "chapterApiConfig": {
       "mode": "html_detail_json_chapters",
       "bookIdRegex": "data-post-id=\"(\\d+)\"",

@@ -1,10 +1,10 @@
 {
   "id": "plugin_twkan_cn",
   "name": "Đài Loan Tiểu Thuyết (TWKan)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Truyện TTS",
-  "description": "Kho truyện Phồn thể Đài Loan cực lớn (cùng hệ thống siêu phong phú với 69shuba), cập nhật nhanh từng giờ hàng vạn bộ Huyền huyễn, Tiên hiệp, Đô thị, Lịch sử, Ngôn tình, Võng du, Đồng nhân. Tự động chuyển Giản thể & dịch sang tiếng Việt, miễn phí 100%, không chương VIP, không cần đăng nhập.",
-  "changelog": "- Ra mắt nguồn Đài Loan Tiểu Thuyết (twkan.com) hỗ trợ Bảng xếp hạng Hot, Truyện Hoàn Thành, Mới Cập Nhật, Tổng Hợp Thể Loại, tìm kiếm POST và tự động chuyển Phồn→Giản dịch sang tiếng Việt.",
+  "description": "Kho truyện Phồn thể Đài Loan cực lớn (cùng hệ thống siêu phong phú với 69shuba), cập nhật nhanh từng giờ với đầy đủ 4 Bảng xếp hạng (Hot Mới, Top Tuần, Đề Cử, Hoàn Thành) và 10 Thể loại phân trang đầy đủ Trang 2+ (Huyền huyễn, Võ hiệp Tiên hiệp, Đô thị, Lịch sử, Khoa huyễn, Võng du, Kinh dị, Ngôn tình, Đồng nhân...). Tự động chuyển Giản thể & dịch sang tiếng Việt, miễn phí 100%, không chương VIP, không cần đăng nhập.",
+  "changelog": "- Bổ sung đầy đủ 10 thể loại riêng biệt + 4 bảng xếp hạng (tổng 14 mục) và bật phân trang Trang 2+ đầy đủ.\n- Lọc sạch ảnh đại diện/placeholder trên lưới truyện.",
   "language": "zh",
   "baseUrl": "https://twkan.com",
   "mirrorUrls": [
@@ -17,23 +17,28 @@
   "searchBodyTemplate": "searchkey={rawQuery}&searchtype=all",
   "requestDelayMs": 250,
   "chapterPageSize": 100,
-  "defaultCategory": "Bảng Xếp Hạng Hot",
+  "defaultCategory": "Truyện Hot Mới",
   "enabled": true,
   "selectors": {
     "listUrlTemplate": "{baseUrl}/{categoryPath}",
-    "listPageUrlTemplate": "{baseUrl}/{categoryPath}/{page}.html",
-    "listPaginationSupported": false,
+    "listPageUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPaginationSupported": true,
     "searchUrlTemplate": "{baseUrl}/search",
     "listItemSelector": "#article_list_content li, .newbox > ul > li, ul.newbox li, li:has(a[href*='/book/'])",
     "listTitleSelector": "h3 a[href*='/book/']:last-of-type, h3 a[href*='/book/'], .newnav h3 a",
     "listAuthorSelector": "div.labelbox label:first-child, .labelbox label",
-    "listCoverSelector": "img[data-src], img[src]",
+    "listCoverSelector": "a.imgbox img[data-src], img[data-src], img[src*='/files/article/image/']",
     "listLatestChapterSelector": ".zxzj p a, .zxzj p",
     "listStatusSelector": "div.labelbox label, .labelbox label",
     "blockedUrlPatterns": [
       "/novels/",
       "/booklist/",
       "/author/"
+    ],
+    "invalidCoverPatterns": [
+      "nocover",
+      "user.png",
+      "noimg"
     ],
     "detailTitleSelector": ".booknav2 h1 a, .booknav2 h1, h1",
     "detailAuthorSelector": ".booknav2 p a[href*='author'], .booknav2 p:first-of-type a",
@@ -69,26 +74,100 @@
   ],
   "categories": [
     {
-      "name": "Bảng Xếp Hạng Hot",
-      "urlOrPath": "novels/hot",
+      "name": "Truyện Hot Mới",
+      "urlOrPath": "novels/newhot_0_0_1.html",
+      "pageUrlOrPath": "novels/newhot_0_0_{page}.html",
       "group": "Bảng xếp hạng",
       "isDefaultHome": true
     },
     {
+      "name": "Bảng Xếp Hạng Tuần",
+      "urlOrPath": "novels/weekvisit_0_0_1.html",
+      "pageUrlOrPath": "novels/weekvisit_0_0_{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đề Cử Nhiều Nhất",
+      "urlOrPath": "novels/allvote_0_0_1.html",
+      "pageUrlOrPath": "novels/allvote_0_0_{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
       "name": "Truyện Hoàn Thành",
-      "urlOrPath": "novels/full",
+      "urlOrPath": "novels/weekvisit_0_1_1.html",
+      "pageUrlOrPath": "novels/weekvisit_0_1_{page}.html",
       "group": "Bảng xếp hạng",
       "isDefaultHome": false
     },
     {
-      "name": "Mới Cập Nhật",
-      "urlOrPath": "last",
-      "group": "Bảng xếp hạng",
+      "name": "Huyền Huyễn Kỳ Huyễn",
+      "urlOrPath": "novels/newhot_1_0_1.html",
+      "pageUrlOrPath": "novels/newhot_1_0_{page}.html",
+      "group": "Thể loại",
       "isDefaultHome": false
     },
     {
-      "name": "Tổng Hợp Thể Loại",
-      "urlOrPath": "novels/class",
+      "name": "Võ Hiệp Tiên Hiệp",
+      "urlOrPath": "novels/newhot_2_0_1.html",
+      "pageUrlOrPath": "novels/newhot_2_0_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hiện Đại Đô Thị",
+      "urlOrPath": "novels/newhot_3_0_1.html",
+      "pageUrlOrPath": "novels/newhot_3_0_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Lịch Sử Quân Sự",
+      "urlOrPath": "novels/newhot_4_0_1.html",
+      "pageUrlOrPath": "novels/newhot_4_0_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khoa Huyễn",
+      "urlOrPath": "novels/newhot_5_0_1.html",
+      "pageUrlOrPath": "novels/newhot_5_0_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võng Du Cạnh Kỹ",
+      "urlOrPath": "novels/newhot_6_0_1.html",
+      "pageUrlOrPath": "novels/newhot_6_0_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kinh Dị Linh Dị",
+      "urlOrPath": "novels/newhot_7_0_1.html",
+      "pageUrlOrPath": "novels/newhot_7_0_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngôn Tình",
+      "urlOrPath": "novels/newhot_8_0_1.html",
+      "pageUrlOrPath": "novels/newhot_8_0_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Anime / Đồng Nhân",
+      "urlOrPath": "novels/newhot_9_0_1.html",
+      "pageUrlOrPath": "novels/newhot_9_0_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Thể Loại Khác",
+      "urlOrPath": "novels/newhot_10_0_1.html",
+      "pageUrlOrPath": "novels/newhot_10_0_{page}.html",
       "group": "Thể loại",
       "isDefaultHome": false
     }
