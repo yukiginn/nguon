@@ -1,0 +1,427 @@
+{
+  "id": "plugin_xtruyen",
+  "name": "XTruyen",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Kho truyện convert & dịch cực lớn (nhiều bộ dài trên 2.000 chương) với hơn 50 thể loại đầy đủ từ Tiên hiệp, Huyền huyễn, Hệ thống, Đô thị đến Ngôn tình, Sủng, Light Novel. Miễn phí 100%, không chương VIP, không cần đăng nhập, tải trọn bộ mục lục qua API siêu nhanh.",
+  "changelog": "- Ra mắt nguồn XTruyen (xtruyen.vn) đầy đủ 50+ thể loại, nạp trọn bộ hàng nghìn chương qua API /api/web/chapters, tìm kiếm chuẩn và tải offline sạch.",
+  "language": "vi",
+  "baseUrl": "https://xtruyen.vn",
+  "mirrorUrls": [],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": false,
+  "searchMethod": "GET",
+  "requestDelayMs": 1100,
+  "chapterPageSize": 100,
+  "defaultCategory": "Truyện Mới Cập Nhật",
+  "downloadWarning": "Nguồn XTruyen (xtruyen.vn) giới hạn tốc độ tải dồn dập (HTTP 429). Hệ thống đã tự đặt độ trễ an toàn ~1.1s/chương; khuyên tải ở chế độ Cân bằng hoặc Rất nhẹ.",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{categoryUrl}&page={page}",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/?s={query}&post_type=wp-manga&paged={page}",
+    "listItemSelector": "article.xt-archive-item, .xt-archive-list article",
+    "listTitleSelector": "h3.xt-archive-title a, .xt-archive-title a",
+    "listAuthorSelector": ".xt-archive-author, a[href*='/tacgia/']",
+    "listCoverSelector": "a.xt-archive-thumb img, img",
+    "listLatestChapterSelector": ".xt-archive-chap a, a[href*='/chuong-']",
+    "listStatusSelector": ".badge-full, .badge, .xt-badge",
+    "detailTitleSelector": "h1.xt-story-title, h1",
+    "detailAuthorSelector": ".xt-meta-list a[href*='/tacgia/'], a[href*='/tacgia/']",
+    "detailCoverSelector": "meta[property='og:image'], .xt-story-cover img, img[src*='thumb.xtruyen.vn']",
+    "detailDescriptionSelector": "#xtSynopsisBody, .xt-synopsis-body, meta[name='description']",
+    "detailStatusSelector": ".xt-meta-row:contains(Trạng thái) .xt-meta-val, .badge-full, .badge-audio",
+    "detailGenreSelector": ".xt-meta-list a[href*='/theloai/']",
+    "detailChapterListUrlSelector": "",
+    "chapterListSelector": "#chapterGroupsWrap ul.xt-chap-ul li a, ul.xt-chap-ul li a",
+    "chapterListReverse": false,
+    "chapterPageUrlTemplate": "{novelUrl}",
+    "chapterTitleSelector": "h1, .xt-chap-title",
+    "chapterContentSelector": "#chapter-reading-content, #reading-content .text-left, article#reading-content",
+    "removeElementsSelector": "script, style, noscript, iframe, .ads, .before-content-chapter-img, button",
+    "prevChapterSelector": "a.prev_page, .nav-previous a",
+    "nextChapterSelector": "a.next_page, .nav-next a",
+    "invalidCoverPatterns": [
+      "xtruyen_thumb_default",
+      "xtruyendefault"
+    ],
+    "chapterApiConfig": {
+      "mode": "html_detail_json_chapters",
+      "bookIdRegex": "data-post-id=\"(\\d+)\"",
+      "endpointTemplate": "{baseUrl}/api/web/chapters?post_id={bookId}&order=asc&slug={bookSlug}&offset=0&limit=5000",
+      "itemsJsonPath": "items",
+      "idField": "slug",
+      "titleField": "title",
+      "itemUrlTemplate": "{novelUrl}/{id}/",
+      "pageSize": 100
+    }
+  },
+  "cleanRules": [
+    {
+      "pattern": "xtruyen\\.vn|XTruyen",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "Bạn đang đọc truyện tại\\s*\\S*",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Truyện Mới Cập Nhật",
+      "urlOrPath": "truyen/?m_orderby=latest",
+      "pageUrlOrPath": "truyen/?m_orderby=latest&page={page}",
+      "group": "Danh sách",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Truyện HOT",
+      "urlOrPath": "truyen/?m_orderby=trending",
+      "pageUrlOrPath": "truyen/?m_orderby=trending&page={page}",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Hoàn Thành",
+      "urlOrPath": "truyen/?m_orderby=trending&status=end",
+      "pageUrlOrPath": "truyen/?m_orderby=trending&status=end&page={page}",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Phổ Biến Nhất",
+      "urlOrPath": "truyen/?m_orderby=views",
+      "pageUrlOrPath": "truyen/?m_orderby=views&page={page}",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tiên Hiệp",
+      "urlOrPath": "theloai/tien-hiep/?m_orderby=views",
+      "pageUrlOrPath": "theloai/tien-hiep/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kiếm Hiệp",
+      "urlOrPath": "theloai/kiem-hiep/?m_orderby=views",
+      "pageUrlOrPath": "theloai/kiem-hiep/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngôn Tình",
+      "urlOrPath": "theloai/ngon-tinh/?m_orderby=views",
+      "pageUrlOrPath": "theloai/ngon-tinh/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cung Đấu",
+      "urlOrPath": "theloai/cung-dau/?m_orderby=views",
+      "pageUrlOrPath": "theloai/cung-dau/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Nữ Cường",
+      "urlOrPath": "theloai/nu-cuong/?m_orderby=views",
+      "pageUrlOrPath": "theloai/nu-cuong/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Gia Đấu",
+      "urlOrPath": "theloai/gia-dau/?m_orderby=views",
+      "pageUrlOrPath": "theloai/gia-dau/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tổng Tài",
+      "urlOrPath": "theloai/tong-tai/?m_orderby=views",
+      "pageUrlOrPath": "theloai/tong-tai/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đông Phương",
+      "urlOrPath": "theloai/dong-phuong/?m_orderby=views",
+      "pageUrlOrPath": "theloai/dong-phuong/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Bách Hợp",
+      "urlOrPath": "theloai/bach-hop/?m_orderby=views",
+      "pageUrlOrPath": "theloai/bach-hop/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đô Thị",
+      "urlOrPath": "theloai/do-thi/?m_orderby=views",
+      "pageUrlOrPath": "theloai/do-thi/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hài Hước",
+      "urlOrPath": "theloai/hai-huoc/?m_orderby=views",
+      "pageUrlOrPath": "theloai/hai-huoc/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Điền Văn",
+      "urlOrPath": "theloai/dien-van/?m_orderby=views",
+      "pageUrlOrPath": "theloai/dien-van/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Teen",
+      "urlOrPath": "theloai/truyen-teen/?m_orderby=views",
+      "pageUrlOrPath": "theloai/truyen-teen/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Mạt Thế",
+      "urlOrPath": "theloai/mat-the/?m_orderby=views",
+      "pageUrlOrPath": "theloai/mat-the/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cổ Đại",
+      "urlOrPath": "theloai/co-dai/?m_orderby=views",
+      "pageUrlOrPath": "theloai/co-dai/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Phương Tây",
+      "urlOrPath": "theloai/phuong-tay/?m_orderby=views",
+      "pageUrlOrPath": "theloai/phuong-tay/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Nữ Phụ",
+      "urlOrPath": "theloai/nu-phu/?m_orderby=views",
+      "pageUrlOrPath": "theloai/nu-phu/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Light Novel",
+      "urlOrPath": "theloai/light-novel/?m_orderby=views",
+      "pageUrlOrPath": "theloai/light-novel/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đoản Văn",
+      "urlOrPath": "theloai/doan-van/?m_orderby=views",
+      "pageUrlOrPath": "theloai/doan-van/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Sủng",
+      "urlOrPath": "theloai/sung/?m_orderby=views",
+      "pageUrlOrPath": "theloai/sung/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngược",
+      "urlOrPath": "theloai/nguoc/?m_orderby=views",
+      "pageUrlOrPath": "theloai/nguoc/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võng Du",
+      "urlOrPath": "theloai/vong-du/?m_orderby=views",
+      "pageUrlOrPath": "theloai/vong-du/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khoa Huyễn",
+      "urlOrPath": "theloai/khoa-huyen/?m_orderby=views",
+      "pageUrlOrPath": "theloai/khoa-huyen/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền Huyễn",
+      "urlOrPath": "theloai/huyen-huyen/?m_orderby=views",
+      "pageUrlOrPath": "theloai/huyen-huyen/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Dị Giới",
+      "urlOrPath": "theloai/di-gioi/?m_orderby=views",
+      "pageUrlOrPath": "theloai/di-gioi/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Dị Năng",
+      "urlOrPath": "theloai/di-nang/?m_orderby=views",
+      "pageUrlOrPath": "theloai/di-nang/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đam Mỹ",
+      "urlOrPath": "theloai/dam-my/?m_orderby=views",
+      "pageUrlOrPath": "theloai/dam-my/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Quan Trường",
+      "urlOrPath": "theloai/quan-truong/?m_orderby=views",
+      "pageUrlOrPath": "theloai/quan-truong/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Xuyên Nhanh",
+      "urlOrPath": "theloai/xuyen-nhanh/?m_orderby=views",
+      "pageUrlOrPath": "theloai/xuyen-nhanh/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trọng Sinh",
+      "urlOrPath": "theloai/trong-sinh/?m_orderby=views",
+      "pageUrlOrPath": "theloai/trong-sinh/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trinh Thám",
+      "urlOrPath": "theloai/trinh-tham/?m_orderby=views",
+      "pageUrlOrPath": "theloai/trinh-tham/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Thám Hiểm",
+      "urlOrPath": "theloai/tham-hiem/?m_orderby=views",
+      "pageUrlOrPath": "theloai/tham-hiem/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Linh Dị",
+      "urlOrPath": "theloai/linh-di/?m_orderby=views",
+      "pageUrlOrPath": "theloai/linh-di/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Xuyên Không",
+      "urlOrPath": "theloai/xuyen-khong/?m_orderby=views",
+      "pageUrlOrPath": "theloai/xuyen-khong/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Lịch Sử",
+      "urlOrPath": "theloai/lich-su/?m_orderby=views",
+      "pageUrlOrPath": "theloai/lich-su/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Quân Sự",
+      "urlOrPath": "theloai/quan-su/?m_orderby=views",
+      "pageUrlOrPath": "theloai/quan-su/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hệ Thống",
+      "urlOrPath": "theloai/he-thong/?m_orderby=views",
+      "pageUrlOrPath": "theloai/he-thong/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Việt Nam",
+      "urlOrPath": "theloai/viet-nam/?m_orderby=views",
+      "pageUrlOrPath": "theloai/viet-nam/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Mỹ Thực",
+      "urlOrPath": "theloai/my-thuc/?m_orderby=views",
+      "pageUrlOrPath": "theloai/my-thuc/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cạnh Kỹ",
+      "urlOrPath": "theloai/canh-ky/?m_orderby=views",
+      "pageUrlOrPath": "theloai/canh-ky/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Du Hí",
+      "urlOrPath": "theloai/du-hi/?m_orderby=views",
+      "pageUrlOrPath": "theloai/du-hi/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kỳ Huyễn",
+      "urlOrPath": "theloai/ky-huyen/?m_orderby=views",
+      "pageUrlOrPath": "theloai/ky-huyen/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tiểu Thuyết",
+      "urlOrPath": "theloai/tieu-thuyet/?m_orderby=views",
+      "pageUrlOrPath": "theloai/tieu-thuyet/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võ Hiệp",
+      "urlOrPath": "theloai/vo-hiep/?m_orderby=views",
+      "pageUrlOrPath": "theloai/vo-hiep/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hiện Đại",
+      "urlOrPath": "theloai/hien-dai/?m_orderby=views",
+      "pageUrlOrPath": "theloai/hien-dai/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khác",
+      "urlOrPath": "theloai/khac/?m_orderby=views",
+      "pageUrlOrPath": "theloai/khac/?m_orderby=views&page={page}",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
+  ]
+}

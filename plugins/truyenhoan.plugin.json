@@ -1,0 +1,343 @@
+{
+  "id": "plugin_truyenhoan",
+  "name": "Truyện Hoàn",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Chuyên kho truyện chữ Việt Nam ĐÃ HOÀN THÀNH (Full) hơn 40 thể loại (Tiên hiệp, Kiếm hiệp, Ngôn tình, Sủng, Ngược, Xuyên không, Đô thị, Đam mỹ, Linh dị...), ảnh bìa HD sắc nét, chương dài chuẩn. Miễn phí 100%, không chương VIP, không cần đăng nhập, tải offline cực nhanh.",
+  "changelog": "- Ra mắt nguồn Truyện Hoàn (truyenhoan.com) chuyên truyện Full hơn 40 thể loại, ảnh bìa HD, tìm kiếm nhanh và tải 20 chương siêu mượt.",
+  "language": "vi",
+  "baseUrl": "https://truyenhoan.com",
+  "mirrorUrls": [],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": false,
+  "searchMethod": "GET",
+  "requestDelayMs": 200,
+  "chapterPageSize": 50,
+  "defaultCategory": "Truyện Hot",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}/",
+    "listPageUrlTemplate": "{categoryUrl}/trang-{page}/",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/tim-kiem/?tukhoa={query}&page={page}",
+    "listItemSelector": ".list-truyen .row[itemscope], .list-truyen > .row",
+    "listTitleSelector": "h3.truyen-title a, .truyen-title a, [itemprop='name'] a",
+    "listAuthorSelector": ".author, [itemprop='author']",
+    "listCoverSelector": "[data-desk-image], [data-image], img[itemprop='image'], img",
+    "listLatestChapterSelector": ".text-info a, .col-chap a",
+    "listStatusSelector": "span.label-full, .full-label",
+    "detailTitleSelector": "h1.title, h3.title, [itemprop='name']",
+    "detailAuthorSelector": ".info a[itemprop='author'], a[itemprop='author'], .info a[href*='/tac-gia/']",
+    "detailCoverSelector": "div.book img, meta[property='og:image'], img[itemprop='image']",
+    "detailDescriptionSelector": "div.desc-text, [itemprop='description']",
+    "detailStatusSelector": ".info span.text-success, .info span.text-primary, .info",
+    "detailGenreSelector": ".info a[itemprop='genre'], a[itemprop='genre']",
+    "detailChapterListUrlSelector": "",
+    "chapterListSelector": "#list-chapter ul.list-chapter li a, ul.list-chapter li a",
+    "chapterListReverse": false,
+    "chapterPageUrlTemplate": "{novelUrl}/trang-{page}/#list-chapter",
+    "chapterTitleSelector": "a.chapter-title, h2.chapter-title, .chapter-title, h2",
+    "chapterContentSelector": "div#chapter-c, .chapter-c",
+    "removeElementsSelector": "noscript, script, style, iframe, .ads, div.ads-responsive, div[id*='ads'], .ads-chapter-box, [style*='display: none']",
+    "prevChapterSelector": "a#prev_chap, a[rel='prev']",
+    "nextChapterSelector": "a#next_chap, a[rel='next']",
+    "coverUrlReplacements": {
+      "_cover_small.jpg": "_cover_large.jpg",
+      "_cover_list.jpg": "_cover_large.jpg"
+    },
+    "preferDetailHdCover": false
+  },
+  "cleanRules": [
+    {
+      "pattern": "truyenhoan\\.com|Truyện Hoàn",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "Bạn đang đọc truyện tại\\s*\\S*",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Truyện Hot",
+      "urlOrPath": "truyen-hot",
+      "group": "Danh sách",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Truyện mới cập nhật",
+      "urlOrPath": "truyen-moi-cap-nhat",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Full",
+      "urlOrPath": "truyen-full",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện mới đăng",
+      "urlOrPath": "truyen-moi-dang",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tiên Hiệp Hoàn",
+      "urlOrPath": "truyen-tien-hiep/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kiếm Hiệp Hoàn",
+      "urlOrPath": "truyen-kiem-hiep/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngôn Tình Hoàn",
+      "urlOrPath": "truyen-ngon-tinh/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Quan Trường Hoàn",
+      "urlOrPath": "truyen-quan-truong/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Xuyên Không Hoàn",
+      "urlOrPath": "truyen-xuyen-khong/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trinh Thám Hoàn",
+      "urlOrPath": "truyen-trinh-tham/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Thám Hiểm Hoàn",
+      "urlOrPath": "truyen-tham-hiem/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Linh Dị Hoàn",
+      "urlOrPath": "truyen-linh-di/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngược Hoàn",
+      "urlOrPath": "truyen-nguoc/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Sủng Hoàn",
+      "urlOrPath": "truyen-sung/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cung Đấu Hoàn",
+      "urlOrPath": "truyen-cung-dau/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Nữ Cường Hoàn",
+      "urlOrPath": "truyen-nu-cuong/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đông Phương Hoàn",
+      "urlOrPath": "truyen-dong-phuong/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đam Mỹ Hoàn",
+      "urlOrPath": "truyen-dam-my/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Bách Hợp Hoàn",
+      "urlOrPath": "truyen-bach-hop/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hài Hước Hoàn",
+      "urlOrPath": "truyen-hai-huoc/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cổ Đại Hoàn",
+      "urlOrPath": "truyen-co-dai/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Mạt Thế Hoàn",
+      "urlOrPath": "truyen-mat-the/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tiểu Thuyết Hoàn",
+      "urlOrPath": "truyen-tieu-thuyet/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khác Hoàn",
+      "urlOrPath": "truyen-khac/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võng Du Hoàn",
+      "urlOrPath": "truyen-vong-du/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khoa Huyễn Hoàn",
+      "urlOrPath": "truyen-khoa-huyen/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Dị Năng Hoàn",
+      "urlOrPath": "truyen-di-nang/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền Huyễn Hoàn",
+      "urlOrPath": "truyen-huyen-huyen/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trọng Sinh Hoàn",
+      "urlOrPath": "truyen-trong-sinh/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đô Thị Hoàn",
+      "urlOrPath": "truyen-do-thi/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Dị Giới Hoàn",
+      "urlOrPath": "truyen-di-gioi/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Gia Đấu Hoàn",
+      "urlOrPath": "truyen-gia-dau/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Điền Văn Hoàn",
+      "urlOrPath": "truyen-dien-van/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Nữ Phụ Hoàn",
+      "urlOrPath": "truyen-nu-phu/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Quân Sự Hoàn",
+      "urlOrPath": "truyen-quan-su/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Lịch Sử Hoàn",
+      "urlOrPath": "truyen-lich-su/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Teen Hoàn",
+      "urlOrPath": "truyen-teen/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Light Novel Hoàn",
+      "urlOrPath": "truyen-light-novel/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đoản Văn Hoàn",
+      "urlOrPath": "truyen-doan-van/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Việt Nam Hoàn",
+      "urlOrPath": "truyen-viet-nam/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Dã Sử Hoàn",
+      "urlOrPath": "truyen-da-su/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Phương Tây Hoàn",
+      "urlOrPath": "truyen-phuong-tay/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hệ Thống Hoàn",
+      "urlOrPath": "truyen-he-thong/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Xuyên Nhanh Hoàn",
+      "urlOrPath": "truyen-xuyen-nhanh/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hiện Đại Hoàn",
+      "urlOrPath": "truyen-hien-dai/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tổng tài Hoàn",
+      "urlOrPath": "truyen-tong-tai/hoan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
+  ]
+}

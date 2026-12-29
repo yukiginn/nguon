@@ -1,0 +1,309 @@
+{
+  "id": "plugin_mtruyen",
+  "name": "MTruyen",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Kho truyện chữ Việt Nam giao diện hiện đại, mạnh về Ngôn tình, Đô thị, Huyền huyễn, Tiên hiệp, Đam mỹ, Trọng sinh, Xuyên không với hơn 35 thể loại chọn lọc. Miễn phí 100%, không chương VIP, không cần đăng nhập (truyện hot đọc rất nhanh nhờ cache CDN).",
+  "changelog": "- Ra mắt nguồn MTruyen (mtruyen.net) hỗ trợ đầy đủ danh sách, 35+ thể loại, tìm kiếm, phân trang mục lục chuẩn và tải offline siêu sạch.",
+  "language": "vi",
+  "baseUrl": "https://mtruyen.net",
+  "mirrorUrls": [],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": false,
+  "searchMethod": "GET",
+  "requestDelayMs": 500,
+  "chapterPageSize": 50,
+  "defaultCategory": "Truyện mới cập nhật",
+  "downloadWarning": "Máy chủ MTruyen (mtruyen.net) phản hồi rất nhanh (~0.2s) với chương đã có cache CDN, nhưng chương ít người đọc chưa cache có thể tải chậm (10–20 giây). Khuyên đọc online hoặc tải chế độ Rất nhẹ.",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{categoryUrl}?page={page}",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/tim-kiem?q={query}&page={page}",
+    "listItemSelector": "div.grid a.group[href^='/truyen/'], a.group[href^='/truyen/']",
+    "listTitleSelector": "h3, h2, .font-semibold, .font-medium",
+    "listAuthorSelector": "p.text-gray-500, .text-xs.text-gray-500",
+    "listCoverSelector": "img[src], img",
+    "listLatestChapterSelector": "span:contains(chương), .text-xs",
+    "listStatusSelector": "span:contains(Hoàn thành), span:contains(Full), span:contains(Đang ra)",
+    "detailTitleSelector": "h1",
+    "detailAuthorSelector": "div:has(> span:contains(Tác giả)) span.font-medium, a[href*='/tac-gia/']",
+    "detailCoverSelector": "meta[property='og:image'], img[src*='covers']",
+    "detailDescriptionSelector": "div.prose, .whitespace-pre-line, meta[name='description']",
+    "detailStatusSelector": "div:has(> span:contains(Trạng thái)) span.font-medium, span:contains(Hoàn thành), span:contains(Đang ra)",
+    "detailGenreSelector": "a[href^='/the-loai/']",
+    "detailChapterListUrlSelector": "",
+    "chapterListSelector": "div.grid a[href*='/chuong-'].flex, a[href*='/chuong-'].flex",
+    "chapterListReverse": false,
+    "chapterPageUrlTemplate": "{novelUrl}?cs=asc&cp={page}",
+    "chapterTitleSelector": "h1, h2",
+    "chapterContentSelector": "div.chapter-content, [role='article']",
+    "removeElementsSelector": "script, style, noscript, iframe, button, nav, .ads",
+    "prevChapterSelector": "a[href*='/chuong-']:contains(Chương trước), link[rel='prev']",
+    "nextChapterSelector": "a[href*='/chuong-']:contains(Chương sau), a[href*='/chuong-']:contains(Tiếp), link[rel='next']",
+    "invalidCoverPatterns": [
+      "no-cover",
+      "placeholder"
+    ]
+  },
+  "cleanRules": [
+    {
+      "pattern": "mtruyen\\.net|MTruyen",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "Bạn đang đọc truyện tại\\s*\\S*",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Truyện mới cập nhật",
+      "urlOrPath": "tat-ca",
+      "group": "Danh sách",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Truyện Hoàn Thành",
+      "urlOrPath": "tat-ca?status=completed",
+      "group": "Danh sách",
+      "isDefaultHome": false,
+      "pageUrlOrPath": "tat-ca?status=completed&page={page}"
+    },
+    {
+      "name": "Nhiều lượt đọc",
+      "urlOrPath": "tat-ca?sort=views",
+      "group": "Danh sách",
+      "isDefaultHome": false,
+      "pageUrlOrPath": "tat-ca?sort=views&page={page}"
+    },
+    {
+      "name": "Ngôn Tình",
+      "urlOrPath": "the-loai/ngon-tinh",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đô Thị",
+      "urlOrPath": "the-loai/do-thi",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền Huyễn",
+      "urlOrPath": "the-loai/huyen-huyen",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tiên Hiệp",
+      "urlOrPath": "the-loai/tien-hiep",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kiếm Hiệp",
+      "urlOrPath": "the-loai/kiem-hiep",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đam Mỹ",
+      "urlOrPath": "the-loai/dam-my",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Xuyên Không",
+      "urlOrPath": "the-loai/xuyen-khong",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trọng Sinh",
+      "urlOrPath": "the-loai/trong-sinh",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cổ Đại",
+      "urlOrPath": "the-loai/co-dai",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hiện Đại",
+      "urlOrPath": "the-loai/hien-dai",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cung Đấu",
+      "urlOrPath": "the-loai/cung-dau",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hệ Thống",
+      "urlOrPath": "the-loai/he-thong",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Nữ Cường",
+      "urlOrPath": "the-loai/nu-cuong",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Điền Văn / Sủng",
+      "urlOrPath": "the-loai/sung",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hào Môn",
+      "urlOrPath": "the-loai/hao-mon",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khoa Huyễn",
+      "urlOrPath": "the-loai/khoa-huyen",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngược",
+      "urlOrPath": "the-loai/nguoc",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Gia Đấu",
+      "urlOrPath": "the-loai/gia-dau",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Điền Văn",
+      "urlOrPath": "the-loai/dien-van",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Nữ Phụ",
+      "urlOrPath": "the-loai/nu-phu",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Quân Sự",
+      "urlOrPath": "the-loai/quan-su",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Xuyên Sách",
+      "urlOrPath": "the-loai/xuyen-sach",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Dị Năng",
+      "urlOrPath": "the-loai/di-nang",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hài Hước",
+      "urlOrPath": "the-loai/hai-huoc",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Mạt Thế",
+      "urlOrPath": "the-loai/mat-the",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đoản Văn",
+      "urlOrPath": "the-loai/doan-van",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trinh Thám",
+      "urlOrPath": "the-loai/trinh-tham",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Linh Dị",
+      "urlOrPath": "the-loai/linh-di",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võng Du",
+      "urlOrPath": "the-loai/vong-du",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đông Phương",
+      "urlOrPath": "the-loai/dong-phuong",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Dị Giới",
+      "urlOrPath": "the-loai/di-gioi",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Thám Hiểm",
+      "urlOrPath": "the-loai/tham-hiem",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Showbiz",
+      "urlOrPath": "the-loai/showbiz",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Bách Hợp",
+      "urlOrPath": "the-loai/bach-hop",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngọt Sủng",
+      "urlOrPath": "the-loai/ngot-sung",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Lịch Sử",
+      "urlOrPath": "the-loai/lich-su",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Quân Nhân",
+      "urlOrPath": "the-loai/quan-nhan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
+  ]
+}

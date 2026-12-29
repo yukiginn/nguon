@@ -1,0 +1,194 @@
+{
+  "id": "plugin_webtruyenchu",
+  "name": "Web Truyện Chữ",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Kho truyện chữ tiếng Việt bản dịch mượt, chương dài chất lượng (~10.000 ký tự/chương), cực mạnh về Tiên hiệp, Huyền huyễn, Kiếm hiệp, Khoa huyễn, Trinh thám, Đô thị. Miễn phí 100%, không chương VIP, không cần đăng nhập, tải mục lục JSON siêu nhanh.",
+  "changelog": "- Ra mắt nguồn Web Truyện Chữ (webtruyenchu.com) hỗ trợ mục lục JSON API phân trang tự động, đọc sạch và tải offline ổn định 20/20.",
+  "language": "vi",
+  "baseUrl": "https://webtruyenchu.com",
+  "mirrorUrls": [],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": false,
+  "searchMethod": "GET",
+  "requestDelayMs": 250,
+  "chapterPageSize": 50,
+  "defaultCategory": "Danh sách truyện",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{categoryUrl}?page={page}",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/tim-kiem?q={query}",
+    "listItemSelector": "article.group",
+    "listTitleSelector": "h3 a",
+    "listAuthorSelector": "p.text-zinc-500, p.truncate",
+    "listCoverSelector": "img[src], img",
+    "listLatestChapterSelector": "span:contains(chương), span:contains(C.)",
+    "listStatusSelector": "span:contains(Hoàn thành), span:contains(Full), span:contains(Đang ra)",
+    "detailTitleSelector": "h1",
+    "detailAuthorSelector": "a[href^='/tac-gia/']",
+    "detailCoverSelector": "meta[property='og:image'], img[src*='webtruyenchu-media']",
+    "detailDescriptionSelector": "section p.whitespace-pre-line, p.whitespace-pre-line, meta[name='description']",
+    "detailStatusSelector": "span.rounded-full:contains(Hoàn thành), span.rounded-full:contains(Đang ra), span.rounded-full",
+    "detailGenreSelector": "a[href^='/the-loai/']",
+    "detailChapterListUrlSelector": "",
+    "chapterListSelector": "ul li a[href*='-chuong-'], a[href*='-chuong-']",
+    "chapterListReverse": false,
+    "chapterPageUrlTemplate": "{novelUrl}",
+    "chapterTitleSelector": "h1, title",
+    "chapterContentSelector": "article .prose, .chapter-content, main article",
+    "removeElementsSelector": "script, style, noscript, iframe, nav, header, footer, button, .ads",
+    "prevChapterSelector": "a[aria-label='Chương trước'], a[title='Chương trước']",
+    "nextChapterSelector": "a[aria-label='Chương sau'], a[title='Chương sau']",
+    "bookIdExtractRegex": "/truyen/([^/?#]+)",
+    "chapterApiConfig": {
+      "mode": "html_detail_json_chapters",
+      "endpointTemplate": "{baseUrl}/api/truyen/{bookId}/chuong?page={pageZero}&limit=50",
+      "itemsJsonPath": "data",
+      "idField": "slug",
+      "titleField": "ten",
+      "itemUrlTemplate": "{baseUrl}/truyen/{bookId}/{id}",
+      "idExtractRegex": "/truyen/([^/?#]+)",
+      "pageZeroIndexed": true,
+      "pageSize": 50
+    }
+  },
+  "cleanRules": [
+    {
+      "pattern": "webtruyenchu\\.com|Web Truyện Chữ",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "Bạn đang đọc truyện tại\\s*\\S*",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Danh sách truyện",
+      "urlOrPath": "danh-sach",
+      "group": "Danh sách",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Bảng xếp hạng",
+      "urlOrPath": "bang-xep-hang",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tiên Hiệp",
+      "urlOrPath": "the-loai/tien-hiep",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Quý Việt Nhân",
+      "urlOrPath": "the-loai/quy-viet-nhan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền huyễn - Tiên hiệp",
+      "urlOrPath": "the-loai/huyen-huyen-tien-hiep",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền Huyễn",
+      "urlOrPath": "the-loai/huyen-huyen",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngư Sơ Kiến",
+      "urlOrPath": "the-loai/ngu-so-kien",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trinh thám",
+      "urlOrPath": "the-loai/trinh-tham",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khoa Huyễn",
+      "urlOrPath": "the-loai/khoa-huyen",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khoa học viễn tưởng",
+      "urlOrPath": "the-loai/khoa-hoc-vien-tuong",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võ Hiệp",
+      "urlOrPath": "the-loai/vo-hiep",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Dị giới",
+      "urlOrPath": "the-loai/di-gioi",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Thăng cấp lưu",
+      "urlOrPath": "the-loai/thang-cap-luu",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Sảng Văn",
+      "urlOrPath": "the-loai/sang-van",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Lịch sử",
+      "urlOrPath": "the-loai/lich-su",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hậu cung",
+      "urlOrPath": "the-loai/hau-cung",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tu chân",
+      "urlOrPath": "the-loai/tu-chan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kiếm Hiệp",
+      "urlOrPath": "the-loai/kiem-hiep",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đồng nhân",
+      "urlOrPath": "the-loai/dong-nhan",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hệ thống",
+      "urlOrPath": "the-loai/he-thong",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
+  ]
+}
