@@ -1,10 +1,10 @@
 {
   "id": "plugin_xtruyen",
   "name": "XTruyen",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Truyện TTS",
   "description": "Kho truyện convert & dịch cực lớn (nhiều bộ dài trên 2.000 chương) với hơn 50 thể loại đầy đủ từ Tiên hiệp, Huyền huyễn, Hệ thống, Đô thị đến Ngôn tình, Sủng, Light Novel. Miễn phí 100%, không chương VIP, không cần đăng nhập, tải trọn bộ mục lục qua API siêu nhanh.",
-  "changelog": "- Nâng chất lượng ảnh bìa lưới/thể loại/tìm kiếm từ thumbnail mờ (60×80) lên ảnh HD gốc (300×400) trên img.xtruyen.vn.",
+  "changelog": "- Nâng cấp phân trang mục lục API theo offset (200 chương/trang), khắc phục lỗi chỉ tải tối đa 200 chương đầu trên truyện dài hàng nghìn chương.\n- Nâng chất lượng ảnh bìa lưới/thể loại/tìm kiếm lên ảnh HD 300×400px.",
   "language": "vi",
   "baseUrl": "https://xtruyen.vn",
   "mirrorUrls": [],
@@ -13,7 +13,7 @@
   "convertTraditionalToSimplified": false,
   "searchMethod": "GET",
   "requestDelayMs": 1100,
-  "chapterPageSize": 100,
+  "chapterPageSize": 200,
   "defaultCategory": "Truyện Mới Cập Nhật",
   "downloadWarning": "Nguồn XTruyen (xtruyen.vn) giới hạn tốc độ tải dồn dập (HTTP 429). Hệ thống đã tự đặt độ trễ an toàn ~1.1s/chương; khuyên tải ở chế độ Cân bằng hoặc Rất nhẹ.",
   "enabled": true,
@@ -53,12 +53,12 @@
     "chapterApiConfig": {
       "mode": "html_detail_json_chapters",
       "bookIdRegex": "data-post-id=\"(\\d+)\"",
-      "endpointTemplate": "{baseUrl}/api/web/chapters?post_id={bookId}&order=asc&slug={bookSlug}&offset=0&limit=5000",
+      "endpointTemplate": "{baseUrl}/api/web/chapters?post_id={bookId}&order=asc&slug={bookSlug}&offset={offset}&limit=200",
       "itemsJsonPath": "items",
       "idField": "slug",
       "titleField": "title",
       "itemUrlTemplate": "{novelUrl}/{id}/",
-      "pageSize": 100
+      "pageSize": 200
     }
   },
   "cleanRules": [

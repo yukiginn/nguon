@@ -1,10 +1,10 @@
 {
   "id": "plugin_xsw_tw",
   "name": "Đài Loan Tiểu Thuyết (XSW.tw)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Truyện TTS",
   "description": "Kho truyện Phồn thể Đài Loan phong phú từ xsw.tw (bản di động UTF-8 tốc độ cao, không mã hóa), tự động chuyển Giản thể và dịch sang tiếng Việt. Không cần đăng nhập.",
-  "changelog": "- Ra mắt nguồn Đài Loan Tiểu Thuyết (xsw.tw) hỗ trợ 13 bảng xếp hạng & thể loại, tìm kiếm, tự động chuyển Phồn→Giản và dịch tiếng Việt.",
+  "changelog": "- Mở rộng nhận diện phân trang mục lục vượt mốc 500 trang (hỗ trợ truyện dài >10.000 chương / 532+ trang đầy đủ).",
   "language": "zh",
   "baseUrl": "https://m.xsw.tw",
   "mirrorUrls": [],

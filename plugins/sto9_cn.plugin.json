@@ -1,10 +1,10 @@
 {
   "id": "plugin_sto9_cn",
   "name": "Tư Thố Độc Thư (Sto9)",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "Truyện TTS",
   "description": "Nền tảng đọc truyện Phồn thể Đài Loan tốc độ cao (sto9.com / 思兔閱讀), cực phong phú các đầu truyện hot Qidian với đầy đủ 4 Bảng xếp hạng (Hot Mới, Top Tuần, Đề Cử, Hoàn Thành) và 10 Thể loại phân trang đầy đủ Trang 2+ (Huyền huyễn, Võ hiệp Tiên hiệp, Đô thị, Lịch sử, Khoa huyễn, Võng du, Kinh dị, Ngôn tình, Đồng nhân...). Tự động lọc sạch watermark, chuyển Phồn→Giản và dịch sang tiếng Việt. Miễn phí 100%, không chương VIP, không cần đăng nhập.",
-  "changelog": "- Bổ sung đầy đủ 10 thể loại riêng biệt + 4 bảng xếp hạng (tổng 14 mục) tách biệt rõ Bảng xếp hạng và Thể loại.\n- Bật phân trang Trang 2+ đầy đủ cho tất cả bảng xếp hạng và thể loại (30 truyện/trang).\n- Lọc sạch ảnh đại diện user.png/nocover trên lưới truyện.",
+  "changelog": "- Nạp trọn bộ danh sách chương qua endpoint AJAX /ajax_novels/chapterlist/{bookId}.html (khắc phục giới hạn chỉ hiện 36 chương xem trước).\n- Đầy đủ 14 danh mục (4 Bảng xếp hạng + 10 Thể loại) phân trang Trang 2+.",
   "language": "zh",
   "baseUrl": "https://sto9.com",
   "mirrorUrls": [
@@ -57,7 +57,14 @@
     "removeElementsSelector": "script, style, noscript, iframe, ins, h1, .txtright, .txtad, .txtinfo, .page1, .bottom-ad2, .setbox, #baocuo, .contentadv, .ads, table",
     "prevChapterSelector": ".page1 a:contains(上一章)",
     "nextChapterSelector": ".page1 a:contains(下一章)",
-    "bookIdExtractRegex": "/book/(\\d+)"
+    "bookIdExtractRegex": "/book/(\\d+)",
+    "chapterApiConfig": {
+      "mode": "html_ajax_chapters",
+      "endpointTemplate": "{baseUrl}/ajax_novels/chapterlist/{bookId}.html",
+      "idExtractRegex": "/book/(\\d+)",
+      "itemSelector": "ul li a[href*='/txt/']",
+      "isAjax": true
+    }
   },
   "cleanRules": [
     {

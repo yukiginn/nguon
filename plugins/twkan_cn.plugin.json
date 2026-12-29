@@ -1,10 +1,10 @@
 {
   "id": "plugin_twkan_cn",
   "name": "Đài Loan Tiểu Thuyết (TWKan)",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "Truyện TTS",
   "description": "Kho truyện Phồn thể Đài Loan cực lớn (cùng hệ thống siêu phong phú với 69shuba), cập nhật nhanh từng giờ với đầy đủ 4 Bảng xếp hạng (Hot Mới, Top Tuần, Đề Cử, Hoàn Thành) và 10 Thể loại phân trang đầy đủ Trang 2+ (Huyền huyễn, Võ hiệp Tiên hiệp, Đô thị, Lịch sử, Khoa huyễn, Võng du, Kinh dị, Ngôn tình, Đồng nhân...). Tự động chuyển Giản thể & dịch sang tiếng Việt, miễn phí 100%, không chương VIP, không cần đăng nhập.",
-  "changelog": "- Bổ sung đầy đủ 10 thể loại riêng biệt + 4 bảng xếp hạng (tổng 14 mục) và bật phân trang Trang 2+ đầy đủ.\n- Lọc sạch ảnh đại diện/placeholder trên lưới truyện.",
+  "changelog": "- Nạp trọn bộ danh sách chương qua endpoint AJAX /ajax_novels/chapterlist/{bookId}.html (khắc phục giới hạn chỉ hiện 36 chương xem trước).\n- Đầy đủ 14 danh mục (4 Bảng xếp hạng + 10 Thể loại) phân trang Trang 2+.",
   "language": "zh",
   "baseUrl": "https://twkan.com",
   "mirrorUrls": [
@@ -56,7 +56,14 @@
     "removeElementsSelector": "script, style, noscript, iframe, h1, .txtinfo, .page1, .bottom-ad2, .setbox, #baocuo, .contentadv, .ads, table",
     "prevChapterSelector": ".page1 a:contains(上一章)",
     "nextChapterSelector": ".page1 a:contains(下一章)",
-    "bookIdExtractRegex": "/book/(\\d+)"
+    "bookIdExtractRegex": "/book/(\\d+)",
+    "chapterApiConfig": {
+      "mode": "html_ajax_chapters",
+      "endpointTemplate": "{baseUrl}/ajax_novels/chapterlist/{bookId}.html",
+      "idExtractRegex": "/book/(\\d+)",
+      "itemSelector": "ul li a[href*='/txt/']",
+      "isAjax": true
+    }
   },
   "cleanRules": [
     {
