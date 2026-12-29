@@ -1,0 +1,91 @@
+{
+  "id": "plugin_sto9_cn",
+  "name": "Tư Thố Độc Thư (Sto9)",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Nền tảng đọc truyện Phồn thể Đài Loan tốc độ cao (sto9.com / 思兔閱讀), cực phong phú các đầu truyện hot Qidian, Huyền huyễn, Tiên hiệp, Lịch sử, Đô thị, Chư thiên, Ngôn tình, Đam mỹ với đầy đủ Bảng xếp hạng Hot, Kho Hoàn Thành và Tổng hợp thể loại. Tự động lọc sạch watermark, chuyển Phồn→Giản và dịch sang tiếng Việt. Miễn phí 100%, không chương VIP, không cần đăng nhập.",
+  "changelog": "- Ra mắt nguồn Tư Thố Độc Thư (sto9.com) hỗ trợ Bảng xếp hạng Hot, Truyện Hoàn Thành, Tổng Hợp Thể Loại, tìm kiếm POST, lọc sạch watermark và tự động dịch Phồn→Giản→Việt.",
+  "language": "zh",
+  "baseUrl": "https://sto9.com",
+  "mirrorUrls": [
+    "https://www.sto9.com"
+  ],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": true,
+  "searchMethod": "POST",
+  "searchBodyTemplate": "searchkey={rawQuery}&searchtype=all",
+  "requestDelayMs": 1500,
+  "downloadWarning": "Nguồn Tư Thố Độc Thư (sto9.com) giới hạn tốc độ tải liên tiếp (HTTP 429). Hệ thống đã tự đặt độ trễ an toàn ~1.5s/chương; khuyên tải ở chế độ Cân bằng hoặc Rất nhẹ.",
+  "chapterPageSize": 100,
+  "defaultCategory": "Bảng Xếp Hạng Hot",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{baseUrl}/{categoryPath}/{page}.html",
+    "listPaginationSupported": false,
+    "searchUrlTemplate": "{baseUrl}/search",
+    "listItemSelector": "#article_list_content li, .newbox > ul > li, ul.newbox li, li:has(a[href*='/book/'])",
+    "listTitleSelector": "h3 a[href*='/book/']:last-of-type, h3 a[href*='/book/'], .newnav h3 a",
+    "listAuthorSelector": "div.labelbox label:first-child, .labelbox label",
+    "listCoverSelector": "img[data-src], img[src]",
+    "listLatestChapterSelector": ".zxzj p a, .zxzj p",
+    "listStatusSelector": "div.labelbox label, .labelbox label",
+    "blockedUrlPatterns": [
+      "/novels/",
+      "/booklist/",
+      "/author/"
+    ],
+    "detailTitleSelector": ".booknav2 h1 a, .booknav2 h1, h1",
+    "detailAuthorSelector": ".booknav2 p a[href*='author'], .booknav2 p:first-of-type a",
+    "detailCoverSelector": ".bookimg2 img, meta[property='og:image']",
+    "detailDescriptionSelector": ".navtxt p, .navtxt, meta[name='description']",
+    "detailStatusSelector": ".booknav2 p",
+    "detailGenreSelector": ".booknav2 p a[href*='/class/']",
+    "detailChapterListUrlSelector": "a.more-btn, a[href*='/book/'][href$='/index.html']",
+    "chapterListSelector": "div.catalog ul li a, #catalog ul li a, a[href*='/txt/']",
+    "chapterListExcludeSelector": "#bookcase",
+    "chapterListReverse": false,
+    "chapterPageUrlTemplate": "{novelUrl}",
+    "chapterTitleSelector": ".txtnav h1, h1",
+    "chapterContentSelector": "div.txtnav, #txtcontent0",
+    "removeElementsSelector": "script, style, noscript, iframe, ins, h1, .txtright, .txtad, .txtinfo, .page1, .bottom-ad2, .setbox, #baocuo, .contentadv, .ads, table",
+    "prevChapterSelector": ".page1 a:contains(上一章)",
+    "nextChapterSelector": ".page1 a:contains(下一章)",
+    "bookIdExtractRegex": "/book/(\\d+)"
+  },
+  "cleanRules": [
+    {
+      "pattern": "看本書最新章節[，,]?請訪問[^\\n]*|看本书最新章节[，,]?请访问[^\\n]*",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "sto9\\.com|思兔閱讀|思兔阅读|\\(本章完\\)|本章完|請收藏本站.*",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Bảng Xếp Hạng Hot",
+      "urlOrPath": "novels/hot",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Truyện Hoàn Thành",
+      "urlOrPath": "novels/full",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tổng Hợp Thể Loại",
+      "urlOrPath": "novels/class",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
+  ]
+}

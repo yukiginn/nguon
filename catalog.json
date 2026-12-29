@@ -1,6 +1,6 @@
 {
   "name": "Truyện TTS",
-  "version": "3.9.0",
+  "version": "4.0.0",
   "updatedAt": "2026-12-29",
   "description": "Kho nguồn truyện tiếng Việt và tiếng Trung tự động dịch sang tiếng Việt.",
   "moviePluginFile": "phimai_sources.plugin.json",
@@ -382,6 +382,47 @@
       "driverType": "configurable_css",
       "enabled": true,
       "file": "plugins/linovelib_tw.plugin.json"
+    },
+    {
+      "id": "plugin_uukan_org",
+      "name": "UU Khán Thư (UUkan.org)",
+      "version": "1.0.0",
+      "author": "Truyện TTS",
+      "description": "Kho truyện chữ tiếng Trung Giản thể siêu nhẹ tốc độ cao (uukan.org, danh sách dạng text không tải ảnh nặng nhưng trang chi tiết có đầy đủ ảnh bìa WebP HD), cập nhật nhanh các bộ hot Qidian & Fanqie với 21 danh mục & thể loại (Bảng xếp hạng, Mới cập nhật, Toàn bản Full, Huyền huyễn, Tiên hiệp, Đô thị, Lịch sử, Khoa huyễn, Ngôn tình, Light Novel, Chư thiên vô hạn, Trọng sinh, Xuyên không...). Mục lục 500 chương/trang, tự động dịch tiếng Việt, miễn phí 100%, không chương VIP, không cần đăng nhập.",
+      "changelog": "- Ra mắt nguồn UU Khán Thư (uukan.org) hỗ trợ 21 danh mục & thể loại phân trang đầy đủ, tìm kiếm nhanh, mục lục 500 chương/trang và tự động dịch sang tiếng Việt.",
+      "language": "zh",
+      "baseUrl": "https://www.uukan.org",
+      "driverType": "configurable_css",
+      "enabled": true,
+      "file": "plugins/uukan_org.plugin.json",
+      "downloadWarning": "Nguồn UU Khán Thư (uukan.org) giới hạn nhịp tải nhanh (Cloudflare có thể chặn tạm HTTP 403 nếu tải dồn dập). Hệ thống đã đặt độ trễ an toàn ~1.5s/chương; khuyên tải ở chế độ Cân bằng hoặc Rất nhẹ."
+    },
+    {
+      "id": "plugin_sto9_cn",
+      "name": "Tư Thố Độc Thư (Sto9)",
+      "version": "1.0.0",
+      "author": "Truyện TTS",
+      "description": "Nền tảng đọc truyện Phồn thể Đài Loan tốc độ cao (sto9.com / 思兔閱讀), cực phong phú các đầu truyện hot Qidian, Huyền huyễn, Tiên hiệp, Lịch sử, Đô thị, Chư thiên, Ngôn tình, Đam mỹ với đầy đủ Bảng xếp hạng Hot, Kho Hoàn Thành và Tổng hợp thể loại. Tự động lọc sạch watermark, chuyển Phồn→Giản và dịch sang tiếng Việt. Miễn phí 100%, không chương VIP, không cần đăng nhập.",
+      "changelog": "- Ra mắt nguồn Tư Thố Độc Thư (sto9.com) hỗ trợ Bảng xếp hạng Hot, Truyện Hoàn Thành, Tổng Hợp Thể Loại, tìm kiếm POST, lọc sạch watermark và tự động dịch Phồn→Giản→Việt.",
+      "language": "zh",
+      "baseUrl": "https://sto9.com",
+      "driverType": "configurable_css",
+      "enabled": true,
+      "file": "plugins/sto9_cn.plugin.json",
+      "downloadWarning": "Nguồn Tư Thố Độc Thư (sto9.com) giới hạn tốc độ tải liên tiếp (HTTP 429). Hệ thống đã tự đặt độ trễ an toàn ~1.5s/chương; khuyên tải ở chế độ Cân bằng hoặc Rất nhẹ."
+    },
+    {
+      "id": "plugin_truyenhh",
+      "name": "Truyện HH",
+      "version": "1.0.0",
+      "author": "Truyện TTS",
+      "description": "Kho truyện dịch tiếng Việt siêu nhanh (~0.25s/chương) với ảnh bìa HD sắc nét, cực mạnh về Ngôn tình, Đam mỹ, Cổ đại, Xuyên không, Xuyên nhanh, Trọng sinh, Hệ thống, Sủng, Nữ cường, Tiên hiệp, Huyền huyễn, Bách hợp, Điền văn, Hào môn với hơn 30 thể loại chọn lọc. Hỗ trợ nhãn FULL/Đang ra rõ ràng, phân trang mục lục tự động, miễn phí 100%, không chương VIP, không cần đăng nhập.",
+      "changelog": "- Ra mắt nguồn Truyện HH (truyenhh.com) hỗ trợ 32 danh mục & thể loại, tìm kiếm nhanh theo từ khóa không dấu/có dấu, phân trang mục lục tự động (?tc=) và tải offline siêu mượt.",
+      "language": "vi",
+      "baseUrl": "https://truyenhh.com",
+      "driverType": "configurable_css",
+      "enabled": true,
+      "file": "plugins/truyenhh.plugin.json"
     }
   ],
   "videoPluginFile": "phimai_sources.plugin.json",

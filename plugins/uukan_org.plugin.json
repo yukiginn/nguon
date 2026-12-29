@@ -1,0 +1,190 @@
+{
+  "id": "plugin_uukan_org",
+  "name": "UU Khán Thư (UUkan.org)",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Kho truyện chữ tiếng Trung Giản thể siêu nhẹ tốc độ cao (uukan.org, danh sách dạng text không tải ảnh nặng nhưng trang chi tiết có đầy đủ ảnh bìa WebP HD), cập nhật nhanh các bộ hot Qidian & Fanqie với 21 danh mục & thể loại (Bảng xếp hạng, Mới cập nhật, Toàn bản Full, Huyền huyễn, Tiên hiệp, Đô thị, Lịch sử, Khoa huyễn, Ngôn tình, Light Novel, Chư thiên vô hạn, Trọng sinh, Xuyên không...). Mục lục 500 chương/trang, tự động dịch tiếng Việt, miễn phí 100%, không chương VIP, không cần đăng nhập.",
+  "changelog": "- Ra mắt nguồn UU Khán Thư (uukan.org) hỗ trợ 21 danh mục & thể loại phân trang đầy đủ, tìm kiếm nhanh, mục lục 500 chương/trang và tự động dịch sang tiếng Việt.",
+  "language": "zh",
+  "baseUrl": "https://www.uukan.org",
+  "mirrorUrls": [],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": false,
+  "searchMethod": "GET",
+  "requestDelayMs": 1500,
+  "downloadWarning": "Nguồn UU Khán Thư (uukan.org) giới hạn nhịp tải nhanh (Cloudflare có thể chặn tạm HTTP 403 nếu tải dồn dập). Hệ thống đã đặt độ trễ an toàn ~1.5s/chương; khuyên tải ở chế độ Cân bằng hoặc Rất nhẹ.",
+  "chapterPageSize": 500,
+  "defaultCategory": "Bảng Xếp Hạng",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}.html",
+    "listPageUrlTemplate": "{baseUrl}/{categoryPath}/{page}.html",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/search/{query}.html",
+    "listItemSelector": "div.bookbox",
+    "listTitleSelector": "h2.bookname a, .bookname a",
+    "listAuthorSelector": "div.author:first-of-type",
+    "listCoverSelector": "",
+    "listLatestChapterSelector": "div.cat a",
+    "listStatusSelector": "span.red, .booktag",
+    "detailTitleSelector": "h1.booktitle, .bookinfo h1, h1",
+    "detailAuthorSelector": "p.booktag a[href*='/search/'], p.booktag a.red",
+    "detailCoverSelector": ".bookcover img, img.thumbnail, img[src*='bookCover']",
+    "detailDescriptionSelector": "p.bookintro",
+    "detailStatusSelector": "p.booktag span.red, p.booktag",
+    "detailGenreSelector": "p.booktag a[href*='/library/']",
+    "detailChapterListUrlSelector": "a:contains(查看全部章节), a:contains(全部章节)",
+    "chapterListSelector": "#allchapter dl dd a[href*='/chapter/']",
+    "chapterListReverse": false,
+    "chapterPageUrlTemplate": "{baseUrl}/chapter/{bookId}/{page}.html",
+    "chapterTitleSelector": "div.book.read h1, h1.pt10, h1",
+    "chapterContentSelector": "#content, div.readcontent",
+    "removeElementsSelector": "script, style, noscript, iframe, ins, .ads, .toolbar-box",
+    "prevChapterSelector": "a#linkPrev",
+    "nextChapterSelector": "a#linkNext",
+    "bookIdExtractRegex": "/book/([A-Za-z0-9]+)"
+  },
+  "cleanRules": [
+    {
+      "pattern": "uukan\\.org|UU看书|思兔小说",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "温馨提示：按回车.*",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Bảng Xếp Hạng",
+      "urlOrPath": "ranking",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Mới Cập Nhật",
+      "urlOrPath": "ranking/update",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Hoàn Thành",
+      "urlOrPath": "full",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền Huyễn",
+      "urlOrPath": "library/4UIdwqRRY7YW2MNwYUJqYe",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tiên Hiệp",
+      "urlOrPath": "library/1VFsPoIVRJXnEcEGknQVQ2",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đô Thị",
+      "urlOrPath": "library/2bD14zoJ5n5YWC79VN8jh8",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Lịch Sử",
+      "urlOrPath": "library/7eiUerXvqeoCdxVif52um",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khoa Huyễn",
+      "urlOrPath": "library/7Xby7wh876h3OAhmgyKZ5l",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Quân Sự",
+      "urlOrPath": "library/5jQFwniy0ePOv6DBahKY6P",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngôn Tình",
+      "urlOrPath": "library/P8uKOtwN1c01SfLxrs6Ll",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Light Novel",
+      "urlOrPath": "library/1hYULp6SulAZsZTocTgoTS",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền Nghi / Trinh Thám",
+      "urlOrPath": "library/4ZIqhbFqr32QQNJNDSpO5x",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kỳ Huyễn",
+      "urlOrPath": "library/1H7unJWOM0QO1o42hTlCyh",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trò Chơi / Võng Du",
+      "urlOrPath": "library/4tOTEk1VrhzatBAv1uNyyi",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Chư Thiên Vô Hạn",
+      "urlOrPath": "library/3L3Pimr4tThRWMyxdRoQlP",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võ Hiệp",
+      "urlOrPath": "library/61Zip3gWvdKW6DruzfMmgM",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trọng Sinh",
+      "urlOrPath": "library/1AkF9vmX7E5lpf2FUyxDzJ",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Xuyên Không",
+      "urlOrPath": "library/1ymCyAWjczVtChji5DJwhv",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Thể Thao",
+      "urlOrPath": "library/1PmWSRSMnPZv63sO8Lp3xR",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hiện Thực",
+      "urlOrPath": "library/2F4irggUl2IuJ75CIdnyEa",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Chưa Cắt Xén (Bản Đầy Đủ)",
+      "urlOrPath": "library/3RJ1QnczDOsEL8sfB3M6GQ",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
+  ]
+}
