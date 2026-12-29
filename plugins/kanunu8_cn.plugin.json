@@ -1,0 +1,152 @@
+{
+  "id": "plugin_kanunu8_cn",
+  "name": "Nỗ Nỗ Thư Phường (Kanunu8)",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Thư viện tiểu thuyết & văn học kinh điển Trung Quốc siêu nhẹ (dạng text không ảnh bìa, gần như 100% ĐÃ HOÀN THÀNH FULL) gồm Võ hiệp, Huyền huyễn (Long Tộc, Cửu Châu...), Tiên hiệp tu chân, Xuyên không ngôn tình, Khoa huyễn, Kinh dị và Văn học kinh điển. Tự động dịch tiếng Việt, miễn phí 100%, không chương VIP, không cần đăng nhập.",
+  "changelog": "- Ra mắt nguồn Nỗ Nỗ Thư Phường (kanunu8.com) hỗ trợ bảng mã GB18030, 14 chuyên mục văn học & tiểu thuyết hoàn thành, tải siêu nhanh và tự động dịch sang tiếng Việt.",
+  "language": "zh",
+  "baseUrl": "https://www.kanunu8.com",
+  "mirrorUrls": [
+    "https://kanunu8.com"
+  ],
+  "driverType": "configurable_css",
+  "charset": "GB18030",
+  "convertTraditionalToSimplified": false,
+  "searchMethod": "GET",
+  "requestDelayMs": 200,
+  "chapterPageSize": 100,
+  "defaultCategory": "Huyền Huyễn Kỳ Huyễn",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPaginationSupported": false,
+    "searchUrlTemplate": "{baseUrl}/files/xunhuan/",
+    "listItemSelector": "tr:has(a[href*='/book']), li:has(a[href*='/book'])",
+    "listTitleSelector": "a[href*='/book']",
+    "listAuthorSelector": "",
+    "listCoverSelector": "",
+    "listLatestChapterSelector": "",
+    "listStatusSelector": "",
+    "detailTitleSelector": "h1, td.title, title",
+    "detailAuthorSelector": "a[href*='/files/writer/'], h1 span",
+    "detailCoverSelector": "",
+    "detailDescriptionSelector": "p:contains(内容简介), meta[name='description']",
+    "detailStatusSelector": "",
+    "detailGenreSelector": "",
+    "detailChapterListUrlSelector": "",
+    "chapterListSelector": "div.mulu-list ul li a[href$='.html'], table td a[href$='.html']:not([href*='/']):not([href*='index'])",
+    "chapterListReverse": false,
+    "chapterPageUrlTemplate": "{novelUrl}",
+    "chapterTitleSelector": "h1, h2",
+    "chapterContentSelector": "div.text, td[width='820']",
+    "removeElementsSelector": "script, style, noscript, iframe, center, p[align='center'], table, .ads",
+    "prevChapterSelector": "a:contains(上一页), a:contains(上一章)",
+    "nextChapterSelector": "a:contains(下一页), a:contains(下一章)",
+    "blockedUrlPatterns": [
+      "/files/writer/",
+      "/genres.html"
+    ]
+  },
+  "cleanRules": [
+    {
+      "pattern": "kanunu8\\.com|努努书坊",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "上一页\\s*回目录\\s*下一页",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Huyền Huyễn Kỳ Huyễn",
+      "urlOrPath": "files/xunhuan/",
+      "group": "Thể loại",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Tiên Hiệp Tu Chân",
+      "urlOrPath": "files/11.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Xuyên Không Ngôn Tình",
+      "urlOrPath": "files/yqxs/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võ Hiệp Kinh Điển",
+      "urlOrPath": "wuxia/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đô Thị Sinh Hoạt",
+      "urlOrPath": "files/dushi/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khoa Huyễn",
+      "urlOrPath": "files/sf/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kinh Dị Linh Dị",
+      "urlOrPath": "files/terrorist/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Lịch Sử Quân Sự",
+      "urlOrPath": "files/13.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Thanh Xuân Vườn Trường",
+      "urlOrPath": "files/youth/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võng Du / Trò Chơi",
+      "urlOrPath": "files/3.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trộm Mộ",
+      "urlOrPath": "files/5.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Nguyên Sáng Mạng",
+      "urlOrPath": "files/yuanchuang/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Văn Học Trung Quốc",
+      "urlOrPath": "files/chinese/",
+      "group": "Văn học",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Văn Học Thế Giới",
+      "urlOrPath": "files/world/",
+      "group": "Văn học",
+      "isDefaultHome": false
+    }
+  ]
+}

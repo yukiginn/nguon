@@ -1,0 +1,145 @@
+{
+  "id": "plugin_qb5_cn",
+  "name": "Toàn Bản Tiểu Thuyết (QB5)",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Kho truyện tiếng Trung chuyên truyện FULL HOÀN THÀNH & truyện dài nổi tiếng (Huyền huyễn, Võ hiệp, Đô thị, Lịch sử, Võng du, Khoa huyễn, Ngôn tình) với kho tìm kiếm hàng chục nghìn đầu truyện. Tự động gộp chương nhiều trang, dịch sang tiếng Việt, miễn phí 100%, không chương VIP, không cần đăng nhập.",
+  "changelog": "- Ra mắt nguồn Toàn Bản Tiểu Thuyết (qb5.cc) hỗ trợ kho Toàn Bản (Full), Bảng xếp hạng, 8 thể loại, tìm kiếm GET siêu nhanh, phân trang mục lục và tự động gộp trang chương.",
+  "language": "zh",
+  "baseUrl": "https://www.qb5.cc",
+  "mirrorUrls": [
+    "https://qb5.cc"
+  ],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": false,
+  "searchMethod": "GET",
+  "requestDelayMs": 100,
+  "chapterPageSize": 100,
+  "defaultCategory": "Huyền Huyễn",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{categoryUrl}/{page}.html",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/search.php?q={query}&p={page}",
+    "listItemSelector": "div.box.hot div.row > div",
+    "listTitleSelector": "dd h3 a, dt a",
+    "listAuthorSelector": "dd.book_other:contains(作者) span",
+    "listCoverSelector": "dt img[src], img",
+    "listLatestChapterSelector": "dd.book_other:contains(最新章节) a",
+    "listStatusSelector": "dd.book_other:contains(状态)",
+    "detailTitleSelector": "h1",
+    "detailAuthorSelector": "div.options li:contains(作者) a, div.options li:contains(作者)",
+    "detailCoverSelector": "meta[property='og:image'], div.book_img img, dt img",
+    "detailDescriptionSelector": "meta[property='og:description'], div.book_des, p.intro",
+    "detailStatusSelector": "div.options li:contains(状态)",
+    "detailGenreSelector": "meta[property='og:novel:category']",
+    "detailChapterListUrlSelector": "",
+    "chapterListSelector": "div.book_list2 ul li a[href$='.html']",
+    "chapterListReverse": false,
+    "chapterPageUrlTemplate": "{novelUrl}/index_{page}.html",
+    "chapterTitleSelector": "h1",
+    "chapterContentSelector": "article.font_max, article",
+    "chapterNextPageSelector": "a#next1[href*='_']",
+    "removeElementsSelector": "script, style, noscript, iframe, .ads, ins",
+    "prevChapterSelector": "a#prev1, a:contains(上一章)",
+    "nextChapterSelector": "a#next1, a:contains(下一章)",
+    "invalidCoverPatterns": [
+      "nocover",
+      "no-image"
+    ]
+  },
+  "cleanRules": [
+    {
+      "pattern": "第\\(\\d+/\\d+\\)页",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "qb5\\.cc|全本小说网",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "\\(本章完\\)|本章完|请记住本站.*",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Huyền Huyễn",
+      "urlOrPath": "list1/",
+      "pageUrlOrPath": "list1/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Toàn Bản (Hoàn Thành)",
+      "urlOrPath": "full/",
+      "pageUrlOrPath": "full/{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Bảng Xếp Hạng",
+      "urlOrPath": "top/",
+      "pageUrlOrPath": "top/{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võ Hiệp",
+      "urlOrPath": "list2/",
+      "pageUrlOrPath": "list2/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đô Thị",
+      "urlOrPath": "list3/",
+      "pageUrlOrPath": "list3/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Lịch Sử",
+      "urlOrPath": "list4/",
+      "pageUrlOrPath": "list4/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võng Du",
+      "urlOrPath": "list5/",
+      "pageUrlOrPath": "list5/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khoa Huyễn",
+      "urlOrPath": "list6/",
+      "pageUrlOrPath": "list6/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngôn Tình",
+      "urlOrPath": "list7/",
+      "pageUrlOrPath": "list7/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Thể Loại Khác",
+      "urlOrPath": "list8/",
+      "pageUrlOrPath": "list8/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
+  ]
+}

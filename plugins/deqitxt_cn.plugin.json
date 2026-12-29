@@ -1,0 +1,174 @@
+{
+  "id": "plugin_deqitxt_cn",
+  "name": "Đắc Kỳ Tiểu Thuyết (Deqitxt)",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Kho truyện tiếng Trung Giản thể cập nhật nhanh các đầu truyện hot Qidian (Đô thị, Huyền huyễn, Tiên hiệp, Light Novel, Lịch sử, Chư thiên vô hạn, Khoa huyễn, Trò chơi, Ngôn tình) với 15 danh mục & thể loại. Tự động gộp chương nhiều trang, dịch sang tiếng Việt, miễn phí 100%, không chương VIP, không cần đăng nhập.",
+  "changelog": "- Ra mắt nguồn Đắc Kỳ Tiểu Thuyết (deqitxt.com) đầy đủ Bảng xếp hạng, Mới cập nhật, Hoàn thành, 12 thể loại, tìm kiếm chuẩn và tự động gộp trang chương.",
+  "language": "zh",
+  "baseUrl": "https://www.deqitxt.com",
+  "mirrorUrls": [
+    "https://deqitxt.com"
+  ],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": false,
+  "searchMethod": "GET",
+  "requestDelayMs": 250,
+  "chapterPageSize": 100,
+  "defaultCategory": "Bảng Xếp Hạng",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{categoryUrl}/{page}.html",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/so/so.aspx?key={query}",
+    "listItemSelector": "div.item",
+    "listTitleSelector": "h3 a",
+    "listAuthorSelector": ".itemtxt p:contains(作者) a, .itemtxt p:contains(作者)",
+    "listCoverSelector": "img[src], img",
+    "listLatestChapterSelector": ".itemtxt ul li:first-child a",
+    "listStatusSelector": ".itemtxt p:first-of-type span:first-child",
+    "detailTitleSelector": ".itemtxt h1 a, h1 a, h1",
+    "detailAuthorSelector": "a[href*='/zuozhe/'], p:contains(作者)",
+    "detailCoverSelector": ".item img[src], meta[property='og:image']",
+    "detailDescriptionSelector": "div.des p, div.des, meta[name='description']",
+    "detailStatusSelector": ".itemtxt p:first-of-type span:first-child",
+    "detailGenreSelector": ".itemtxt p:first-of-type span:nth-child(2)",
+    "detailChapterListUrlSelector": "",
+    "chapterListSelector": "div#list ul li a[href$='.html'], div.dir ul li a[href$='.html']",
+    "chapterListReverse": false,
+    "chapterPageUrlTemplate": "{novelUrl}",
+    "chapterTitleSelector": "div.con h1, h1",
+    "chapterContentSelector": "div.con",
+    "chapterNextPageSelector": "div.prenext a:contains(下一页)",
+    "removeElementsSelector": "script, style, noscript, iframe, h1, .ads, ins",
+    "prevChapterSelector": "div.prenext a:contains(上一章)",
+    "nextChapterSelector": "div.prenext a:contains(下一章), div.prenext a:contains(下一页)",
+    "invalidCoverPatterns": [
+      "nocover",
+      "no-image"
+    ]
+  },
+  "cleanRules": [
+    {
+      "pattern": "deqitxt\\.com|得奇小说网",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "\\(本章完\\)|本章完|请记住本站.*",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Bảng Xếp Hạng",
+      "urlOrPath": "paihang/",
+      "pageUrlOrPath": "paihang/{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Mới Cập Nhật",
+      "urlOrPath": "zuixin/",
+      "pageUrlOrPath": "zuixin/{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Hoàn Thành",
+      "urlOrPath": "wanjie/",
+      "pageUrlOrPath": "wanjie/{page}.html",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền Huyễn",
+      "urlOrPath": "xuanhuan/",
+      "pageUrlOrPath": "xuanhuan/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tiên Hiệp",
+      "urlOrPath": "xianxia/",
+      "pageUrlOrPath": "xianxia/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đô Thị",
+      "urlOrPath": "dushi/",
+      "pageUrlOrPath": "dushi/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Light Novel",
+      "urlOrPath": "qing/",
+      "pageUrlOrPath": "qing/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Lịch Sử",
+      "urlOrPath": "lishi/",
+      "pageUrlOrPath": "lishi/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Chư Thiên Vô Hạn",
+      "urlOrPath": "zhutianwuxian/",
+      "pageUrlOrPath": "zhutianwuxian/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khoa Huyễn",
+      "urlOrPath": "kehuan/",
+      "pageUrlOrPath": "kehuan/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trò Chơi / Võng Du",
+      "urlOrPath": "youxi/",
+      "pageUrlOrPath": "youxi/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kỳ Huyễn",
+      "urlOrPath": "qihuan/",
+      "pageUrlOrPath": "qihuan/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền Nghi / Linh Dị",
+      "urlOrPath": "xuanyi/",
+      "pageUrlOrPath": "xuanyi/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Quân Sự",
+      "urlOrPath": "junshi/",
+      "pageUrlOrPath": "junshi/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngôn Tình",
+      "urlOrPath": "yanqing/",
+      "pageUrlOrPath": "yanqing/{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
+  ]
+}

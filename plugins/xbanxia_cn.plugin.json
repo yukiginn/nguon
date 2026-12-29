@@ -1,0 +1,153 @@
+{
+  "id": "plugin_xbanxia_cn",
+  "name": "Bán Hạ Tiểu Thuyết (XBanxia)",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Kho truyện tiếng Trung Phồn thể nổi tiếng chuyên Ngôn tình, Đam mỹ, Xuyên không, Trọng sinh, Cổ trang, Hiện đại, Tiên hiệp ngôn tình, Nam tần nhiệt văn (12 thể loại lớn, 60 truyện/trang). Tự động chuyển Giản thể & dịch sang tiếng Việt, miễn phí 100%, không chương VIP, không cần đăng nhập.",
+  "changelog": "- Ra mắt nguồn Bán Hạ Tiểu Thuyết (xbanxia.cc) đầy đủ 12 thể loại, tìm kiếm POST chuẩn, tự động chuyển Phồn→Giản và dịch sang tiếng Việt.",
+  "language": "zh",
+  "baseUrl": "https://www.xbanxia.cc",
+  "mirrorUrls": [
+    "https://xbanxia.cc"
+  ],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": true,
+  "searchMethod": "POST",
+  "searchBodyTemplate": "searchkey={rawQuery}&Submit=%E6%90%9C%E7%B4%A2",
+  "requestDelayMs": 250,
+  "chapterPageSize": 100,
+  "defaultCategory": "Đam Mỹ Đồng Nhân",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/modules/article/search_t.php",
+    "listItemSelector": "li.pop-book2, li.pop-book",
+    "listTitleSelector": "a:has(h2.pop-tit), h2.pop-tit, a[href*='/books/']",
+    "listAuthorSelector": "span.pop-intro",
+    "listCoverSelector": "img[data-original], img[src]",
+    "listLatestChapterSelector": "",
+    "listStatusSelector": "span.status",
+    "detailTitleSelector": "div.book-describe h1, h1:not(#logo)",
+    "detailAuthorSelector": "div.book-describe p:contains(作者) a, div.book-describe p:contains(作者)",
+    "detailCoverSelector": "div.book-img img[data-original], div.book-img img[src], meta[property='og:image']",
+    "detailDescriptionSelector": "div.describe-html p, div.describe-html, meta[name='description']",
+    "detailStatusSelector": "div.book-describe p:contains(狀態), div.book-describe p:contains(状态)",
+    "detailGenreSelector": "div.book-describe p:contains(類型), div.book-describe p:contains(类型)",
+    "detailChapterListUrlSelector": "",
+    "chapterListSelector": "div.book-list ul li a[href*='/books/']",
+    "chapterListReverse": false,
+    "chapterPageUrlTemplate": "{novelUrl}",
+    "chapterTitleSelector": "h1#nr_title, h1:not(#logo)",
+    "chapterContentSelector": "div#nr1",
+    "removeElementsSelector": "script, style, noscript, iframe, .ads, div[id^='bn-'], span[style*='color:red']",
+    "prevChapterSelector": "a#prev_url, a:contains(上一章)",
+    "nextChapterSelector": "a#next_url, a:contains(下一章)",
+    "invalidCoverPatterns": [
+      "nocover",
+      "no-image"
+    ]
+  },
+  "cleanRules": [
+    {
+      "pattern": "xbanxia\\.cc|半夏小说|半夏小說",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "本站所有.*|如有恶意广告.*|如有惡意廣告.*",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Đam Mỹ Đồng Nhân",
+      "urlOrPath": "list/1_1.html",
+      "pageUrlOrPath": "list/1_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Nam Tần Nhiệt Văn",
+      "urlOrPath": "list/2_1.html",
+      "pageUrlOrPath": "list/2_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hiện Đại Tình Cảm",
+      "urlOrPath": "list/3_1.html",
+      "pageUrlOrPath": "list/3_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cổ Trang Mê Tình",
+      "urlOrPath": "list/4_1.html",
+      "pageUrlOrPath": "list/4_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Xuyên Không Trọng Sinh",
+      "urlOrPath": "list/5_1.html",
+      "pageUrlOrPath": "list/5_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngôn Tình Khác",
+      "urlOrPath": "list/6_1.html",
+      "pageUrlOrPath": "list/6_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngôn Tình Đài Loan",
+      "urlOrPath": "list/7_1.html",
+      "pageUrlOrPath": "list/7_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võng Du Khoa Huyễn",
+      "urlOrPath": "list/8_1.html",
+      "pageUrlOrPath": "list/8_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kinh Dị Suy Lý",
+      "urlOrPath": "list/9_1.html",
+      "pageUrlOrPath": "list/9_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tiên Hiệp Ngôn Tình",
+      "urlOrPath": "list/10_1.html",
+      "pageUrlOrPath": "list/10_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền Huyễn Ngôn Tình",
+      "urlOrPath": "list/11_1.html",
+      "pageUrlOrPath": "list/11_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "BG Đồng Nhân",
+      "urlOrPath": "list/12_1.html",
+      "pageUrlOrPath": "list/12_{page}.html",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
+  ]
+}

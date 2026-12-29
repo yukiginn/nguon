@@ -1,0 +1,96 @@
+{
+  "id": "plugin_twkan_cn",
+  "name": "Đài Loan Tiểu Thuyết (TWKan)",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Kho truyện Phồn thể Đài Loan cực lớn (cùng hệ thống siêu phong phú với 69shuba), cập nhật nhanh từng giờ hàng vạn bộ Huyền huyễn, Tiên hiệp, Đô thị, Lịch sử, Ngôn tình, Võng du, Đồng nhân. Tự động chuyển Giản thể & dịch sang tiếng Việt, miễn phí 100%, không chương VIP, không cần đăng nhập.",
+  "changelog": "- Ra mắt nguồn Đài Loan Tiểu Thuyết (twkan.com) hỗ trợ Bảng xếp hạng Hot, Truyện Hoàn Thành, Mới Cập Nhật, Tổng Hợp Thể Loại, tìm kiếm POST và tự động chuyển Phồn→Giản dịch sang tiếng Việt.",
+  "language": "zh",
+  "baseUrl": "https://twkan.com",
+  "mirrorUrls": [
+    "https://www.twkan.com"
+  ],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": true,
+  "searchMethod": "POST",
+  "searchBodyTemplate": "searchkey={rawQuery}&searchtype=all",
+  "requestDelayMs": 250,
+  "chapterPageSize": 100,
+  "defaultCategory": "Bảng Xếp Hạng Hot",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{baseUrl}/{categoryPath}/{page}.html",
+    "listPaginationSupported": false,
+    "searchUrlTemplate": "{baseUrl}/search",
+    "listItemSelector": "#article_list_content li, .newbox > ul > li, ul.newbox li, li:has(a[href*='/book/'])",
+    "listTitleSelector": "h3 a[href*='/book/']:last-of-type, h3 a[href*='/book/'], .newnav h3 a",
+    "listAuthorSelector": "div.labelbox label:first-child, .labelbox label",
+    "listCoverSelector": "img[data-src], img[src]",
+    "listLatestChapterSelector": ".zxzj p a, .zxzj p",
+    "listStatusSelector": "div.labelbox label, .labelbox label",
+    "blockedUrlPatterns": [
+      "/novels/",
+      "/booklist/",
+      "/author/"
+    ],
+    "detailTitleSelector": ".booknav2 h1 a, .booknav2 h1, h1",
+    "detailAuthorSelector": ".booknav2 p a[href*='author'], .booknav2 p:first-of-type a",
+    "detailCoverSelector": ".bookimg2 img, meta[property='og:image']",
+    "detailDescriptionSelector": ".navtxt p, .navtxt, meta[name='description']",
+    "detailStatusSelector": ".booknav2 p",
+    "detailGenreSelector": ".booknav2 p a[href*='/class/']",
+    "detailChapterListUrlSelector": "a.more-btn, a[href*='/book/'][href$='/index.html']",
+    "chapterListSelector": "div.catalog ul li a, #catalog ul li a, a[href*='/txt/']",
+    "chapterListExcludeSelector": "#bookcase",
+    "chapterListReverse": false,
+    "chapterPageUrlTemplate": "{novelUrl}",
+    "chapterTitleSelector": ".txtnav h1, h1",
+    "chapterContentSelector": "#txtcontent0, .txtnav",
+    "removeElementsSelector": "script, style, noscript, iframe, h1, .txtinfo, .page1, .bottom-ad2, .setbox, #baocuo, .contentadv, .ads, table",
+    "prevChapterSelector": ".page1 a:contains(上一章)",
+    "nextChapterSelector": ".page1 a:contains(下一章)",
+    "bookIdExtractRegex": "/book/(\\d+)"
+  },
+  "cleanRules": [
+    {
+      "pattern": "twkan\\.com|台灣小說網|台湾小说网",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "\\(本章完\\)|本章完|請收藏本站.*",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Bảng Xếp Hạng Hot",
+      "urlOrPath": "novels/hot",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Truyện Hoàn Thành",
+      "urlOrPath": "novels/full",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Mới Cập Nhật",
+      "urlOrPath": "last",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tổng Hợp Thể Loại",
+      "urlOrPath": "novels/class",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
+  ]
+}
