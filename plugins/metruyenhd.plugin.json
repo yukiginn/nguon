@@ -1,0 +1,288 @@
+{
+  "id": "plugin_metruyenhd",
+  "name": "Mê Truyện HD",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Kho truyện chữ tiếng Việt ảnh bìa HD sắc nét, tốc độ tải siêu mượt (~0.35s/chương), mạnh về Tiên hiệp, Ngôn tình, Đam mỹ, Trùng sinh, Xuyên không, Xuyên sách, Hệ thống, Cổ đại với gần 40 danh mục & thể loại. Miễn phí 100%, không chương VIP, không cần đăng nhập.",
+  "changelog": "- Ra mắt nguồn Mê Truyện HD (metruyenhd.net) đầy đủ Truyện mới/Hot/Full, 34 thể loại, nhãn trạng thái Hoàn thành/Đang ra, tìm kiếm chuẩn và tải offline sạch.",
+  "language": "vi",
+  "baseUrl": "https://metruyenhd.net",
+  "mirrorUrls": [],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": false,
+  "searchMethod": "GET",
+  "requestDelayMs": 250,
+  "chapterPageSize": 100,
+  "defaultCategory": "Truyện mới cập nhật",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{categoryUrl}/page/{page}/",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/?s={query}&post_type=truyen&paged={page}",
+    "listItemSelector": "article.mtr-card",
+    "listTitleSelector": "h3.mtr-card-title a, a.mtr-card-cover",
+    "listAuthorSelector": ".mtr-card-author",
+    "listCoverSelector": "a.mtr-card-cover img[src], img",
+    "listLatestChapterSelector": "a.mtr-card-chap span, a.mtr-card-chap",
+    "listStatusSelector": "span.mtr-card-status",
+    "detailTitleSelector": "h1.comic-detail-title, h1",
+    "detailAuthorSelector": ".meta-row:contains(Tác giả) dd",
+    "detailCoverSelector": "meta[property='og:image'], .comic-detail-cover img",
+    "detailDescriptionSelector": "h2.comic-section-head + div p, meta[name='description']",
+    "detailStatusSelector": ".meta-row:contains(Tình trạng) dd",
+    "detailGenreSelector": ".meta-row:contains(Thể loại) a.chip, a.chip[href*='/the-loai/']",
+    "detailChapterListUrlSelector": "",
+    "chapterListSelector": "table.chapter-table tbody tr td a[href*='/truyen/']",
+    "chapterListReverse": true,
+    "chapterPageUrlTemplate": "{novelUrl}",
+    "chapterTitleSelector": "h1, .mtr-chuong-title",
+    "chapterContentSelector": "article.mtr-chuong-content, .mtr-chuong-content, .reader-content",
+    "removeElementsSelector": "script, style, noscript, iframe, .ads, .kk-star-ratings, .mtr-chap-lead-note, .mtr-chap-foot-note, button",
+    "prevChapterSelector": "a:contains(Chương trước)",
+    "nextChapterSelector": "a:contains(Chương sau)",
+    "invalidCoverPatterns": [
+      "no-image",
+      "default.jpg"
+    ]
+  },
+  "cleanRules": [
+    {
+      "pattern": "Đang theo dõi Chương \\d+ của bộ truyện [^\\n]+ tại Mê Truyện HD\\.?",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "metruyenhd\\.net|Mê Truyện HD",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Truyện mới cập nhật",
+      "urlOrPath": "tim-truyen/",
+      "group": "Danh sách",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Truyện Hot",
+      "urlOrPath": "hot/",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Full",
+      "urlOrPath": "tinh-trang/hoan-thanh/",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đang ra",
+      "urlOrPath": "tinh-trang/dang-tien-hanh/",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tiên Hiệp",
+      "urlOrPath": "the-loai/tien-hiep/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngôn Tình",
+      "urlOrPath": "the-loai/ngon-tinh/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đam Mỹ",
+      "urlOrPath": "the-loai/dam-my/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "BL",
+      "urlOrPath": "the-loai/bl/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trùng Sinh",
+      "urlOrPath": "the-loai/trung-sinh/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trọng Sinh",
+      "urlOrPath": "the-loai/trong-sinh/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Xuyên Không",
+      "urlOrPath": "the-loai/xuyen-khong/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Xuyên Sách",
+      "urlOrPath": "the-loai/xuyen-sach/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Chuyển Sinh",
+      "urlOrPath": "the-loai/chuyen-sinh/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hệ Thống",
+      "urlOrPath": "the-loai/he-thong/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cổ Đại",
+      "urlOrPath": "the-loai/co-dai/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cổ Trang",
+      "urlOrPath": "the-loai/co-trang/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hiện Đại",
+      "urlOrPath": "the-loai/hien-dai/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đô Thị",
+      "urlOrPath": "the-loai/do-thi/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kỳ Huyễn",
+      "urlOrPath": "the-loai/ky-huyen/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Nữ Cường",
+      "urlOrPath": "the-loai/nu-cuong/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngược Tâm",
+      "urlOrPath": "the-loai/nguoc-tam/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Làm Ruộng",
+      "urlOrPath": "the-loai/lam-ruong/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Mưu Trí",
+      "urlOrPath": "the-loai/muu-tri/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Phản Công",
+      "urlOrPath": "the-loai/phan-cong/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Lãng Mạn",
+      "urlOrPath": "the-loai/lang-man/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hài Hước",
+      "urlOrPath": "the-loai/hai-huoc/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hành Động",
+      "urlOrPath": "the-loai/hanh-dong/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Phiêu Lưu",
+      "urlOrPath": "the-loai/phieu-luu/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Drama",
+      "urlOrPath": "the-loai/drama/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đời Thường",
+      "urlOrPath": "the-loai/doi-thuong/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Gia Đình",
+      "urlOrPath": "the-loai/gia-dinh/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khoa Học Viễn Tưởng",
+      "urlOrPath": "the-loai/khoa-hoc-vien-tuong/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Siêu Nhiên",
+      "urlOrPath": "the-loai/sieu-nhien/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trinh Thám",
+      "urlOrPath": "the-loai/trinh-tham/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Horror",
+      "urlOrPath": "the-loai/horror/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Thể Thao",
+      "urlOrPath": "the-loai/the-thao/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Triết Học",
+      "urlOrPath": "the-loai/triet-hoc/",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
+  ]
+}

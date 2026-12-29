@@ -1,6 +1,6 @@
 {
   "name": "Truyện TTS",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "updatedAt": "2026-12-29",
   "description": "Kho nguồn truyện tiếng Việt và tiếng Trung tự động dịch sang tiếng Việt.",
   "moviePluginFile": "phimai_sources.plugin.json",
@@ -239,6 +239,58 @@
       "enabled": true,
       "file": "plugins/xtruyen.plugin.json",
       "downloadWarning": "Nguồn XTruyen (xtruyen.vn) giới hạn tốc độ tải dồn dập (HTTP 429). Hệ thống đã tự đặt độ trễ an toàn ~1.1s/chương; khuyên tải ở chế độ Cân bằng hoặc Rất nhẹ."
+    },
+    {
+      "id": "plugin_kyhuyen",
+      "name": "Kỳ Huyễn",
+      "version": "1.0.0",
+      "author": "Truyện TTS",
+      "description": "Kho truyện convert & truyện dịch chọn lọc từ nhiều nguồn lớn, cực mạnh về Kỳ huyễn, Huyền huyễn, Tiên hiệp, Võng du, Khoa huyễn, Đồng nhân, Mạt thế, Linh dị (16 thể loại chính). Mục lục trọn bộ chia quyển 1 trang, miễn phí 100%, không chương VIP, không cần đăng nhập.",
+      "changelog": "- Ra mắt nguồn Kỳ Huyễn (kyhuyen.com) đầy đủ danh sách Convert/Dịch/Hoàn thành, 16 thể loại, tìm kiếm chuẩn và mục lục chia quyển sạch.",
+      "language": "vi",
+      "baseUrl": "https://kyhuyen.com",
+      "driverType": "configurable_css",
+      "enabled": true,
+      "file": "plugins/kyhuyen.plugin.json"
+    },
+    {
+      "id": "plugin_novelhub",
+      "name": "NovelHub",
+      "version": "1.0.0",
+      "author": "Truyện TTS",
+      "description": "Nền tảng truyện chữ chọn lọc hiện đại (API tốc độ siêu nhanh, tải mượt ~0.35s/chương), nổi bật với truyện Ngôn tình, Hiện đại, Hệ thống, Đô thị, Xuyên nhanh, Fantasy và truyện sáng tác Việt chất lượng. Miễn phí 100%, không chương VIP, không cần đăng nhập.",
+      "changelog": "- Ra mắt nguồn NovelHub (novelhub.vn) tích hợp JSON API phân trang & tìm kiếm siêu tốc, mục lục trọn bộ chuẩn thứ tự Cũ→Mới và đọc sạch không quảng cáo.",
+      "language": "vi",
+      "baseUrl": "https://novelhub.vn",
+      "driverType": "configurable_css",
+      "enabled": true,
+      "file": "plugins/novelhub.plugin.json"
+    },
+    {
+      "id": "plugin_valvrareteam",
+      "name": "Valvrareteam (Light Novel)",
+      "version": "1.0.0",
+      "author": "Truyện TTS",
+      "description": "Kho Light Novel Nhật Bản & Truyện Sáng Tác (OLN) dịch tiếng Việt chất lượng cao từ cộng đồng Valvrareteam: Rebuild World, Accel World, Fantasy, Action, Romance, Isekai, Slice of Life... Chương dịch siêu mượt, đầy đủ minh họa, miễn phí 100%, không cần đăng nhập.",
+      "changelog": "- Ra mắt nguồn Valvrareteam (valvrareteam.net) hỗ trợ Mới cập nhật, Danh sách Light Novel A-Z, Truyện Sáng Tác (OLN), tìm kiếm qua JSON API tốc độ cao và mục lục chia tập chuẩn.",
+      "language": "vi",
+      "baseUrl": "https://valvrareteam.net",
+      "driverType": "configurable_css",
+      "enabled": true,
+      "file": "plugins/valvrareteam.plugin.json"
+    },
+    {
+      "id": "plugin_metruyenhd",
+      "name": "Mê Truyện HD",
+      "version": "1.0.0",
+      "author": "Truyện TTS",
+      "description": "Kho truyện chữ tiếng Việt ảnh bìa HD sắc nét, tốc độ tải siêu mượt (~0.35s/chương), mạnh về Tiên hiệp, Ngôn tình, Đam mỹ, Trùng sinh, Xuyên không, Xuyên sách, Hệ thống, Cổ đại với gần 40 danh mục & thể loại. Miễn phí 100%, không chương VIP, không cần đăng nhập.",
+      "changelog": "- Ra mắt nguồn Mê Truyện HD (metruyenhd.net) đầy đủ Truyện mới/Hot/Full, 34 thể loại, nhãn trạng thái Hoàn thành/Đang ra, tìm kiếm chuẩn và tải offline sạch.",
+      "language": "vi",
+      "baseUrl": "https://metruyenhd.net",
+      "driverType": "configurable_css",
+      "enabled": true,
+      "file": "plugins/metruyenhd.plugin.json"
     }
   ],
   "videoPluginFile": "phimai_sources.plugin.json",

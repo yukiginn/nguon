@@ -1,0 +1,87 @@
+{
+  "id": "plugin_valvrareteam",
+  "name": "Valvrareteam (Light Novel)",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Kho Light Novel Nhật Bản & Truyện Sáng Tác (OLN) dịch tiếng Việt chất lượng cao từ cộng đồng Valvrareteam: Rebuild World, Accel World, Fantasy, Action, Romance, Isekai, Slice of Life... Chương dịch siêu mượt, đầy đủ minh họa, miễn phí 100%, không cần đăng nhập.",
+  "changelog": "- Ra mắt nguồn Valvrareteam (valvrareteam.net) hỗ trợ Mới cập nhật, Danh sách Light Novel A-Z, Truyện Sáng Tác (OLN), tìm kiếm qua JSON API tốc độ cao và mục lục chia tập chuẩn.",
+  "language": "vi",
+  "baseUrl": "https://valvrareteam.net",
+  "mirrorUrls": [],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": false,
+  "searchMethod": "GET",
+  "requestDelayMs": 250,
+  "chapterPageSize": 100,
+  "defaultCategory": "Mới cập nhật",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{categoryUrl}/trang/{page}",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/danh-sach-truyen/trang/1",
+    "listItemSelector": "div.novel-card, div.nd-novel-card",
+    "listTitleSelector": "a.novel-list-title-link, a.nd-novel-title-link, h3.novel-title",
+    "listAuthorSelector": ".nd-novel-author, .novel-author",
+    "listCoverSelector": "img.novel-cover[src], .nd-novel-image img[src], img[src]",
+    "listLatestChapterSelector": ".latest-chapter a, .chapter-link, .nd-update-time",
+    "listStatusSelector": "span.status-badge, span.nd-novel-status",
+    "detailTitleSelector": "meta[property='og:image:alt'], h1.rd-novel-title, h1",
+    "detailAuthorSelector": "a.rd-author-name, .rd-novel-author",
+    "detailCoverSelector": "meta[property='og:image'], .rd-novel-cover img, img[src*='cdn.valvrareteam.net']",
+    "detailDescriptionSelector": ".rd-description-content, meta[name='description']",
+    "detailStatusSelector": ".rd-status-badge-inline",
+    "detailGenreSelector": ".rd-genres-list .rd-genre-tag",
+    "detailChapterListUrlSelector": "",
+    "chapterListSelector": "div.module-chapter-item a.chapter-title-link, a.chapter-title-link",
+    "chapterListReverse": false,
+    "chapterPageUrlTemplate": "{novelUrl}",
+    "chapterTitleSelector": "h1.chapter-title, h2.chapter-title, .chapter-header h1, title",
+    "chapterContentSelector": "div.chapter-content",
+    "removeElementsSelector": "script, style, noscript, iframe, .ads, button, nav",
+    "prevChapterSelector": "a[href*='/chuong/']:has(svg.fa-chevron-left), a.prev-chapter",
+    "nextChapterSelector": "a[href*='/chuong/']:has(svg.fa-chevron-right), a.next-chapter",
+    "searchApiConfig": {
+      "mode": "json_api",
+      "endpointTemplate": "{baseUrl}/api/novels/search?title={query}",
+      "itemsJsonPath": "",
+      "idField": "_id",
+      "titleField": "title",
+      "authorField": "author",
+      "coverField": "illustration",
+      "itemUrlTemplate": "{baseUrl}/truyen/novel-{idLast8}"
+    }
+  },
+  "cleanRules": [
+    {
+      "pattern": "valvrareteam\\.net|Valvrareteam",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Mới cập nhật",
+      "urlOrPath": "",
+      "pageUrlOrPath": "trang/{page}",
+      "group": "Danh sách",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Danh sách Light Novel (A-Z)",
+      "urlOrPath": "danh-sach-truyen/trang/1",
+      "pageUrlOrPath": "danh-sach-truyen/trang/{page}",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Sáng Tác (OLN)",
+      "urlOrPath": "oln/trang/1",
+      "pageUrlOrPath": "oln/trang/{page}",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    }
+  ]
+}

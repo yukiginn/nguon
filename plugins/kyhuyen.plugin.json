@@ -1,0 +1,207 @@
+{
+  "id": "plugin_kyhuyen",
+  "name": "Kỳ Huyễn",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Kho truyện convert & truyện dịch chọn lọc từ nhiều nguồn lớn, cực mạnh về Kỳ huyễn, Huyền huyễn, Tiên hiệp, Võng du, Khoa huyễn, Đồng nhân, Mạt thế, Linh dị (16 thể loại chính). Mục lục trọn bộ chia quyển 1 trang, miễn phí 100%, không chương VIP, không cần đăng nhập.",
+  "changelog": "- Ra mắt nguồn Kỳ Huyễn (kyhuyen.com) đầy đủ danh sách Convert/Dịch/Hoàn thành, 16 thể loại, tìm kiếm chuẩn, tự động loại bỏ tab Mới nhất trùng lặp để sắp xếp chương từ Cũ→Mới.",
+  "language": "vi",
+  "baseUrl": "https://kyhuyen.com",
+  "mirrorUrls": [],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": false,
+  "searchMethod": "GET",
+  "requestDelayMs": 250,
+  "chapterPageSize": 100,
+  "defaultCategory": "Truyện mới cập nhật",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{categoryUrl}&page={page}",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/tim-kiem?q={query}&page={page}",
+    "listItemSelector": "div.story-list > div.one-third-responsive",
+    "listTitleSelector": "h4.media-heading a[href*='/truyen/'], .media-left a[href*='/truyen/']",
+    "listAuthorSelector": ".media-body a[href*='/tac-gia/']",
+    "listCoverSelector": ".media-left img.media-object, img.media-object, img",
+    "listLatestChapterSelector": ".media-body p:contains(Số chương)",
+    "listStatusSelector": ".story-stage p",
+    "detailTitleSelector": "h1.header-title > span:last-of-type, h1.header-title, h1",
+    "detailAuthorSelector": "a[href*='/tac-gia/']",
+    "detailCoverSelector": "meta[property='og:image'], img.media-object",
+    "detailDescriptionSelector": "div.description, .story-detail .description, meta[name='description']",
+    "detailStatusSelector": ".story-stage p, p:contains(Tình trạng)",
+    "detailGenreSelector": "a[href*='/tim-kiem?cats=']",
+    "detailChapterListUrlSelector": "",
+    "chapterListSelector": "div.tab-chap .chapters ul li a[href*='/chuong-']",
+    "chapterListExcludeSelector": "div.tab-content-1",
+    "chapterListReverse": false,
+    "chapterPageUrlTemplate": "{novelUrl}",
+    "chapterTitleSelector": "h1.header-page, h1",
+    "chapterContentSelector": "div.story-content article, div.story-content",
+    "removeElementsSelector": "script, style, noscript, iframe, .pikachu, .ads, .chapter-content-dau, .chapter-content-cuoi, button",
+    "prevChapterSelector": "a:contains(Chương trước)",
+    "nextChapterSelector": "a:contains(Chương sau)",
+    "invalidCoverPatterns": [
+      "default.jpg",
+      "no-image"
+    ]
+  },
+  "cleanRules": [
+    {
+      "pattern": "kyhuyen\\.com|Kỳ Huyễn",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "Bạn đang đọc truyện tại\\s*\\S*",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Truyện mới cập nhật",
+      "urlOrPath": "tim-kiem?s=0&o=0&st=-1&c=0&t=0",
+      "pageUrlOrPath": "tim-kiem?page={page}&s=0&o=0&st=-1&c=0&t=0",
+      "group": "Danh sách",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Truyện Hoàn Thành",
+      "urlOrPath": "tim-kiem?st=20",
+      "pageUrlOrPath": "tim-kiem?page={page}&st=20",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Convert",
+      "urlOrPath": "tim-kiem?t=1",
+      "pageUrlOrPath": "tim-kiem?page={page}&t=1",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Dịch",
+      "urlOrPath": "tim-kiem?t=2",
+      "pageUrlOrPath": "tim-kiem?page={page}&t=2",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kỳ huyễn",
+      "urlOrPath": "tim-kiem?cats=1",
+      "pageUrlOrPath": "tim-kiem?page={page}&cats=1",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võng du",
+      "urlOrPath": "tim-kiem?cats=2",
+      "pageUrlOrPath": "tim-kiem?page={page}&cats=2",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Linh dị",
+      "urlOrPath": "tim-kiem?cats=3",
+      "pageUrlOrPath": "tim-kiem?page={page}&cats=3",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền huyễn",
+      "urlOrPath": "tim-kiem?cats=4",
+      "pageUrlOrPath": "tim-kiem?page={page}&cats=4",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khoa huyễn",
+      "urlOrPath": "tim-kiem?cats=5",
+      "pageUrlOrPath": "tim-kiem?page={page}&cats=5",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đô thị",
+      "urlOrPath": "tim-kiem?cats=6",
+      "pageUrlOrPath": "tim-kiem?page={page}&cats=6",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tiên hiệp",
+      "urlOrPath": "tim-kiem?cats=7",
+      "pageUrlOrPath": "tim-kiem?page={page}&cats=7",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Võ hiệp",
+      "urlOrPath": "tim-kiem?cats=8",
+      "pageUrlOrPath": "tim-kiem?page={page}&cats=8",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Lịch sử",
+      "urlOrPath": "tim-kiem?cats=9",
+      "pageUrlOrPath": "tim-kiem?page={page}&cats=9",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Quân sự",
+      "urlOrPath": "tim-kiem?cats=10",
+      "pageUrlOrPath": "tim-kiem?page={page}&cats=10",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đồng nhân",
+      "urlOrPath": "tim-kiem?cats=11",
+      "pageUrlOrPath": "tim-kiem?page={page}&cats=11",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cạnh kỹ",
+      "urlOrPath": "tim-kiem?cats=12",
+      "pageUrlOrPath": "tim-kiem?page={page}&cats=12",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Mạt thế",
+      "urlOrPath": "tim-kiem?cats=13",
+      "pageUrlOrPath": "tim-kiem?page={page}&cats=13",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trinh thám",
+      "urlOrPath": "tim-kiem?cats=14",
+      "pageUrlOrPath": "tim-kiem?page={page}&cats=14",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cổ đại",
+      "urlOrPath": "tim-kiem?cats=15",
+      "pageUrlOrPath": "tim-kiem?page={page}&cats=15",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tây huyễn",
+      "urlOrPath": "tim-kiem?cats=16",
+      "pageUrlOrPath": "tim-kiem?page={page}&cats=16",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
+  ]
+}

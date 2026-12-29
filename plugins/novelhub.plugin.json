@@ -1,0 +1,108 @@
+{
+  "id": "plugin_novelhub",
+  "name": "NovelHub",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Nền tảng truyện chữ chọn lọc hiện đại (API tốc độ siêu nhanh, tải mượt ~0.35s/chương), nổi bật với truyện Ngôn tình, Hiện đại, Hệ thống, Đô thị, Xuyên nhanh, Fantasy và truyện sáng tác Việt chất lượng. Miễn phí 100%, không chương VIP, không cần đăng nhập.",
+  "changelog": "- Ra mắt nguồn NovelHub (novelhub.vn) tích hợp JSON API phân trang & tìm kiếm siêu tốc, mục lục trọn bộ chuẩn thứ tự Cũ→Mới và đọc sạch không quảng cáo.",
+  "language": "vi",
+  "baseUrl": "https://novelhub.vn",
+  "mirrorUrls": [],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": false,
+  "searchMethod": "GET",
+  "requestDelayMs": 250,
+  "chapterPageSize": 100,
+  "defaultCategory": "Truyện Tiếng Việt",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{categoryUrl}?page={page}",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/search?q={query}",
+    "listItemSelector": "a[href^='/novel/']",
+    "listTitleSelector": "h3, h2, .font-semibold",
+    "listAuthorSelector": ".text-muted-foreground",
+    "listCoverSelector": "img[src], img",
+    "listLatestChapterSelector": "span:contains(Chương)",
+    "listStatusSelector": "span:contains(Hoàn thành), span:contains(Đang ra)",
+    "detailTitleSelector": "h1",
+    "detailAuthorSelector": "a[href='#'] span.font-semibold, main span.font-semibold",
+    "detailCoverSelector": "main img[src*='rustfs'], main img[src*='novelhub'], meta[property='og:image']",
+    "detailDescriptionSelector": ".prose p.leading-relaxed, p.leading-relaxed, meta[name='description']",
+    "detailStatusSelector": "span:contains(Hoàn thành), span:contains(Đang ra)",
+    "detailGenreSelector": "a[href^='/genre/']",
+    "detailChapterListUrlSelector": "a[href$='/chapters']",
+    "chapterListSelector": "main a[href*='/chapter/'], a[href*='/chapter/']",
+    "chapterListReverse": false,
+    "chapterPageUrlTemplate": "{novelUrl}/chapters",
+    "chapterTitleSelector": "article h1, article h2, h1",
+    "chapterContentSelector": "article",
+    "removeElementsSelector": "script, style, noscript, iframe, nav, button, header, footer, .ads",
+    "prevChapterSelector": "a[href*='/chapter/']:contains(Trước), a[href*='/chapter/']:has(svg.lucide-chevron-left)",
+    "nextChapterSelector": "a[href*='/chapter/']:contains(Tiếp), a[href*='/chapter/']:has(svg.lucide-chevron-right)",
+    "invalidCoverPatterns": [
+      "no-image",
+      "og-default"
+    ],
+    "listApiConfig": {
+      "mode": "json_api",
+      "endpointTemplate": "https://novelhub-api.profyai.vn/api/v1/books/bulk?page={page}&limit=12&{categoryPath}",
+      "itemsJsonPath": "data.items",
+      "idField": "slug",
+      "titleField": "title",
+      "authorField": "author.fullName",
+      "coverField": "coverImageUrl",
+      "descField": "description",
+      "itemUrlTemplate": "{baseUrl}/novel/{id}",
+      "pageSize": 12
+    },
+    "searchApiConfig": {
+      "mode": "json_api",
+      "endpointTemplate": "https://novelhub-api.profyai.vn/api/v1/books/search?q={query}&page={page}&limit=20",
+      "itemsJsonPath": "data.items",
+      "idField": "slug",
+      "titleField": "title",
+      "authorField": "author.fullName",
+      "coverField": "coverImageUrl",
+      "descField": "description",
+      "itemUrlTemplate": "{baseUrl}/novel/{id}",
+      "pageSize": 20
+    }
+  },
+  "cleanRules": [
+    {
+      "pattern": "novelhub\\.vn|NovelHub",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Truyện Tiếng Việt",
+      "urlOrPath": "language=vi",
+      "group": "Danh sách",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Tất cả (Mới cập nhật)",
+      "urlOrPath": "sortBy=updatedAt",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Phổ biến nhất",
+      "urlOrPath": "language=vi&sortBy=viewCount",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Mới ra mắt",
+      "urlOrPath": "language=vi&sortBy=createdAt",
+      "group": "Danh sách",
+      "isDefaultHome": false
+    }
+  ]
+}
