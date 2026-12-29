@@ -1,0 +1,204 @@
+{
+  "id": "plugin_wattpad",
+  "name": "Wattpad (Tiếng Việt)",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Cộng đồng sáng tác & đọc truyện tiếng Việt khổng lồ trên Wattpad (tích hợp JSON API chính chủ tốc độ siêu nhanh ~0.4s/chương, không quảng cáo). Đầy đủ 18 mục Thịnh hành, Mới cập nhật và các thẻ thể loại hot nhất: Ngôn tình, Đam mỹ, Xuyên không, Trọng sinh, Tổng tài, Cổ đại, Hiện đại, Fanfic, Bách hợp, Học đường, Kinh dị, Huyền huyễn, Tiên hiệp, Hài hước, Truyện Full. Đọc & tải offline siêu mượt các truyện công khai miễn phí 100%, không cần đăng nhập.",
+  "changelog": "- Ra mắt nguồn Wattpad Tiếng Việt (wattpad.com) tích hợp JSON API chính chủ tốc độ cao, 18 chuyên mục & thẻ phổ biến, tìm kiếm nhanh, nhận diện trạng thái Hoàn thành và tải chương siêu sạch.",
+  "language": "vi",
+  "baseUrl": "https://www.wattpad.com",
+  "mirrorUrls": [
+    "https://wattpad.com"
+  ],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "customHeaders": {
+    "Accept": "application/json"
+  },
+  "convertTraditionalToSimplified": false,
+  "searchMethod": "GET",
+  "requestDelayMs": 250,
+  "chapterPageSize": 100,
+  "defaultCategory": "Thịnh Hành Tiếng Việt",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/v4/search/stories?query={query}&language=19&limit=20&offset=0",
+    "listApiConfig": {
+      "mode": "json_api",
+      "endpointTemplate": "{baseUrl}/v4/stories?{categoryPath}&language=19&limit=15&offset={pageZero}0&fields=stories(id,title,url,cover,completed,description,numParts,user(name))",
+      "itemsJsonPath": "stories",
+      "idField": "id",
+      "titleField": "title",
+      "authorField": "user.name",
+      "coverField": "cover",
+      "descField": "description",
+      "itemUrlTemplate": "{baseUrl}/story/{id}",
+      "pageSize": 10
+    },
+    "searchApiConfig": {
+      "mode": "json_api",
+      "endpointTemplate": "{baseUrl}/v4/stories?query={query}&language=19&limit=20&offset={pageZero}0&fields=stories(id,title,url,cover,completed,description,user(name))",
+      "itemsJsonPath": "stories",
+      "idField": "id",
+      "titleField": "title",
+      "authorField": "user.name",
+      "coverField": "cover",
+      "descField": "description",
+      "itemUrlTemplate": "{baseUrl}/story/{id}",
+      "pageSize": 20
+    },
+    "chapterApiConfig": {
+      "mode": "json_api",
+      "endpointTemplate": "{baseUrl}/api/v3/stories/{bookId}?fields=id,title,description,cover,completed,tags,user(name),parts(id,title,url)",
+      "itemsJsonPath": "parts",
+      "idField": "id",
+      "titleField": "title",
+      "itemUrlTemplate": "{baseUrl}/apiv2/storytext?id={id}",
+      "idExtractRegex": "/story/(\\d+)",
+      "pageSize": 100
+    },
+    "listItemSelector": "",
+    "listTitleSelector": "",
+    "listAuthorSelector": "",
+    "listCoverSelector": "",
+    "listLatestChapterSelector": "",
+    "listStatusSelector": "",
+    "detailTitleSelector": "h1",
+    "detailAuthorSelector": "",
+    "detailCoverSelector": "",
+    "detailDescriptionSelector": "",
+    "detailStatusSelector": "",
+    "detailGenreSelector": "",
+    "detailChapterListUrlSelector": "",
+    "chapterListSelector": "",
+    "chapterListReverse": false,
+    "chapterPageUrlTemplate": "{novelUrl}",
+    "chapterTitleSelector": "h1, h2",
+    "chapterContentSelector": "body",
+    "removeElementsSelector": "script, style, noscript, iframe, figure, img",
+    "prevChapterSelector": "",
+    "nextChapterSelector": "",
+    "bookIdExtractRegex": "/story/(\\d+)"
+  },
+  "cleanRules": [
+    {
+      "pattern": "wattpad\\.com",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Thịnh Hành Tiếng Việt",
+      "urlOrPath": "filter=hot",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Truyện Mới Cập Nhật",
+      "urlOrPath": "filter=new",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Hoàn Thành (Full)",
+      "urlOrPath": "filter=hot&tag=full",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ngôn Tình",
+      "urlOrPath": "filter=hot&tag=ngontinh",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đam Mỹ",
+      "urlOrPath": "filter=hot&tag=dammy",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Xuyên Không",
+      "urlOrPath": "filter=hot&tag=xuyenkhong",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trọng Sinh",
+      "urlOrPath": "filter=hot&tag=trongsinh",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tổng Tài",
+      "urlOrPath": "filter=hot&tag=tongtai",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cổ Đại",
+      "urlOrPath": "filter=hot&tag=codai",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hiện Đại",
+      "urlOrPath": "filter=hot&tag=hiendai",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Học Đường",
+      "urlOrPath": "filter=hot&tag=hocduong",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Fanfic",
+      "urlOrPath": "filter=hot&tag=fanfic",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Bách Hợp",
+      "urlOrPath": "filter=hot&tag=bachhop",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Huyền Huyễn",
+      "urlOrPath": "filter=hot&tag=huyenhuyen",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tiên Hiệp",
+      "urlOrPath": "filter=hot&tag=tienhiep",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kinh Dị",
+      "urlOrPath": "filter=hot&tag=kinhdi",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hài Hước",
+      "urlOrPath": "filter=hot&tag=haihuoc",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cộng Đồng Tiếng Việt",
+      "urlOrPath": "filter=hot&tag=tiengviet",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "Truyện TTS",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "updatedAt": "2026-12-29",
   "description": "Kho nguồn truyện tiếng Việt và tiếng Trung tự động dịch sang tiếng Việt.",
   "moviePluginFile": "phimai_sources.plugin.json",
@@ -423,6 +423,32 @@
       "driverType": "configurable_css",
       "enabled": true,
       "file": "plugins/truyenhh.plugin.json"
+    },
+    {
+      "id": "plugin_wattpad",
+      "name": "Wattpad (Tiếng Việt)",
+      "version": "1.0.0",
+      "author": "Truyện TTS",
+      "description": "Cộng đồng sáng tác & đọc truyện tiếng Việt khổng lồ trên Wattpad (tích hợp JSON API chính chủ tốc độ siêu nhanh ~0.4s/chương, không quảng cáo). Đầy đủ 18 mục Thịnh hành, Mới cập nhật và các thẻ thể loại hot nhất: Ngôn tình, Đam mỹ, Xuyên không, Trọng sinh, Tổng tài, Cổ đại, Hiện đại, Fanfic, Bách hợp, Học đường, Kinh dị, Huyền huyễn, Tiên hiệp, Hài hước, Truyện Full. Đọc & tải offline siêu mượt các truyện công khai miễn phí 100%, không cần đăng nhập.",
+      "changelog": "- Ra mắt nguồn Wattpad Tiếng Việt (wattpad.com) tích hợp JSON API chính chủ tốc độ cao, 18 chuyên mục & thẻ phổ biến, tìm kiếm nhanh, nhận diện trạng thái Hoàn thành và tải chương siêu sạch.",
+      "language": "vi",
+      "baseUrl": "https://www.wattpad.com",
+      "driverType": "configurable_css",
+      "enabled": true,
+      "file": "plugins/wattpad.plugin.json"
+    },
+    {
+      "id": "plugin_truyenyy",
+      "name": "Truyện YY",
+      "version": "1.0.0",
+      "author": "Truyện TTS",
+      "description": "Kho truyện Tiên hiệp, Huyền huyễn, Kiếm hiệp, Đô thị, Ngôn tình, Dị giới, Hệ thống, Đam mỹ lâu đời và đồ sộ hàng đầu Việt Nam (truyenyy.online) với hơn 25 danh sách & thể loại, hàng nghìn bộ truyện Full dài trên 2.000 chương, ảnh bìa HD sắc nét và tự động sắp xếp sạch nội dung. Đọc & tải mượt các chương miễn phí; hỗ trợ đăng nhập tài khoản TruyenYY để đọc chương VIP.",
+      "changelog": "- Ra mắt nguồn Truyện YY (truyenyy.online) hỗ trợ 26 danh mục & thể loại, phân trang chuẩn (?p=), tìm kiếm nhanh, mục lục đầy đủ, tự động khôi phục thứ tự đoạn văn & lọc watermark, hỗ trợ đăng nhập tài khoản VIP.",
+      "language": "vi",
+      "baseUrl": "https://truyenyy.online",
+      "driverType": "configurable_css",
+      "enabled": true,
+      "file": "plugins/truyenyy.plugin.json"
     }
   ],
   "videoPluginFile": "phimai_sources.plugin.json",
