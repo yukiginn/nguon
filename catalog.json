@@ -440,7 +440,7 @@
     {
       "id": "plugin_truyenyy",
       "name": "Truyện YY",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Truyện TTS",
       "description": "Kho truyện Tiên hiệp, Huyền huyễn, Kiếm hiệp, Đô thị, Ngôn tình, Dị giới, Hệ thống, Đam mỹ lâu đời và đồ sộ hàng đầu Việt Nam (truyenyy.online) với hơn 25 danh sách & thể loại, hàng nghìn bộ truyện Full dài trên 2.000 chương, ảnh bìa HD sắc nét và tự động sắp xếp sạch nội dung. Đọc & tải mượt các chương miễn phí; hỗ trợ đăng nhập tài khoản TruyenYY để đọc chương VIP.",
       "changelog": "- Ra mắt nguồn Truyện YY (truyenyy.online) hỗ trợ 26 danh mục & thể loại, phân trang chuẩn (?p=), tìm kiếm nhanh, mục lục đầy đủ, tự động khôi phục thứ tự đoạn văn & lọc watermark, hỗ trợ đăng nhập tài khoản VIP.",
