@@ -1,0 +1,202 @@
+{
+  "id": "plugin_linovelib_tw",
+  "name": "BiliNovel Phồn Thể (Linovelib)",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Kho Light Novel Nhật Bản cực lớn bản Phồn thể Đài Loan (BiliNovel / 嗶哩輕小說) với văn bản UTF-8 chuẩn sạch, không mã hóa phông chữ, đầy đủ 14 nhà xuất bản Nhật nổi tiếng (Dengeki, Kadokawa, Fujimi, MF Bunko J, GA, HJ, Shueisha, Kodansha, Shogakukan...) cùng Bảng Xếp Hạng & Truyện Hoàn Thành. Tự động gộp trang chương liền mạch, chuyển Phồn→Giản và dịch sang tiếng Việt. Miễn phí 100%, không chương VIP, không cần đăng nhập.",
+  "changelog": "- Ra mắt nguồn BiliNovel Phồn Thể (tw.linovelib.com) hỗ trợ 22 bảng xếp hạng, kho hoàn thành & 14 nhà xuất bản Light Novel Nhật Bản, mục lục chia quyển đầy đủ, tự động gộp trang chương và dịch Phồn→Giản→Việt.",
+  "language": "zh",
+  "baseUrl": "https://tw.linovelib.com",
+  "mirrorUrls": [],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": true,
+  "searchMethod": "GET",
+  "requestDelayMs": 350,
+  "chapterPageSize": 100,
+  "defaultCategory": "Bảng Xếp Hạng Tháng",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}/1.html",
+    "listPageUrlTemplate": "{baseUrl}/{categoryPath}/{page}.html",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/top/monthvisit/1.html",
+    "listItemSelector": "ol.book-ol > li.book-li, ul.book-ol > li.book-li, li.book-li",
+    "listTitleSelector": "h4.book-title, .book-title, a.book-layout",
+    "listAuthorSelector": ".book-author",
+    "listCoverSelector": "img[data-src], img[src]",
+    "listLatestChapterSelector": "",
+    "listStatusSelector": ".tag-small-group em.tag-small, .book-meta",
+    "blockedUrlPatterns": [
+      "/vol_",
+      "/catalog",
+      "/authorarticle/",
+      "/illustratorarticle/"
+    ],
+    "detailTitleSelector": "#bookDetailWrapper h1.book-title, h1.book-title, h1",
+    "detailAuthorSelector": ".book-rand-a .authorname a, a[href*='/authorarticle/']",
+    "detailCoverSelector": "#bookDetailWrapper img.book-cover, meta[property='og:image']",
+    "detailDescriptionSelector": "#bookSummary content, #bookSummary, meta[property='og:description']",
+    "detailStatusSelector": ".book-meta.book-layout-inline, .book-cell",
+    "detailGenreSelector": ".book-meta .tag-small-group em a, .book-meta a[href*='/wenku/']",
+    "detailChapterListUrlSelector": "a[href*='/catalog']",
+    "chapterListSelector": "ul.volume-chapters li.chapter-li a[href$='.html']:not([href*='/vol_']), li.jsChapter a[href$='.html']:not([href*='/vol_'])",
+    "chapterListReverse": false,
+    "chapterPageUrlTemplate": "{novelUrl}",
+    "chapterTitleSelector": "h1#atitle, h1.chapter-title, h1",
+    "chapterContentSelector": "div#acontent, #acontent",
+    "chapterNextPageSelector": "regex:url_next\\s*:\\s*['\"]([^'\"]+)['\"]",
+    "removeElementsSelector": "script, style, noscript, iframe, ins, center, .cgo, .ad, .ads, .google-auto-placed, #operatetip, .operatetip, .chapter-tip",
+    "prevChapterSelector": "",
+    "nextChapterSelector": "",
+    "bookIdExtractRegex": "/novel/(\\d+)"
+  },
+  "cleanRules": [
+    {
+      "pattern": "linovelib\\.com|嗶哩輕小說|哔哩轻小说",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    },
+    {
+      "pattern": "內容加載失敗.*|内容加载失败.*|暫不支持電腦端閱讀.*|僅供個人學習交流使用.*|下載後請在24小時內刪除.*",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Bảng Xếp Hạng Tháng",
+      "urlOrPath": "top/monthvisit",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Bảng Xếp Hạng Tuần",
+      "urlOrPath": "top/weekvisit",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đề Cử Tháng",
+      "urlOrPath": "top/monthvote",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Top Yêu Thích",
+      "urlOrPath": "top/goodnum",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Mới Hot",
+      "urlOrPath": "top/newhot",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Mới Nhập Kho",
+      "urlOrPath": "top/postdate",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Hoàn Thành Hot",
+      "urlOrPath": "topfull/monthvisit",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Hoàn Thành Mới",
+      "urlOrPath": "topfull/postdate",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Điện Kích Văn Khố (Dengeki)",
+      "urlOrPath": "wenku/dengekibunko",
+      "group": "Văn khố Nhật",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Giác Xuyên Văn Khố (Kadokawa)",
+      "urlOrPath": "wenku/kadokawabunko",
+      "group": "Văn khố Nhật",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Phú Sĩ Kiến (Fujimi)",
+      "urlOrPath": "wenku/fujimibunko",
+      "group": "Văn khố Nhật",
+      "isDefaultHome": false
+    },
+    {
+      "name": "MF Văn Khố J (MF Bunko J)",
+      "urlOrPath": "wenku/emuefubunkojei",
+      "group": "Văn khố Nhật",
+      "isDefaultHome": false
+    },
+    {
+      "name": "GA Văn Khố",
+      "urlOrPath": "wenku/gagraphicbunko",
+      "group": "Văn khố Nhật",
+      "isDefaultHome": false
+    },
+    {
+      "name": "HJ Văn Khố",
+      "urlOrPath": "wenku/hobbyjapanbunko",
+      "group": "Văn khố Nhật",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Famitsu Văn Khố",
+      "urlOrPath": "wenku/famitsubunko",
+      "group": "Văn khố Nhật",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tập Anh Xã (Shueisha)",
+      "urlOrPath": "wenku/shueisha",
+      "group": "Văn khố Nhật",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tiểu Học Quán (Shogakukan)",
+      "urlOrPath": "wenku/shogakukan",
+      "group": "Văn khố Nhật",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Giảng Đàm Xã (Kodansha)",
+      "urlOrPath": "wenku/kodansha",
+      "group": "Văn khố Nhật",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Nhất Tấn Xã (Ichijinsha)",
+      "urlOrPath": "wenku/ichijinsha",
+      "group": "Văn khố Nhật",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Thiếu Nữ Văn Khố",
+      "urlOrPath": "wenku/teenagebunko",
+      "group": "Văn khố Nhật",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Light Novel Hoa Văn",
+      "urlOrPath": "wenku/lightnovel",
+      "group": "Văn khố Nhật",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Văn Khố Khác",
+      "urlOrPath": "wenku/other",
+      "group": "Văn khố Nhật",
+      "isDefaultHome": false
+    }
+  ]
+}

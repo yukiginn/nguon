@@ -1,6 +1,6 @@
 {
   "name": "Truyện TTS",
-  "version": "3.8.0",
+  "version": "3.9.0",
   "updatedAt": "2026-12-29",
   "description": "Kho nguồn truyện tiếng Việt và tiếng Trung tự động dịch sang tiếng Việt.",
   "moviePluginFile": "phimai_sources.plugin.json",
@@ -356,6 +356,32 @@
       "driverType": "configurable_css",
       "enabled": true,
       "file": "plugins/twkan_cn.plugin.json"
+    },
+    {
+      "id": "plugin_lnovel_tw",
+      "name": "Nhẹ Tiểu Thuyết (LNovel)",
+      "version": "1.0.0",
+      "author": "Truyện TTS",
+      "description": "Thư viện Light Novel Nhật Bản bản Phồn thể siêu gọn nhẹ, tải nhanh (~0.4s/chương), văn bản sạch không quảng cáo. Đầy đủ 25+ danh mục & thể loại nổi tiếng (Kỳ ảo, Dị giới Isekai, Xuyên không, Ma pháp, Học đường, Tình yêu, Phiêu lưu, Hài hước, Khoa huyễn, Hậu cung, Trinh thám, Chữa lành, Bách hợp...), mục lục chia quyển rõ ràng, tự động chuyển Giản thể & dịch sang tiếng Việt. Miễn phí 100%, không chương VIP, không cần đăng nhập.",
+      "changelog": "- Ra mắt nguồn Nhẹ Tiểu Thuyết (lnovel.tw, dự phòng lnovel.org) hỗ trợ 26 bảng xếp hạng & thể loại Light Novel, tìm kiếm tên truyện, mục lục chia quyển đầy đủ và tự động dịch Phồn→Giản→Việt.",
+      "language": "zh",
+      "baseUrl": "https://lnovel.tw",
+      "driverType": "configurable_css",
+      "enabled": true,
+      "file": "plugins/lnovel_tw.plugin.json"
+    },
+    {
+      "id": "plugin_linovelib_tw",
+      "name": "BiliNovel Phồn Thể (Linovelib)",
+      "version": "1.0.0",
+      "author": "Truyện TTS",
+      "description": "Kho Light Novel Nhật Bản cực lớn bản Phồn thể Đài Loan (BiliNovel / 嗶哩輕小說) với văn bản UTF-8 chuẩn sạch, không mã hóa phông chữ, đầy đủ 14 nhà xuất bản Nhật nổi tiếng (Dengeki, Kadokawa, Fujimi, MF Bunko J, GA, HJ, Shueisha, Kodansha, Shogakukan...) cùng Bảng Xếp Hạng & Truyện Hoàn Thành. Tự động gộp trang chương liền mạch, chuyển Phồn→Giản và dịch sang tiếng Việt. Miễn phí 100%, không chương VIP, không cần đăng nhập.",
+      "changelog": "- Ra mắt nguồn BiliNovel Phồn Thể (tw.linovelib.com) hỗ trợ 22 bảng xếp hạng, kho hoàn thành & 14 nhà xuất bản Light Novel Nhật Bản, mục lục chia quyển đầy đủ, tự động gộp trang chương và dịch Phồn→Giản→Việt.",
+      "language": "zh",
+      "baseUrl": "https://tw.linovelib.com",
+      "driverType": "configurable_css",
+      "enabled": true,
+      "file": "plugins/linovelib_tw.plugin.json"
     }
   ],
   "videoPluginFile": "phimai_sources.plugin.json",

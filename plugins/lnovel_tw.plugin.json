@@ -1,0 +1,209 @@
+{
+  "id": "plugin_lnovel_tw",
+  "name": "Nhẹ Tiểu Thuyết (LNovel)",
+  "version": "1.0.0",
+  "author": "Truyện TTS",
+  "description": "Thư viện Light Novel Nhật Bản bản Phồn thể siêu gọn nhẹ, tải nhanh (~0.4s/chương), văn bản sạch không quảng cáo. Đầy đủ 25+ danh mục & thể loại nổi tiếng (Kỳ ảo, Dị giới Isekai, Xuyên không, Ma pháp, Học đường, Tình yêu, Phiêu lưu, Hài hước, Khoa huyễn, Hậu cung, Trinh thám, Chữa lành, Bách hợp...), mục lục chia quyển rõ ràng, tự động chuyển Giản thể & dịch sang tiếng Việt. Miễn phí 100%, không chương VIP, không cần đăng nhập.",
+  "changelog": "- Ra mắt nguồn Nhẹ Tiểu Thuyết (lnovel.tw, dự phòng lnovel.org) hỗ trợ 26 bảng xếp hạng & thể loại Light Novel, tìm kiếm tên truyện, mục lục chia quyển đầy đủ và tự động dịch Phồn→Giản→Việt.",
+  "language": "zh",
+  "baseUrl": "https://lnovel.tw",
+  "mirrorUrls": [
+    "https://lnovel.org"
+  ],
+  "driverType": "configurable_css",
+  "charset": "UTF-8",
+  "convertTraditionalToSimplified": true,
+  "searchMethod": "GET",
+  "requestDelayMs": 250,
+  "chapterPageSize": 100,
+  "defaultCategory": "Mới Cập Nhật",
+  "enabled": true,
+  "selectors": {
+    "listUrlTemplate": "{baseUrl}/{categoryPath}",
+    "listPageUrlTemplate": "{baseUrl}/{categoryPath}&page={page}",
+    "listPaginationSupported": true,
+    "searchUrlTemplate": "{baseUrl}/books?q%5Bname_cont%5D={query}&page={page}",
+    "listItemSelector": "div.row.gx-2 > a[href*='/books-'], main a[href*='/books-']:has(img)",
+    "listTitleSelector": "a[href*='/books-']",
+    "listAuthorSelector": "",
+    "listCoverSelector": "img[src]",
+    "listLatestChapterSelector": "",
+    "listStatusSelector": "",
+    "detailTitleSelector": "article h1.h3, main h1, h1",
+    "detailAuthorSelector": "dl:has(dt:contains(作者)) dd a, dl:has(dt:contains(作者)) dd",
+    "detailCoverSelector": "article img[src*='/uploads/'], article img[src], meta[property='og:image']",
+    "detailDescriptionSelector": "article p.my-2, meta[name='description']",
+    "detailStatusSelector": "dl:has(dt:contains(狀態)) dd a, dl:has(dt:contains(狀態)) dd",
+    "detailGenreSelector": "dl:has(dt:contains(類別)) dd a",
+    "detailChapterListUrlSelector": "",
+    "chapterListSelector": "#volumes .list-group a[href*='/chapters-'], .accordion-collapse a[href*='/chapters-']",
+    "chapterListReverse": false,
+    "chapterPageUrlTemplate": "{novelUrl}",
+    "chapterTitleSelector": "article h1.h3, main h1, h1",
+    "chapterContentSelector": "#chaptersShowContent",
+    "removeElementsSelector": "script, style, noscript, iframe, ins, .ads",
+    "prevChapterSelector": "",
+    "nextChapterSelector": ".card-footer a[href*='/chapters-']",
+    "bookIdExtractRegex": "/books-(\\d+)"
+  },
+  "cleanRules": [
+    {
+      "pattern": "lnovel\\.tw|lnovel\\.org|輕小說百科|轻小说百科",
+      "replacement": "",
+      "isRegex": true,
+      "ignoreCase": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "Mới Cập Nhật",
+      "urlOrPath": "books?q%5Bsorts%5D=updated_at+desc",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": true
+    },
+    {
+      "name": "Đọc Nhiều Nhất",
+      "urlOrPath": "books?q%5Bsorts%5D=readings_count+desc",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Truyện Hoàn Thành",
+      "urlOrPath": "books?q%5Bstatus_eq%5D=completed",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đang Ra",
+      "urlOrPath": "books?q%5Bstatus_eq%5D=ongoing",
+      "group": "Bảng xếp hạng",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kỳ Ảo (Fantasy)",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=15",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Dị Giới (Isekai)",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=17",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Xuyên Không",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=18",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Ma Pháp",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=2",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Học Đường",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=3",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Tình Yêu / Lãng Mạn",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=1",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Phiêu Lưu",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=6",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hài Hước",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=10",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hậu Cung (Harem)",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=12",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Khoa Huyễn",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=4",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Trinh Thám",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=8",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Dị Năng",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=14",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Thần Quỷ / Huyền Bí",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=5",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Chiến Tranh",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=16",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Hành Động / Cách Đấu",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=11",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Kinh Dị",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=7",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Chữa Lành (Slice of Life)",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=21",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Bách Hợp (Yuri)",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=20",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Cơ Chiến (Mecha)",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=19",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Đô Thị",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=13",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    },
+    {
+      "name": "Lịch Sử",
+      "urlOrPath": "books?q%5Bgenres_id_eq%5D=22",
+      "group": "Thể loại",
+      "isDefaultHome": false
+    }
+  ]
+}
