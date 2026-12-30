@@ -1,10 +1,21 @@
 {
   "name": "Truyện TTS",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "updatedAt": "2026-12-30",
   "description": "Kho nguồn truyện tiếng Việt và tiếng Trung tự động dịch sang tiếng Việt.",
   "moviePluginFile": "phimai_sources.plugin.json",
   "plugins": [
+    {
+      "id": "plugin_nguontts_decu",
+      "name": "Đề Cử Tổng Hợp",
+      "version": "1.0.0",
+      "language": "vi",
+      "driverType": "configurable_css",
+      "baseUrl": "https://nguontts.com",
+      "description": "Tổng hợp truyện hay chọn lọc từ nhiều nguồn Việt & Trung với 28 thể loại, lọc Full nghe Audio và Gu nhanh.",
+      "encryptedFile": "plugins_enc/nguontts_decu.ttsp",
+      "changelog": "- Ra mắt trang chủ Đề Cử Tổng Hợp với 28 thể loại, bộ lọc Full/Việt/Trung và các Gu nhanh chọn lọc."
+    },
     {
       "id": "plugin_truyenfull",
       "name": "Truyện Full",
