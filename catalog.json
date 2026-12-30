@@ -1,6 +1,6 @@
 {
   "name": "Truyện TTS",
-  "version": "4.5.1",
+  "version": "5.0.0",
   "updatedAt": "2026-12-30",
   "description": "Kho nguồn truyện tiếng Việt và tiếng Trung tự động dịch sang tiếng Việt.",
   "moviePluginFile": "phimai_sources.plugin.json",
@@ -14,7 +14,8 @@
       "baseUrl": "https://truyenfull.live",
       "description": "Kho truyện chữ tiếng Việt miễn phí với 59 thể loại đa dạng. Không cần đăng nhập.",
       "file": "plugins/truyenfull.plugin.json",
-      "changelog": "- Thay tên miền dự phòng truyenfull.io (ngừng hoạt động) bằng truyenfull.fit.\n- Bổ sung nhận diện nhãn trạng thái Hoàn thành / Đang ra trên lưới truyện."
+      "changelog": "- Thay tên miền dự phòng truyenfull.io (ngừng hoạt động) bằng truyenfull.fit.\n- Bổ sung nhận diện nhãn trạng thái Hoàn thành / Đang ra trên lưới truyện.",
+      "encryptedFile": "plugins_enc/truyenfull.ttsp"
     },
     {
       "id": "plugin_metruyenchu",
@@ -25,7 +26,8 @@
       "baseUrl": "https://metruyenchu.com.vn",
       "description": "Kho truyện chữ tiếng Việt phong phú với 52 thể loại. Không cần đăng nhập.",
       "file": "plugins/metruyenchu.plugin.json",
-      "changelog": "- Sửa lỗi phân trang Trang 2 ở trang chủ mặc định (chuyển sang danh-sach/truyen-hot phân trang đầy đủ).\n- Lọc sạch các mục text không có ảnh bìa giúp 100% thẻ truyện hiện ảnh bìa.\n- Bổ sung nhận diện nhãn trạng thái Hoàn thành / Đang ra."
+      "changelog": "- Sửa lỗi phân trang Trang 2 ở trang chủ mặc định (chuyển sang danh-sach/truyen-hot phân trang đầy đủ).\n- Lọc sạch các mục text không có ảnh bìa giúp 100% thẻ truyện hiện ảnh bìa.\n- Bổ sung nhận diện nhãn trạng thái Hoàn thành / Đang ra.",
+      "encryptedFile": "plugins_enc/metruyenchu.ttsp"
     },
     {
       "id": "plugin_dtruyen",
@@ -36,7 +38,8 @@
       "baseUrl": "https://wetruyen.com",
       "description": "Kho truyện ngôn tình, tiên hiệp, kiếm hiệp tiếng Việt với 46 thể loại. Không cần đăng nhập.",
       "file": "plugins/dtruyen.plugin.json",
-      "changelog": "- Cải thiện nhận diện tên tác giả ở trang chi tiết.\n- Bổ sung nhận diện nhãn trạng thái Hoàn thành / Đang ra."
+      "changelog": "- Cải thiện nhận diện tên tác giả ở trang chi tiết.\n- Bổ sung nhận diện nhãn trạng thái Hoàn thành / Đang ra.",
+      "encryptedFile": "plugins_enc/dtruyen.ttsp"
     },
     {
       "id": "plugin_wikidich",
@@ -48,7 +51,8 @@
       "description": "Kho truyện dịch tiếng Việt đa dạng. Hỗ trợ đăng nhập tài khoản để đọc chương thành viên.",
       "changelog": "- Xóa tên miền dự phòng truyenwikidich.net đã ngừng hoạt động.\n- Cập nhật tham số tìm kiếm nhanh qs=1 và nhận diện trạng thái Hoàn thành / Đang ra.",
       "file": "plugins/wikidich.plugin.json",
-      "downloadWarning": "Nguồn Wiki Dịch hạn chế tốc độ tải hàng loạt. Tải quá nhanh có thể khiến trang nguồn tạm chặn IP của bạn. Khuyên tải từng đợt vừa phải (50–100 chương)."
+      "downloadWarning": "Nguồn Wiki Dịch hạn chế tốc độ tải hàng loạt. Tải quá nhanh có thể khiến trang nguồn tạm chặn IP của bạn. Khuyên tải từng đợt vừa phải (50–100 chương).",
+      "encryptedFile": "plugins_enc/wikidich.ttsp"
     },
     {
       "id": "plugin_69shuba",
@@ -59,18 +63,20 @@
       "baseUrl": "https://www.69shuba.com",
       "description": "Kho truyện tiếng Trung cập nhật nhanh, hỗ trợ tự động dịch sang tiếng Việt. Không cần đăng nhập.",
       "changelog": "- Sửa lỗi mã hóa 2 lần từ khóa tìm kiếm POST.\n- Bổ sung nhận diện nhãn trạng thái Hoàn thành / Đang ra trên lưới truyện.",
-      "file": "plugins/69shuba.plugin.json"
+      "file": "plugins/69shuba.plugin.json",
+      "encryptedFile": "plugins_enc/69shuba.ttsp"
     },
     {
       "id": "plugin_fanqie_cn",
       "name": "Cà Chua (Fanqie)",
-      "version": "3.1.1",
+      "version": "3.2.0",
       "language": "zh",
       "driverType": "configurable_css",
       "baseUrl": "https://fanqienovel.com",
-      "description": "Kho truyện tiếng Trung Cà Chua nổi tiếng, tự động dịch tiếng Việt. Hỗ trợ đăng nhập tài khoản.",
-      "changelog": "- Bổ sung cảnh báo giới hạn tải an toàn để tránh bị giới hạn IP.",
-      "file": "plugins/fanqie_cn.plugin.json"
+      "description": "Cổng truyện Cà Chua (Fanqie) nổi tiếng với bảng xếp hạng nam/nữ tần và tìm kiếm chuẩn xác. Hỗ trợ đăng nhập tài khoản gốc và tìm nhanh bản miễn phí ở nguồn khác.",
+      "changelog": "- Nâng cấp nguồn Cà Chua, bổ sung hỗ trợ tìm nhanh sang bản miễn phí ở các nguồn khác khi gặp chương mã hóa.",
+      "file": "plugins/fanqie_cn.plugin.json",
+      "encryptedFile": "plugins_enc/fanqie_cn.ttsp"
     },
     {
       "id": "plugin_biquge_cn",
@@ -81,7 +87,8 @@
       "baseUrl": "https://www.8tsw.com",
       "description": "Kho truyện tiếng Trung tổng hợp hơn 3.000 đầu truyện, tự động dịch tiếng Việt. Không cần đăng nhập.",
       "changelog": "- Bật phân trang Trang 2+ đầy đủ cho Bảng Xếp Hạng, Truyện Hoàn Thành và cả 7 thể loại.\n- Bổ sung nhận diện nhãn trạng thái Hoàn thành / Đang ra.",
-      "file": "plugins/biquge_cn.plugin.json"
+      "file": "plugins/biquge_cn.plugin.json",
+      "encryptedFile": "plugins_enc/biquge_cn.ttsp"
     },
     {
       "id": "plugin_piaotia_cn",
@@ -91,7 +98,8 @@
       "driverType": "configurable_css",
       "baseUrl": "https://www.piaotia.com",
       "description": "Kho truyện tiếng Trung lâu đời, đầy đủ bảng xếp hạng và thể loại, tự động dịch tiếng Việt. Không cần đăng nhập.",
-      "file": "plugins/piaotia_cn.plugin.json"
+      "file": "plugins/piaotia_cn.plugin.json",
+      "encryptedFile": "plugins_enc/piaotia_cn.ttsp"
     },
     {
       "id": "plugin_dichtienghoa",
@@ -105,20 +113,22 @@
       "driverType": "configurable_css",
       "enabled": true,
       "file": "plugins/dichtienghoa.plugin.json",
-      "downloadWarning": "Nguồn Dịch Tiếng Hoa (dichtienghoa.net) có giới hạn tốc độ tải, chương VIP và có thể bị nhà mạng Việt Nam chặn (hãy bật DNS 1.1.1.1 trong App hoặc VPN). Khuyên tải từng đợt vừa phải."
+      "downloadWarning": "Nguồn Dịch Tiếng Hoa (dichtienghoa.net) có giới hạn tốc độ tải, chương VIP và có thể bị nhà mạng Việt Nam chặn (hãy bật DNS 1.1.1.1 trong App hoặc VPN). Khuyên tải từng đợt vừa phải.",
+      "encryptedFile": "plugins_enc/dichtienghoa.ttsp"
     },
     {
       "id": "plugin_faloo_cn",
       "name": "Phi Lô (Faloo)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "Truyện TTS",
       "description": "Kho truyện đồng nhân, huyền huyễn, đô thị, nhị thứ nguyên nổi tiếng từ Phi Lô (b.faloo.com), hỗ trợ tự động dịch sang tiếng Việt. Đọc trực tiếp các chương miễn phí; chương VIP cần tài khoản Phi Lô.",
-      "changelog": "- Ra mắt nguồn Phi Lô (b.faloo.com) đầy đủ bảng xếp hạng, kho truyện miễn phí, 11 thể loại chính, tìm kiếm và tự động dịch tiếng Việt.\n- Hỗ trợ nhận diện chương VIP và làm sạch quảng cáo trong nội dung chương.",
+      "changelog": "- Bổ sung nút tìm nhanh sang nguồn khác khi gặp chương khóa tài khoản.",
       "language": "zh",
       "baseUrl": "https://b.faloo.com",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/faloo_cn.plugin.json"
+      "file": "plugins/faloo_cn.plugin.json",
+      "encryptedFile": "plugins_enc/faloo_cn.ttsp"
     },
     {
       "id": "plugin_xsw_tw",
@@ -131,7 +141,8 @@
       "baseUrl": "https://m.xsw.tw",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/xsw_tw.plugin.json"
+      "file": "plugins/xsw_tw.plugin.json",
+      "encryptedFile": "plugins_enc/xsw_tw.ttsp"
     },
     {
       "id": "plugin_uukanshu_cc",
@@ -144,7 +155,8 @@
       "baseUrl": "https://uukanshu.cc",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/uukanshu_cc.plugin.json"
+      "file": "plugins/uukanshu_cc.plugin.json",
+      "encryptedFile": "plugins_enc/uukanshu_cc.ttsp"
     },
     {
       "id": "plugin_truyennet",
@@ -158,7 +170,8 @@
       "driverType": "configurable_css",
       "enabled": true,
       "file": "plugins/truyennet.plugin.json",
-      "downloadWarning": "Nguồn TruyenNet giới hạn tốc độ tải liên tiếp (dễ timeout/429 khi tải nhanh). Khuyên chọn chế độ Cân bằng hoặc Rất nhẹ."
+      "downloadWarning": "Nguồn TruyenNet giới hạn tốc độ tải liên tiếp (dễ timeout/429 khi tải nhanh). Khuyên chọn chế độ Cân bằng hoặc Rất nhẹ.",
+      "encryptedFile": "plugins_enc/truyennet.ttsp"
     },
     {
       "id": "plugin_txt520_cn",
@@ -171,7 +184,8 @@
       "baseUrl": "https://www.txt520.com",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/txt520_cn.plugin.json"
+      "file": "plugins/txt520_cn.plugin.json",
+      "encryptedFile": "plugins_enc/txt520_cn.ttsp"
     },
     {
       "id": "plugin_metruyenhot",
@@ -184,7 +198,8 @@
       "baseUrl": "https://metruyenhot.fit",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/metruyenhot.plugin.json"
+      "file": "plugins/metruyenhot.plugin.json",
+      "encryptedFile": "plugins_enc/metruyenhot.ttsp"
     },
     {
       "id": "plugin_truyenhoan",
@@ -197,7 +212,8 @@
       "baseUrl": "https://truyenhoan.com",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/truyenhoan.plugin.json"
+      "file": "plugins/truyenhoan.plugin.json",
+      "encryptedFile": "plugins_enc/truyenhoan.ttsp"
     },
     {
       "id": "plugin_mtruyen",
@@ -211,7 +227,8 @@
       "driverType": "configurable_css",
       "enabled": true,
       "file": "plugins/mtruyen.plugin.json",
-      "downloadWarning": "Máy chủ MTruyen (mtruyen.net) phản hồi rất nhanh (~0.2s) với chương đã có cache CDN, nhưng chương ít người đọc chưa cache có thể tải chậm (10–20 giây). Khuyên đọc online hoặc tải chế độ Rất nhẹ."
+      "downloadWarning": "Máy chủ MTruyen (mtruyen.net) phản hồi rất nhanh (~0.2s) với chương đã có cache CDN, nhưng chương ít người đọc chưa cache có thể tải chậm (10–20 giây). Khuyên đọc online hoặc tải chế độ Rất nhẹ.",
+      "encryptedFile": "plugins_enc/mtruyen.ttsp"
     },
     {
       "id": "plugin_webtruyenchu",
@@ -224,7 +241,8 @@
       "baseUrl": "https://webtruyenchu.com",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/webtruyenchu.plugin.json"
+      "file": "plugins/webtruyenchu.plugin.json",
+      "encryptedFile": "plugins_enc/webtruyenchu.ttsp"
     },
     {
       "id": "plugin_xtruyen",
@@ -238,7 +256,8 @@
       "driverType": "configurable_css",
       "enabled": true,
       "file": "plugins/xtruyen.plugin.json",
-      "downloadWarning": "Nguồn XTruyen (xtruyen.vn) giới hạn tốc độ tải dồn dập (HTTP 429). Hệ thống đã tự đặt độ trễ an toàn ~1.1s/chương; khuyên tải ở chế độ Cân bằng hoặc Rất nhẹ."
+      "downloadWarning": "Nguồn XTruyen (xtruyen.vn) giới hạn tốc độ tải dồn dập (HTTP 429). Hệ thống đã tự đặt độ trễ an toàn ~1.1s/chương; khuyên tải ở chế độ Cân bằng hoặc Rất nhẹ.",
+      "encryptedFile": "plugins_enc/xtruyen.ttsp"
     },
     {
       "id": "plugin_kyhuyen",
@@ -251,7 +270,8 @@
       "baseUrl": "https://kyhuyen.com",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/kyhuyen.plugin.json"
+      "file": "plugins/kyhuyen.plugin.json",
+      "encryptedFile": "plugins_enc/kyhuyen.ttsp"
     },
     {
       "id": "plugin_novelhub",
@@ -264,7 +284,8 @@
       "baseUrl": "https://novelhub.vn",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/novelhub.plugin.json"
+      "file": "plugins/novelhub.plugin.json",
+      "encryptedFile": "plugins_enc/novelhub.ttsp"
     },
     {
       "id": "plugin_valvrareteam",
@@ -277,7 +298,8 @@
       "baseUrl": "https://valvrareteam.net",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/valvrareteam.plugin.json"
+      "file": "plugins/valvrareteam.plugin.json",
+      "encryptedFile": "plugins_enc/valvrareteam.ttsp"
     },
     {
       "id": "plugin_metruyenhd",
@@ -290,7 +312,8 @@
       "baseUrl": "https://metruyenhd.net",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/metruyenhd.plugin.json"
+      "file": "plugins/metruyenhd.plugin.json",
+      "encryptedFile": "plugins_enc/metruyenhd.ttsp"
     },
     {
       "id": "plugin_deqitxt_cn",
@@ -303,7 +326,8 @@
       "baseUrl": "https://www.deqitxt.com",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/deqitxt_cn.plugin.json"
+      "file": "plugins/deqitxt_cn.plugin.json",
+      "encryptedFile": "plugins_enc/deqitxt_cn.ttsp"
     },
     {
       "id": "plugin_xbanxia_cn",
@@ -316,7 +340,8 @@
       "baseUrl": "https://www.xbanxia.cc",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/xbanxia_cn.plugin.json"
+      "file": "plugins/xbanxia_cn.plugin.json",
+      "encryptedFile": "plugins_enc/xbanxia_cn.ttsp"
     },
     {
       "id": "plugin_qb5_cn",
@@ -329,7 +354,8 @@
       "baseUrl": "https://www.qb5.cc",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/qb5_cn.plugin.json"
+      "file": "plugins/qb5_cn.plugin.json",
+      "encryptedFile": "plugins_enc/qb5_cn.ttsp"
     },
     {
       "id": "plugin_kanunu8_cn",
@@ -342,7 +368,8 @@
       "baseUrl": "https://www.kanunu8.com",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/kanunu8_cn.plugin.json"
+      "file": "plugins/kanunu8_cn.plugin.json",
+      "encryptedFile": "plugins_enc/kanunu8_cn.ttsp"
     },
     {
       "id": "plugin_twkan_cn",
@@ -355,7 +382,8 @@
       "baseUrl": "https://twkan.com",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/twkan_cn.plugin.json"
+      "file": "plugins/twkan_cn.plugin.json",
+      "encryptedFile": "plugins_enc/twkan_cn.ttsp"
     },
     {
       "id": "plugin_lnovel_tw",
@@ -368,7 +396,8 @@
       "baseUrl": "https://lnovel.tw",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/lnovel_tw.plugin.json"
+      "file": "plugins/lnovel_tw.plugin.json",
+      "encryptedFile": "plugins_enc/lnovel_tw.ttsp"
     },
     {
       "id": "plugin_linovelib_tw",
@@ -381,7 +410,8 @@
       "baseUrl": "https://tw.linovelib.com",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/linovelib_tw.plugin.json"
+      "file": "plugins/linovelib_tw.plugin.json",
+      "encryptedFile": "plugins_enc/linovelib_tw.ttsp"
     },
     {
       "id": "plugin_uukan_org",
@@ -395,7 +425,8 @@
       "driverType": "configurable_css",
       "enabled": true,
       "file": "plugins/uukan_org.plugin.json",
-      "downloadWarning": "Nguồn UU Khán Thư (uukan.org) giới hạn nhịp tải nhanh (Cloudflare có thể chặn tạm HTTP 403 nếu tải dồn dập). Hệ thống đã đặt độ trễ an toàn ~1.5s/chương; khuyên tải ở chế độ Cân bằng hoặc Rất nhẹ."
+      "downloadWarning": "Nguồn UU Khán Thư (uukan.org) giới hạn nhịp tải nhanh (Cloudflare có thể chặn tạm HTTP 403 nếu tải dồn dập). Hệ thống đã đặt độ trễ an toàn ~1.5s/chương; khuyên tải ở chế độ Cân bằng hoặc Rất nhẹ.",
+      "encryptedFile": "plugins_enc/uukan_org.ttsp"
     },
     {
       "id": "plugin_sto9_cn",
@@ -409,7 +440,8 @@
       "driverType": "configurable_css",
       "enabled": true,
       "file": "plugins/sto9_cn.plugin.json",
-      "downloadWarning": "Nguồn Tư Thố Độc Thư (sto9.com) giới hạn tốc độ tải liên tiếp (HTTP 429). Hệ thống đã tự đặt độ trễ an toàn ~1.5s/chương; khuyên tải ở chế độ Cân bằng hoặc Rất nhẹ."
+      "downloadWarning": "Nguồn Tư Thố Độc Thư (sto9.com) giới hạn tốc độ tải liên tiếp (HTTP 429). Hệ thống đã tự đặt độ trễ an toàn ~1.5s/chương; khuyên tải ở chế độ Cân bằng hoặc Rất nhẹ.",
+      "encryptedFile": "plugins_enc/sto9_cn.ttsp"
     },
     {
       "id": "plugin_truyenhh",
@@ -422,7 +454,8 @@
       "baseUrl": "https://truyenhh.com",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/truyenhh.plugin.json"
+      "file": "plugins/truyenhh.plugin.json",
+      "encryptedFile": "plugins_enc/truyenhh.ttsp"
     },
     {
       "id": "plugin_wattpad",
@@ -435,7 +468,8 @@
       "baseUrl": "https://www.wattpad.com",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/wattpad.plugin.json"
+      "file": "plugins/wattpad.plugin.json",
+      "encryptedFile": "plugins_enc/wattpad.ttsp"
     },
     {
       "id": "plugin_truyenyy",
@@ -448,7 +482,8 @@
       "baseUrl": "https://truyenyy.online",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/truyenyy.plugin.json"
+      "file": "plugins/truyenyy.plugin.json",
+      "encryptedFile": "plugins_enc/truyenyy.ttsp"
     },
     {
       "id": "plugin_meotoon",
@@ -462,7 +497,8 @@
       "baseUrl": "https://meotoon.com",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/meotoon.plugin.json"
+      "file": "plugins/meotoon.plugin.json",
+      "encryptedFile": "plugins_enc/meotoon.ttsp"
     },
     {
       "id": "plugin_nettruyen",
@@ -476,7 +512,8 @@
       "baseUrl": "https://nettruyenus.monster",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/nettruyen.plugin.json"
+      "file": "plugins/nettruyen.plugin.json",
+      "encryptedFile": "plugins_enc/nettruyen.ttsp"
     },
     {
       "id": "plugin_truyenqq",
@@ -491,7 +528,8 @@
       "driverType": "configurable_css",
       "enabled": true,
       "file": "plugins/truyenqq.plugin.json",
-      "downloadWarning": "Nguồn TruyenQQ hạn chế tốc độ tải liên tiếp quá nhanh. Hệ thống đã tự giãn nhịp để đọc ảnh ổn định hơn."
+      "downloadWarning": "Nguồn TruyenQQ hạn chế tốc độ tải liên tiếp quá nhanh. Hệ thống đã tự giãn nhịp để đọc ảnh ổn định hơn.",
+      "encryptedFile": "plugins_enc/truyenqq.ttsp"
     },
     {
       "id": "plugin_metruyenchu_co",
@@ -504,7 +542,100 @@
       "baseUrl": "https://metruyenchu.co",
       "driverType": "configurable_css",
       "enabled": true,
-      "file": "plugins/metruyenchu_co.plugin.json"
+      "file": "plugins/metruyenchu_co.plugin.json",
+      "encryptedFile": "plugins_enc/metruyenchu_co.ttsp"
+    },
+    {
+      "id": "plugin_qidian_cn",
+      "name": "Khởi Điểm (Qidian)",
+      "version": "1.0.0",
+      "language": "zh",
+      "driverType": "configurable_css",
+      "baseUrl": "https://m.qidian.com",
+      "description": "Cổng truyện lớn nhất Trung Quốc với bảng Bán Chạy, Nguyệt Phiếu, Sách Mới. Hỗ trợ đăng nhập đọc chương đã mua và tìm nhanh bản miễn phí ở nguồn khác.",
+      "encryptedFile": "plugins_enc/qidian_cn.ttsp",
+      "downloadWarning": "Nguồn Khởi Điểm có nhiều chương VIP trả phí (chỉ tải được chương miễn phí hoặc chương bạn đã mua trên tài khoản gốc).",
+      "changelog": "- Ra mắt nguồn Khởi Điểm với đầy đủ bảng xếp hạng, thể loại, đăng nhập đọc chương đã mua và chuyển nguồn 1 chạm."
+    },
+    {
+      "id": "plugin_jjwxc_cn",
+      "name": "Tấn Giang (JJWXC)",
+      "version": "1.0.0",
+      "language": "zh",
+      "driverType": "configurable_css",
+      "baseUrl": "https://m.jjwxc.net",
+      "description": "Cổng truyện nữ tần hàng đầu mạnh về ngôn tình cổ đại, hiện đại, thuần ái, vô CP, bách hợp, đồng nhân. Hỗ trợ đăng nhập đọc chương đã mua và tìm ở nguồn khác.",
+      "encryptedFile": "plugins_enc/jjwxc_cn.ttsp",
+      "downloadWarning": "Nguồn Tấn Giang có chương VIP trả phí (chỉ tải được chương miễn phí hoặc chương bạn đã mua trên tài khoản Tấn Giang).",
+      "changelog": "- Ra mắt nguồn Tấn Giang đầy đủ bảng xếp hạng, kênh miễn phí, đăng nhập tài khoản gốc và chuyển nguồn 1 chạm."
+    },
+    {
+      "id": "plugin_qimao_cn",
+      "name": "Thất Miêu (Qimao)",
+      "version": "1.0.0",
+      "language": "zh",
+      "driverType": "configurable_css",
+      "baseUrl": "https://www.qimao.com",
+      "description": "Kho truyện nổi tiếng Thất Miêu với bảng Đại Nhiệt, Tân Thư, Hoàn Kết, Sưu Tầm — đọc mượt chương miễn phí, hỗ trợ đăng nhập tài khoản gốc và tìm ở nguồn khác.",
+      "encryptedFile": "plugins_enc/qimao_cn.ttsp",
+      "changelog": "- Ra mắt nguồn Thất Miêu với bảng xếp hạng nam/nữ tần, mục lục đầy đủ và tốc độ tải nhanh."
+    },
+    {
+      "id": "plugin_zongheng_cn",
+      "name": "Tung Hoành (Zongheng)",
+      "version": "1.0.0",
+      "language": "zh",
+      "driverType": "configurable_css",
+      "baseUrl": "https://www.zongheng.com",
+      "description": "Cổng truyện Tung Hoành nổi tiếng với kho huyền huyễn, tiên hiệp, đô thị, lịch sử chất lượng cao. Hỗ trợ đọc chương miễn phí, đăng nhập gốc và tìm ở nguồn khác.",
+      "encryptedFile": "plugins_enc/zongheng_cn.ttsp",
+      "downloadWarning": "Nguồn Tung Hoành có chương VIP trả phí (chỉ tải được chương miễn phí hoặc chương bạn đã mua trên tài khoản Tung Hoành).",
+      "changelog": "- Ra mắt nguồn Tung Hoành với bảng xếp hạng, mục lục đầy đủ và đăng nhập tài khoản gốc."
+    },
+    {
+      "id": "plugin_ihuaben_cn",
+      "name": "Thoại Bản Tiểu Thuyết (Đồng Nhân)",
+      "version": "1.0.0",
+      "language": "zh",
+      "driverType": "configurable_css",
+      "baseUrl": "https://www.ihuaben.com",
+      "description": "Kho truyện đồng nhân anime, game, phim ảnh và nguyên tác tiếng Trung miễn phí 100%, không cần đăng nhập, tải siêu nhanh.",
+      "encryptedFile": "plugins_enc/ihuaben_cn.ttsp",
+      "changelog": "- Ra mắt nguồn Thoại Bản Tiểu Thuyết với 14 thể loại đồng nhân, nam tần, nữ tần miễn phí hoàn toàn."
+    },
+    {
+      "id": "plugin_fushuw_cn",
+      "name": "Phúc Thư Võng (Hoàn Kết)",
+      "version": "1.0.0",
+      "language": "zh",
+      "driverType": "configurable_css",
+      "baseUrl": "https://m.fushuw.org",
+      "description": "Thư viện truyện tiếng Trung đã hoàn thành 100% miễn phí, không cần đăng nhập, mạnh về đô thị, cổ đại, xuyên không, vô CP, bách hợp và đam mỹ.",
+      "encryptedFile": "plugins_enc/fushuw_cn.ttsp",
+      "changelog": "- Ra mắt nguồn Phúc Thư Võng với kho truyện hoàn thành miễn phí toàn văn, tốc độ tải nhanh."
+    },
+    {
+      "id": "plugin_ijjjxsw_cn",
+      "name": "Cửu Cửu Tiểu Thuyết (Toàn Bản)",
+      "version": "1.0.0",
+      "language": "zh",
+      "driverType": "configurable_css",
+      "baseUrl": "https://www.ijjjxsw.com",
+      "description": "Kho truyện tiếng Trung đã hoàn thành miễn phí 100%, không cần đăng nhập, đa dạng xuyên không, trọng sinh, huyền huyễn, vô hạn lưu và văn học danh trứ.",
+      "encryptedFile": "plugins_enc/ijjjxsw_cn.ttsp",
+      "changelog": "- Ra mắt nguồn Cửu Cửu Tiểu Thuyết với 16 thể loại truyện đã hoàn thành miễn phí toàn văn."
+    },
+    {
+      "id": "plugin_novel_cooks_tw",
+      "name": "Cooks Tiểu Thuyết (Kho Cà Chua)",
+      "version": "1.0.0",
+      "language": "zh",
+      "driverType": "configurable_css",
+      "baseUrl": "https://novel.cooks.tw",
+      "description": "Trang tổng hợp nhiều bộ truyện Trung nổi tiếng (gồm nhiều truyện từ Cà Chua), đọc miễn phí toàn bộ chương không cần đăng nhập. Cần xác nhận chống bot lần đầu.",
+      "encryptedFile": "plugins_enc/novel_cooks_tw.ttsp",
+      "downloadWarning": "Nguồn này có lớp xác nhận chống bot (Cloudflare), lần đầu mở cần chạm xác nhận trong app và nên tải từng đợt vừa phải (30–50 chương).",
+      "changelog": "- Ra mắt nguồn Cooks Tiểu Thuyết hỗ trợ tiếng Trung giản thể, tự động dịch sang tiếng Việt."
     }
   ],
   "videoPluginFile": "phimai_sources.plugin.json",

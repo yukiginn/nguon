@@ -1,10 +1,10 @@
 {
   "id": "plugin_fanqie_cn",
   "name": "Cà Chua (Fanqie)",
-  "version": "3.1.1",
+  "version": "3.2.0",
   "author": "Truyện TTS",
-  "description": "Kho truyện tiếng Trung Cà Chua nổi tiếng, tự động dịch tiếng Việt. Hỗ trợ đăng nhập tài khoản.",
-  "changelog": "- Bổ sung cảnh báo giới hạn tải an toàn để tránh bị giới hạn IP.",
+  "description": "Cổng truyện Cà Chua (Fanqie) nổi tiếng với bảng xếp hạng nam/nữ tần và tìm kiếm chuẩn xác. Hỗ trợ đăng nhập tài khoản gốc và tìm nhanh bản miễn phí ở các nguồn khác chỉ với 1 chạm.",
+  "changelog": "- Loại bỏ máy chủ trung gian cũ không ổn định, bổ sung nút 1 chạm chuyển sang đọc miễn phí ở các nguồn khác khi gặp chữ mã hóa trên trang gốc.",
   "downloadWarning": "Nguồn Cà Chua (Fanqie) kiểm soát rất chặt việc tải hàng loạt và có thể tạm chặn IP nếu tải quá nhanh. Khuyên chỉ tải từng đợt ngắn (25–50 chương).",
   "language": "zh",
   "baseUrl": "https://fanqienovel.com",
@@ -21,8 +21,9 @@
     "loginUrl": "https://fanqienovel.com/",
     "loginHint": "Đăng nhập tài khoản Fanqie (Cà Chua) của bạn nếu cần mở khóa chương hoặc đồng bộ phiên.",
     "authCookieKeys": ["sessionid", "ttwid", "passport_csrf_token"],
-    "lockedChapterMarkers": ["请登录", "番茄小说APP"],
-    "unlockWebUrlTemplate": "{chapterUrl}"
+    "lockedChapterMarkers": ["请登录", "番茄小说APP", "打开番茄小说"],
+    "unlockWebUrlTemplate": "{chapterUrl}",
+    "crossSourceFallback": true
   },
   "selectors": {
     "listUrlTemplate": "{baseUrl}/{categoryPath}",
@@ -65,14 +66,8 @@
       "itemUrlTemplate": "{baseUrl}/reader/{id}",
       "idExtractRegex": "/page/(\\d+)"
     },
-    "contentApiConfig": {
-      "mode": "json_api_post",
-      "endpointTemplate": "http://219.154.201.122:5006/content?item_id={chapterId}&source=%E7%95%AA%E8%8C%84&tab=%E5%B0%8F%E8%AF%B4&tone_id=%E9%BB%98%E8%AE%A4%E9%9F%B3%E8%89%B2&version=4.6.29",
-      "idExtractRegex": "(\\d+)/?$",
-      "titleField": "title",
-      "contentField": "content",
-      "decodeZeroWidthCipher": true
-    }
+    "chapterTitleSelector": "h1.muye-reader-title, h1",
+    "chapterContentSelector": ".muye-reader-content, article"
   },
   "cleanRules": [
     { "pattern": "本书源属于大灰狼独有公益书源.*?（企鹅：\\d+）", "replacement": "", "isRegex": true, "ignoreCase": false },
