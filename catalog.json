@@ -1,7 +1,7 @@
 {
   "name": "Truyện TTS",
-  "version": "4.5.0",
-  "updatedAt": "2026-12-29",
+  "version": "4.5.1",
+  "updatedAt": "2026-12-30",
   "description": "Kho nguồn truyện tiếng Việt và tiếng Trung tự động dịch sang tiếng Việt.",
   "moviePluginFile": "phimai_sources.plugin.json",
   "plugins": [
@@ -202,10 +202,10 @@
     {
       "id": "plugin_mtruyen",
       "name": "MTruyen",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": "Truyện TTS",
       "description": "Kho truyện chữ Việt Nam giao diện hiện đại, mạnh về Ngôn tình, Đô thị, Huyền huyễn, Tiên hiệp, Đam mỹ, Trọng sinh, Xuyên không với hơn 35 thể loại chọn lọc. Miễn phí hoàn toàn, không cần đăng nhập.",
-      "changelog": "- Sửa lỗi tên chương bị dính ngày đăng và hiển thị đủ các trang danh sách chương.",
+      "changelog": "- Mở rộng nhận diện danh sách chương cho nhiều bộ truyện có kiểu đánh số chương/quyển khác nhau và sửa lỗi hiển thị ngày đăng.",
       "language": "vi",
       "baseUrl": "https://mtruyen.net",
       "driverType": "configurable_css",
@@ -427,10 +427,10 @@
     {
       "id": "plugin_wattpad",
       "name": "Wattpad (Tiếng Việt)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Truyện TTS",
-      "description": "Cộng đồng sáng tác & đọc truyện tiếng Việt khổng lồ trên Wattpad (tích hợp JSON API chính chủ tốc độ siêu nhanh ~0.4s/chương, không quảng cáo). Đầy đủ 18 mục Thịnh hành, Mới cập nhật và các thẻ thể loại hot nhất: Ngôn tình, Đam mỹ, Xuyên không, Trọng sinh, Tổng tài, Cổ đại, Hiện đại, Fanfic, Bách hợp, Học đường, Kinh dị, Huyền huyễn, Tiên hiệp, Hài hước, Truyện Full. Đọc & tải offline siêu mượt các truyện công khai miễn phí 100%, không cần đăng nhập.",
-      "changelog": "- Ra mắt nguồn Wattpad Tiếng Việt (wattpad.com) tích hợp JSON API chính chủ tốc độ cao, 18 chuyên mục & thẻ phổ biến, tìm kiếm nhanh, nhận diện trạng thái Hoàn thành và tải chương siêu sạch.",
+      "description": "Cộng đồng sáng tác & đọc truyện tiếng Việt khổng lồ trên Wattpad (tốc độ tải siêu nhanh ~0.4s/chương, không quảng cáo). Đầy đủ 18 mục Thịnh hành, Mới cập nhật và các thẻ thể loại hot nhất: Ngôn tình, Đam mỹ, Xuyên không, Trọng sinh, Tổng tài, Cổ đại, Hiện đại, Fanfic, Bách hợp, Học đường, Kinh dị, Huyền huyễn, Tiên hiệp, Hài hước, Truyện Full. Đọc & tải offline siêu mượt các truyện công khai miễn phí 100%, không cần đăng nhập.",
+      "changelog": "- Tối ưu tốc độ tải truyện và danh sách chương cho nguồn Wattpad Tiếng Việt, hiển thị trạng thái Hoàn thành chuẩn xác.",
       "language": "vi",
       "baseUrl": "https://www.wattpad.com",
       "driverType": "configurable_css",

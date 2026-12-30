@@ -1,10 +1,10 @@
 {
   "id": "plugin_wattpad",
   "name": "Wattpad (Tiếng Việt)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Truyện TTS",
-  "description": "Cộng đồng sáng tác & đọc truyện tiếng Việt khổng lồ trên Wattpad (tích hợp JSON API chính chủ tốc độ siêu nhanh ~0.4s/chương, không quảng cáo). Đầy đủ 18 mục Thịnh hành, Mới cập nhật và các thẻ thể loại hot nhất: Ngôn tình, Đam mỹ, Xuyên không, Trọng sinh, Tổng tài, Cổ đại, Hiện đại, Fanfic, Bách hợp, Học đường, Kinh dị, Huyền huyễn, Tiên hiệp, Hài hước, Truyện Full. Đọc & tải offline siêu mượt các truyện công khai miễn phí 100%, không cần đăng nhập.",
-  "changelog": "- Ra mắt nguồn Wattpad Tiếng Việt (wattpad.com) tích hợp JSON API chính chủ tốc độ cao, 18 chuyên mục & thẻ phổ biến, tìm kiếm nhanh, nhận diện trạng thái Hoàn thành và tải chương siêu sạch.",
+  "description": "Cộng đồng sáng tác & đọc truyện tiếng Việt khổng lồ trên Wattpad (tốc độ tải siêu nhanh ~0.4s/chương, không quảng cáo). Đầy đủ 18 mục Thịnh hành, Mới cập nhật và các thẻ thể loại hot nhất: Ngôn tình, Đam mỹ, Xuyên không, Trọng sinh, Tổng tài, Cổ đại, Hiện đại, Fanfic, Bách hợp, Học đường, Kinh dị, Huyền huyễn, Tiên hiệp, Hài hước, Truyện Full. Đọc & tải offline siêu mượt các truyện công khai miễn phí 100%, không cần đăng nhập.",
+  "changelog": "- Tối ưu tốc độ tải truyện và danh sách chương cho nguồn Wattpad Tiếng Việt, hiển thị trạng thái Hoàn thành chuẩn xác.",
   "language": "vi",
   "baseUrl": "https://www.wattpad.com",
   "mirrorUrls": [
