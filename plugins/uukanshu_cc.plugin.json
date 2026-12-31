@@ -1,10 +1,10 @@
 {
   "id": "plugin_uukanshu_cc",
   "name": "UU Khán Thư (UUkanshu)",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Truyện TTS",
   "description": "Kho truyện Phồn thể miễn phí nổi tiếng từ UU看書 (uukanshu.cc), đầy đủ bảng xếp hạng, 10 thể loại, mục lục trọn bộ và tự động dịch sang tiếng Việt. Không cần đăng nhập.",
-  "changelog": "- Sửa lỗi mã hóa 2 lần từ khóa tìm kiếm POST.\n- Bổ sung nhận diện nhãn trạng thái Hoàn thành / Đang ra.",
+  "changelog": "- Đồng bộ trình duyệt xác minh chống bot để không bị hỏi lại nhiều lần.",
   "language": "zh",
   "baseUrl": "https://uukanshu.cc",
   "mirrorUrls": [],
@@ -17,7 +17,6 @@
   "chapterPageSize": 100,
   "defaultCategory": "Bảng Tổng Đọc Nhiều",
   "customHeaders": {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "zh-TW,zh-CN;q=0.9,zh;q=0.8"
   },

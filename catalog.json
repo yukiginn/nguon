@@ -1,6 +1,6 @@
 {
   "name": "Truyện TTS",
-  "version": "5.1.1",
+  "version": "5.1.2",
   "updatedAt": "2026-12-31",
   "description": "Kho nguồn truyện tiếng Việt và tiếng Trung tự động dịch sang tiếng Việt.",
   "moviePluginFile": "phimai_sources.plugin.json",
@@ -159,10 +159,10 @@
     {
       "id": "plugin_uukanshu_cc",
       "name": "UU Khán Thư (UUkanshu)",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": "Truyện TTS",
       "description": "Kho truyện Phồn thể miễn phí nổi tiếng từ UU看書 (uukanshu.cc), đầy đủ bảng xếp hạng, 10 thể loại, mục lục trọn bộ và tự động dịch sang tiếng Việt. Không cần đăng nhập.",
-      "changelog": "- Sửa lỗi mã hóa 2 lần từ khóa tìm kiếm POST.\n- Bổ sung nhận diện nhãn trạng thái Hoàn thành / Đang ra.",
+      "changelog": "- Đồng bộ trình duyệt xác minh chống bot để không bị hỏi lại nhiều lần.",
       "language": "zh",
       "baseUrl": "https://uukanshu.cc",
       "driverType": "configurable_css",
@@ -640,14 +640,14 @@
     {
       "id": "plugin_novel_cooks_tw",
       "name": "Cooks Tiểu Thuyết (Kho Cà Chua)",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "language": "zh",
       "driverType": "configurable_css",
       "baseUrl": "https://novel.cooks.tw",
-      "description": "Trang tổng hợp nhiều bộ truyện Trung nổi tiếng (gồm nhiều truyện từ Cà Chua), đọc miễn phí toàn bộ chương không cần đăng nhập. Cần xác nhận chống bot lần đầu.",
+      "description": "Trang tổng hợp nhiều bộ truyện Trung nổi tiếng (gồm nhiều truyện từ Cà Chua), đọc miễn phí toàn bộ chương không cần đăng nhập. Hỗ trợ 13 danh mục & thể loại phân trang đầy đủ.",
       "encryptedFile": "plugins_enc/novel_cooks_tw.ttsp",
       "downloadWarning": "Nguồn này có lớp xác nhận chống bot (Cloudflare), lần đầu mở cần chạm xác nhận trong app và nên tải từng đợt vừa phải (30–50 chương).",
-      "changelog": "- Khắc phục lỗi hiển thị trùng ảnh logo mặc định trên danh sách truyện."
+      "changelog": "- Bổ sung đầy đủ 12 thể loại phân trang (Đô Thị, Huyền Huyễn, Tiên Hiệp, Mạt Thế, Hệ Thống, Xuyên Nhanh, Ngôn Tình...) và khắc phục lỗi lặp bảng xác minh chống bot."
     }
   ],
   "videoPluginFile": "phimai_sources.plugin.json",
