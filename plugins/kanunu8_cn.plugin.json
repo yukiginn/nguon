@@ -1,10 +1,10 @@
 {
   "id": "plugin_kanunu8_cn",
   "name": "Nỗ Nỗ Thư Phường (Kanunu8)",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Truyện TTS",
   "description": "Thư viện tiểu thuyết & văn học kinh điển Trung Quốc siêu nhẹ (dạng text không ảnh bìa, gần như 100% ĐÃ HOÀN THÀNH FULL) gồm Võ hiệp, Huyền huyễn (Long Tộc, Cửu Châu...), Tiên hiệp tu chân, Xuyên không ngôn tình, Khoa huyễn, Kinh dị và Văn học kinh điển. Tự động dịch tiếng Việt, miễn phí 100%, không chương VIP, không cần đăng nhập.",
-  "changelog": "- Sửa lỗi hiển thị ảnh bìa bị nhòe trên danh sách truyện.",
+  "changelog": "- Khắc phục lỗi trả về truyện không liên quan khi tìm kiếm đa nguồn.",
   "language": "zh",
   "baseUrl": "https://www.kanunu8.com",
   "mirrorUrls": [
@@ -22,7 +22,7 @@
     "listUrlTemplate": "{baseUrl}/{categoryPath}",
     "listPageUrlTemplate": "{baseUrl}/{categoryPath}",
     "listPaginationSupported": false,
-    "searchUrlTemplate": "{baseUrl}/files/xunhuan/",
+    "searchUrlTemplate": "",
     "listItemSelector": "tr:has(a[href*='/book']), li:has(a[href*='/book'])",
     "listTitleSelector": "a[href*='/book']",
     "listAuthorSelector": "",

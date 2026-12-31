@@ -1,10 +1,10 @@
 {
   "id": "plugin_novelhub",
   "name": "NovelHub",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Truyện TTS",
   "description": "Nền tảng truyện chữ chọn lọc hiện đại (API tốc độ siêu nhanh, tải mượt ~0.35s/chương), nổi bật với truyện Ngôn tình, Hiện đại, Hệ thống, Đô thị, Xuyên nhanh, Fantasy và truyện sáng tác Việt chất lượng. Miễn phí 100%, không chương VIP, không cần đăng nhập.",
-  "changelog": "- Ra mắt nguồn NovelHub (novelhub.vn) tích hợp JSON API phân trang & tìm kiếm siêu tốc, mục lục trọn bộ chuẩn thứ tự Cũ→Mới và đọc sạch không quảng cáo.",
+  "changelog": "- Khắc phục lỗi ảnh bìa hiển thị mã QR với các truyện chưa có ảnh bìa.",
   "language": "vi",
   "baseUrl": "https://novelhub.vn",
   "mirrorUrls": [],
@@ -44,7 +44,10 @@
     "nextChapterSelector": "a[href*='/chapter/']:contains(Tiếp), a[href*='/chapter/']:has(svg.lucide-chevron-right)",
     "invalidCoverPatterns": [
       "no-image",
-      "og-default"
+      "og-default",
+      "qrserver.com",
+      "create-qr-code",
+      "googleusercontent.com"
     ],
     "listApiConfig": {
       "mode": "json_api",

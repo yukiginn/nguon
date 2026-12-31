@@ -1,9 +1,10 @@
 {
   "id": "plugin_piaotia_cn",
   "name": "Phiêu Thiên Văn Học (Piaotia)",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "author": "Truyện TTS",
   "description": "Kho truyện tiếng Trung lâu đời, đầy đủ bảng xếp hạng và thể loại, tự động dịch tiếng Việt. Không cần đăng nhập.",
+  "changelog": "- Khắc phục lỗi hiển thị nhầm thông tin tác giả, thể loại và phần giới thiệu truyện.",
   "language": "zh",
   "baseUrl": "https://www.piaotia.com",
   "mirrorUrls": [],
@@ -27,11 +28,11 @@
     "listAuthorSelector": "td:nth-child(3)",
     "listCoverSelector": "img",
     "detailTitleSelector": "h1",
-    "detailAuthorSelector": "td:contains(作 者), td:contains(作者)",
+    "detailAuthorSelector": "td[width='25%']:matchesOwn(作.*者), td:matchesOwn(^\\s*作)",
     "detailCoverSelector": "img[src*='/files/article/image/']",
-    "detailDescriptionSelector": "td:contains(内容简介), div#content",
-    "detailStatusSelector": "td:contains(文章状态)",
-    "detailGenreSelector": "td:contains(类 别)",
+    "detailDescriptionSelector": "div:has(> span.hottext), td:matchesOwn(内容简介), div#content",
+    "detailStatusSelector": "td:matchesOwn(文章状态)",
+    "detailGenreSelector": "td[width='25%']:matchesOwn(类.*别), td:matchesOwn(^\\s*类)",
     "detailChapterListUrlSelector": "a[href*='/html/'][href$='/index.html'], a[href*='/html/'][href$='/']",
     "chapterListSelector": ".centent ul li a, .mainbody ul li a, ul li a[href$='.html']",
     "chapterListReverse": false,
@@ -46,7 +47,8 @@
   },
   "cleanRules": [
     { "pattern": "飘天文学\\S*|www\\.piaotia\\.com|piaotia\\.com", "replacement": "", "isRegex": true, "ignoreCase": true },
-    { "pattern": "\\(未完待续.*?\\)", "replacement": "", "isRegex": true, "ignoreCase": true }
+    { "pattern": "\\(未完待续.*?\\)", "replacement": "", "isRegex": true, "ignoreCase": true },
+    { "pattern": "最新章节：[\\s\\S]*?内容简介：\\s*", "replacement": "", "isRegex": true, "ignoreCase": false }
   ],
   "categories": [
     { "name": "Bảng Tổng Đọc Nhiều", "urlOrPath": "booktopallvisit/0", "group": "Bảng xếp hạng", "isDefaultHome": true },

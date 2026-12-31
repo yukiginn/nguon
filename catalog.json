@@ -1,7 +1,7 @@
 {
   "name": "Truyện TTS",
-  "version": "5.1.0",
-  "updatedAt": "2026-12-30",
+  "version": "5.1.1",
+  "updatedAt": "2026-12-31",
   "description": "Kho nguồn truyện tiếng Việt và tiếng Trung tự động dịch sang tiếng Việt.",
   "moviePluginFile": "phimai_sources.plugin.json",
   "plugins": [
@@ -104,13 +104,14 @@
     {
       "id": "plugin_piaotia_cn",
       "name": "Phiêu Thiên Văn Học (Piaotia)",
-      "version": "3.1.0",
+      "version": "3.1.1",
       "language": "zh",
       "driverType": "configurable_css",
       "baseUrl": "https://www.piaotia.com",
       "description": "Kho truyện tiếng Trung lâu đời, đầy đủ bảng xếp hạng và thể loại, tự động dịch tiếng Việt. Không cần đăng nhập.",
       "file": "plugins/piaotia_cn.plugin.json",
-      "encryptedFile": "plugins_enc/piaotia_cn.ttsp"
+      "encryptedFile": "plugins_enc/piaotia_cn.ttsp",
+      "changelog": "- Khắc phục lỗi hiển thị nhầm thông tin tác giả, thể loại và phần giới thiệu truyện."
     },
     {
       "id": "plugin_dichtienghoa",
@@ -287,10 +288,10 @@
     {
       "id": "plugin_novelhub",
       "name": "NovelHub",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Truyện TTS",
       "description": "Nền tảng truyện chữ chọn lọc hiện đại (API tốc độ siêu nhanh, tải mượt ~0.35s/chương), nổi bật với truyện Ngôn tình, Hiện đại, Hệ thống, Đô thị, Xuyên nhanh, Fantasy và truyện sáng tác Việt chất lượng. Miễn phí 100%, không chương VIP, không cần đăng nhập.",
-      "changelog": "- Ra mắt nguồn NovelHub (novelhub.vn) tích hợp JSON API phân trang & tìm kiếm siêu tốc, mục lục trọn bộ chuẩn thứ tự Cũ→Mới và đọc sạch không quảng cáo.",
+      "changelog": "- Khắc phục lỗi ảnh bìa hiển thị mã QR với các truyện chưa có ảnh bìa.",
       "language": "vi",
       "baseUrl": "https://novelhub.vn",
       "driverType": "configurable_css",
@@ -371,10 +372,10 @@
     {
       "id": "plugin_kanunu8_cn",
       "name": "Nỗ Nỗ Thư Phường (Kanunu8)",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": "Truyện TTS",
       "description": "Thư viện tiểu thuyết và văn học kinh điển Trung Quốc siêu nhẹ, đa số đã hoàn thành trọn bộ gồm Võ hiệp, Huyền huyễn, Tiên hiệp, Ngôn tình, Khoa huyễn, Kinh dị và Văn học kinh điển. Tự động dịch sang tiếng Việt.",
-      "changelog": "- Sửa lỗi hiển thị ảnh bìa bị nhòe trên danh sách truyện.",
+      "changelog": "- Khắc phục lỗi trả về truyện không liên quan khi tìm kiếm đa nguồn.",
       "language": "zh",
       "baseUrl": "https://www.kanunu8.com",
       "driverType": "configurable_css",
@@ -413,10 +414,10 @@
     {
       "id": "plugin_linovelib_tw",
       "name": "BiliNovel Phồn Thể (Linovelib)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Truyện TTS",
       "description": "Kho Light Novel Nhật Bản cực lớn bản Phồn thể Đài Loan (BiliNovel / 嗶哩輕小說) với văn bản UTF-8 chuẩn sạch, không mã hóa phông chữ, đầy đủ 14 nhà xuất bản Nhật nổi tiếng (Dengeki, Kadokawa, Fujimi, MF Bunko J, GA, HJ, Shueisha, Kodansha, Shogakukan...) cùng Bảng Xếp Hạng & Truyện Hoàn Thành. Tự động gộp trang chương liền mạch, chuyển Phồn→Giản và dịch sang tiếng Việt. Miễn phí 100%, không chương VIP, không cần đăng nhập.",
-      "changelog": "- Ra mắt nguồn BiliNovel Phồn Thể (tw.linovelib.com) hỗ trợ 22 bảng xếp hạng, kho hoàn thành & 14 nhà xuất bản Light Novel Nhật Bản, mục lục chia quyển đầy đủ, tự động gộp trang chương và dịch Phồn→Giản→Việt.",
+      "changelog": "- Khắc phục lỗi trả về bảng xếp hạng khi tìm kiếm đa nguồn.",
       "language": "zh",
       "baseUrl": "https://tw.linovelib.com",
       "driverType": "configurable_css",
@@ -639,14 +640,14 @@
     {
       "id": "plugin_novel_cooks_tw",
       "name": "Cooks Tiểu Thuyết (Kho Cà Chua)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "language": "zh",
       "driverType": "configurable_css",
       "baseUrl": "https://novel.cooks.tw",
       "description": "Trang tổng hợp nhiều bộ truyện Trung nổi tiếng (gồm nhiều truyện từ Cà Chua), đọc miễn phí toàn bộ chương không cần đăng nhập. Cần xác nhận chống bot lần đầu.",
       "encryptedFile": "plugins_enc/novel_cooks_tw.ttsp",
       "downloadWarning": "Nguồn này có lớp xác nhận chống bot (Cloudflare), lần đầu mở cần chạm xác nhận trong app và nên tải từng đợt vừa phải (30–50 chương).",
-      "changelog": "- Ra mắt nguồn Cooks Tiểu Thuyết hỗ trợ tiếng Trung giản thể, tự động dịch sang tiếng Việt."
+      "changelog": "- Khắc phục lỗi hiển thị trùng ảnh logo mặc định trên danh sách truyện."
     }
   ],
   "videoPluginFile": "phimai_sources.plugin.json",
